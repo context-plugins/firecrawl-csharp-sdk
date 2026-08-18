@@ -18,5 +18,5 @@ public record ExtractResponse
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("invalidURLs")]
-    public IReadOnlyList<string?>? InvalidUrls { get; init; }
+    public IReadOnlyList<string?>? InvalidUrLs { get; init; }
 }

@@ -28,4 +28,11 @@ public record Actions
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("javascriptReturns")]
     public IReadOnlyList<JavascriptReturn>? JavascriptReturns { get; init; }
+
+    /// <summary>
+    /// PDFs generated, in the same order as the pdf actions provided.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("pdfs")]
+    public IReadOnlyList<string>? Pdfs { get; init; }
 }

@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+using System;
 using System.Text.Json.Serialization;
 
 namespace FirecrawlApi.Models;
@@ -6,62 +6,30 @@ namespace FirecrawlApi.Models;
 public record Data6
 {
     /// <summary>
-    /// Title from search result
+    /// Number of tokens remaining for the team
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("title")]
-    public string? Title { get; init; }
+    [JsonPropertyName("remainingTokens")]
+    public double? RemainingTokens { get; init; }
 
     /// <summary>
-    /// Description from search result
+    /// Number of tokens in the plan. This does not include coupon tokens.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("description")]
-    public string? Description { get; init; }
+    [JsonPropertyName("planTokens")]
+    public double? PlanTokens { get; init; }
 
     /// <summary>
-    /// URL of the search result
+    /// Start date of the current billing period.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("url")]
-    public string? Url { get; init; }
+    [JsonPropertyName("billingPeriodStart")]
+    public DateTimeOffset? BillingPeriodStart { get; init; }
 
     /// <summary>
-    /// Markdown content if scraping was requested
+    /// End date of the current billing period.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("markdown")]
-    public string? Markdown { get; init; }
-
-    /// <summary>
-    /// HTML content if requested in formats
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("html")]
-    public string? Html { get; init; }
-
-    /// <summary>
-    /// Raw HTML content if requested in formats
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("rawHtml")]
-    public string? RawHtml { get; init; }
-
-    /// <summary>
-    /// Links found if requested in formats
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("links")]
-    public IReadOnlyList<string>? Links { get; init; }
-
-    /// <summary>
-    /// Screenshot URL if requested in formats
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("screenshot")]
-    public string? Screenshot { get; init; }
-
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("metadata")]
-    public Metadata3? Metadata { get; init; }
+    [JsonPropertyName("billingPeriodEnd")]
+    public DateTimeOffset? BillingPeriodEnd { get; init; }
 }

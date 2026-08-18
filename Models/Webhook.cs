@@ -34,5 +34,5 @@ public record Webhook
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("events")]
-    public IReadOnlyList<Event>? Events { get; init; }
+    public IReadOnlyList<Event1>? Events { get; init; }
 }

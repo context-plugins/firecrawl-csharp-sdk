@@ -9,5 +9,5 @@ public record Scrape
     /// Scrape the current page content, returns the url and the html.
     /// </summary>
     [JsonPropertyName("type")]
-    public required Type6 Type { get; init; }
+    public required Type25 Type { get; init; }
 }

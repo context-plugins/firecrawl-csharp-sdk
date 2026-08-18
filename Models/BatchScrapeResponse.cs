@@ -1,14 +1,11 @@
 using System.Text.Json.Serialization;
+using FirecrawlApi.Models.Enums;
 
 namespace FirecrawlApi.Models;
 
 public record BatchScrapeResponse
 {
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("success")]
-    public bool? Success { get; init; }
-
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("message")]
-    public string? Message { get; init; }
+    [JsonPropertyName("status")]
+    public Status7? Status { get; init; }
 }

@@ -7,5 +7,5 @@ public record CrawlResponse1
 {
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("status")]
-    public Status1? Status { get; init; }
+    public Status7? Status { get; init; }
 }

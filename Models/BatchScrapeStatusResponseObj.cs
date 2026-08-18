@@ -42,6 +42,27 @@ public record BatchScrapeStatusResponseObj
     public DateTimeOffset? ExpiresAt { get; init; }
 
     /// <summary>
+    /// The date and time when the batch scrape was started.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("createdAt")]
+    public DateTimeOffset? CreatedAt { get; init; }
+
+    /// <summary>
+    /// The date and time when the batch scrape finished. Present only when the batch scrape is in a terminal state (<c>completed</c>, <c>failed</c>, or <c>cancelled</c>).
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("completedAt")]
+    public DateTimeOffset? CompletedAt { get; init; }
+
+    /// <summary>
+    /// Batch scrape duration in seconds. For terminal batch scrapes, this is the elapsed time from <c>createdAt</c> to <c>completedAt</c>. For in-progress batch scrapes, it is the elapsed time from <c>createdAt</c> to now.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("duration")]
+    public double? Duration { get; init; }
+
+    /// <summary>
     /// The URL to retrieve the next 10MB of data. Returned if the batch scrape is not completed or if the response is larger than 10MB.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -53,5 +74,5 @@ public record BatchScrapeStatusResponseObj
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("data")]
-    public IReadOnlyList<Data1>? Data { get; init; }
+    public IReadOnlyList<Data2>? Data { get; init; }
 }

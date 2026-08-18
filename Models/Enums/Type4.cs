@@ -3,9 +3,6 @@ using FirecrawlApi.Core.Enum;
 
 namespace FirecrawlApi.Models.Enums;
 
-/// <summary>
-/// Press a key on the page
-/// </summary>
 [JsonConverter(typeof(StringEnumConverter<Type4>))]
 public sealed record Type4 : StringEnum<Type4>
 {
@@ -13,7 +10,7 @@ public sealed record Type4 : StringEnum<Type4>
     {
     }
 
-    public static readonly Type4 Press = new("press");
+    public static readonly Type4 RawHtml = new("rawHtml");
 
     public static Type4 FromValue(string value) => FromValueCore(value);
 }

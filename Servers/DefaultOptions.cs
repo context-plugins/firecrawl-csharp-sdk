@@ -11,6 +11,6 @@ public class DefaultOptions
 
     public class ProductionOptions
     {
-        public string BaseUrl { get; set; } = "https://api.firecrawl.dev/v1";
+        public string BaseUrl { get; set; } = "https://api.firecrawl.dev/v2";
     }
 }

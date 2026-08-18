@@ -9,7 +9,7 @@ public record Scroll
     /// Scroll the page or a specific element
     /// </summary>
     [JsonPropertyName("type")]
-    public required Type5 Type { get; init; }
+    public required Type24 Type { get; init; }
 
     /// <summary>
     /// Direction to scroll

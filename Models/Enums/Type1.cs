@@ -3,9 +3,6 @@ using FirecrawlApi.Core.Enum;
 
 namespace FirecrawlApi.Models.Enums;
 
-/// <summary>
-/// Take a screenshot. The links will be in the response's <c>actions.screenshots</c> array.
-/// </summary>
 [JsonConverter(typeof(StringEnumConverter<Type1>))]
 public sealed record Type1 : StringEnum<Type1>
 {
@@ -13,7 +10,7 @@ public sealed record Type1 : StringEnum<Type1>
     {
     }
 
-    public static readonly Type1 Screenshot = new("screenshot");
+    public static readonly Type1 Markdown = new("markdown");
 
     public static Type1 FromValue(string value) => FromValueCore(value);
 }

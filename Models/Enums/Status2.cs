@@ -10,11 +10,17 @@ public sealed record Status2 : StringEnum<Status2>
     {
     }
 
-    public static readonly Status2 Processing = new("processing");
+    public static readonly Status2 Queued = new("queued");
+
+    public static readonly Status2 Running = new("running");
 
     public static readonly Status2 Completed = new("completed");
 
     public static readonly Status2 Failed = new("failed");
+
+    public static readonly Status2 Partial = new("partial");
+
+    public static readonly Status2 SkippedOverlap = new("skipped_overlap");
 
     public static Status2 FromValue(string value) => FromValueCore(value);
 }

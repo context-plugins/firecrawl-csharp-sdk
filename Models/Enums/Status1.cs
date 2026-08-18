@@ -10,7 +10,11 @@ public sealed record Status1 : StringEnum<Status1>
     {
     }
 
-    public static readonly Status1 Cancelled = new("cancelled");
+    public static readonly Status1 Active = new("active");
+
+    public static readonly Status1 Paused = new("paused");
+
+    public static readonly Status1 Deleted = new("deleted");
 
     public static Status1 FromValue(string value) => FromValueCore(value);
 }

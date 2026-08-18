@@ -10,5 +10,5 @@ public record TeamTokenUsageResponse
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("data")]
-    public Data5? Data { get; init; }
+    public Data6? Data { get; init; }
 }

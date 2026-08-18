@@ -9,7 +9,7 @@ public record Click
     /// Click on an element
     /// </summary>
     [JsonPropertyName("type")]
-    public required Type2 Type { get; init; }
+    public required Type21 Type { get; init; }
 
     /// <summary>
     /// Query selector to find the element by

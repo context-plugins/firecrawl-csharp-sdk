@@ -74,5 +74,5 @@ public record CrawlStatusResponseObj
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("data")]
-    public IReadOnlyList<Data1>? Data { get; init; }
+    public IReadOnlyList<Data2>? Data { get; init; }
 }

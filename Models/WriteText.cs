@@ -9,7 +9,7 @@ public record WriteText
     /// Write text into an input field, text area, or contenteditable element. Note: You must first focus the element using a 'click' action before writing. The text will be typed character by character to simulate keyboard input.
     /// </summary>
     [JsonPropertyName("type")]
-    public required Type3 Type { get; init; }
+    public required Type22 Type { get; init; }
 
     /// <summary>
     /// Text to type

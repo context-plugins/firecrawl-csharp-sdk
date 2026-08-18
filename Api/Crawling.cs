@@ -49,6 +49,29 @@ public sealed class Crawling
             ct);
 
     /// <summary>
+    /// Preview crawl parameters generated from natural language prompt
+    /// </summary>
+    /// <param name="body"></param>
+    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="ct">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="CrawlParamsPreviewResponse"/> instance.</returns>
+    /// <exception cref="SdkException{TResult}"> of <see cref="CrawlParamsPreviewError"/> when the server returns an error response.</exception>
+    public Task<CrawlParamsPreviewResponse> CrawlParamsPreview(CrawlParamsPreviewRequest body,
+        RequestOptions? requestOptions = null,
+        CancellationToken ct = default) =>
+        _rawClient.Execute(_server.Default("/crawl/params-preview"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(body),
+            JsonResponse.Create<CrawlParamsPreviewResponse>(),
+            CrawlParamsPreviewErrorResponse.Instance,
+            [_auth.BearerAuth],
+            requestOptions,
+            ct);
+
+    /// <summary>
     /// Crawl multiple URLs based on options
     /// </summary>
     /// <param name="body"></param>

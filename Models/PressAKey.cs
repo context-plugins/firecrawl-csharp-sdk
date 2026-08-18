@@ -12,7 +12,7 @@ public record PressAKey
     /// Press a key on the page
     /// </summary>
     [JsonPropertyName("type")]
-    public required Type4 Type { get; init; }
+    public required Type23 Type { get; init; }
 
     /// <summary>
     /// Key to press

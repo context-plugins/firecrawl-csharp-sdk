@@ -6,7 +6,7 @@ namespace FirecrawlApi.Models;
 public record MissingContent
 {
     [JsonPropertyName("topic")]
-    [MaxLength(200)]
+    [StringLength(200, MinimumLength = 1)]
     public required string Topic { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]

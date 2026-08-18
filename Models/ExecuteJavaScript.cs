@@ -9,7 +9,7 @@ public record ExecuteJavaScript
     /// Execute JavaScript code on the page
     /// </summary>
     [JsonPropertyName("type")]
-    public required Type7 Type { get; init; }
+    public required Type26 Type { get; init; }
 
     /// <summary>
     /// JavaScript code to execute

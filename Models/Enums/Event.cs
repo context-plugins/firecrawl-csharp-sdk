@@ -10,13 +10,9 @@ public sealed record Event : StringEnum<Event>
     {
     }
 
-    public static readonly Event Completed = new("completed");
+    public static readonly Event MonitorPage = new("monitor.page");
 
-    public static readonly Event Page = new("page");
-
-    public static readonly Event Failed = new("failed");
-
-    public static readonly Event Started = new("started");
+    public static readonly Event MonitorCheckCompleted = new("monitor.check.completed");
 
     public static Event FromValue(string value) => FromValueCore(value);
 }

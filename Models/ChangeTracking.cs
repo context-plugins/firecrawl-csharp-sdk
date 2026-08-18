@@ -1,46 +1,39 @@
-using System;
+using System.Collections.Generic;
 using System.Text.Json.Serialization;
 using FirecrawlApi.Models.Enums;
 
 namespace FirecrawlApi.Models;
 
-/// <summary>
-/// Change tracking information if <c>changeTracking</c> is in <c>formats</c>. Only present when the <c>changeTracking</c> format is requested.
-/// </summary>
 public record ChangeTracking
 {
-    /// <summary>
-    /// The timestamp of the previous scrape that the current page is being compared against. Null if no previous scrape exists.
-    /// </summary>
-    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("previousScrapeAt")]
-    public DateTimeOffset? PreviousScrapeAt { get; init; }
+    [JsonPropertyName("type")]
+    public required Type9 Type { get; init; }
 
     /// <summary>
-    /// The result of the comparison between the two page versions. 'new' means this page did not exist before, 'same' means content has not changed, 'changed' means content has changed, 'removed' means the page was removed.
+    /// The mode to use for change tracking. 'git-diff' provides a detailed diff, and 'json' compares extracted JSON data.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("changeStatus")]
-    public ChangeStatus? ChangeStatus { get; init; }
+    [JsonPropertyName("modes")]
+    public IReadOnlyList<Mode>? Modes { get; init; }
 
     /// <summary>
-    /// The visibility of the current page/URL. 'visible' means the URL was discovered through an organic route (links or sitemap), 'hidden' means the URL was discovered through memory from previous crawls.
+    /// Schema for JSON extraction when using 'json' mode. Defines the structure of data to extract and compare. Must conform to <see href="https://json-schema.org/">JSON Schema</see>.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("visibility")]
-    public Visibility? Visibility { get; init; }
+    [JsonPropertyName("schema")]
+    public object? Schema { get; init; }
 
     /// <summary>
-    /// Git-style diff of changes when using 'git-diff' mode. Only present when the mode is set to 'git-diff'.
+    /// Prompt to use for change tracking when using 'json' mode. If not provided, the default prompt will be used.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("diff")]
-    public string? Diff { get; init; }
+    [JsonPropertyName("prompt")]
+    public string? Prompt { get; init; }
 
     /// <summary>
-    /// JSON comparison results when using 'json' mode. Only present when the mode is set to 'json'. This will emit a list of all the keys and their values from the <c>previous</c> and <c>current</c> scrapes based on the type defined in the <c>schema</c>. Example <see href="/features/change-tracking">here</see>
+    /// Tag to use for change tracking. Tags can separate change tracking history into separate "branches", where change tracking with a specific tagwill only compare to scrapes made in the same tag. If not provided, the default tag (null) will be used.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    [JsonPropertyName("json")]
-    public object? Json { get; init; }
+    [JsonPropertyName("tag")]
+    public string? Tag { get; init; }
 }
