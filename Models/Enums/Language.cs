@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using FirecrawlApi.Core.Enum;
+using Firecrawl.Core.Enum;
 
-namespace FirecrawlApi.Models.Enums;
+namespace Firecrawl.Models.Enums;
 
 /// <summary>
 /// Language of the code to execute. Use <c>node</c> for JavaScript or <c>bash</c> for agent-browser CLI commands.

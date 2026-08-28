@@ -1,6 +1,6 @@
 using System;
 
-namespace FirecrawlApi.Core.Webhooks.Signing;
+namespace Firecrawl.Core.Webhooks.Signing;
 
 internal abstract record SignatureDigestEncoding
 {

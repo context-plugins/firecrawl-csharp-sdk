@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using FirecrawlApi.Core.Enum;
+using Firecrawl.Core.Enum;
 
-namespace FirecrawlApi.Models.Enums;
+namespace Firecrawl.Models.Enums;
 
 /// <summary>
 /// PDF parsing mode. "fast": text-based extraction only (embedded text, fastest). "auto" (default): attempts fast extraction first, falls back to OCR if needed. "ocr": forces OCR parsing on every page.

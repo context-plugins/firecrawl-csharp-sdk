@@ -1,10 +1,10 @@
 using System;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using FirecrawlApi.Core.Extensions;
-using FirecrawlApi.Core.Models;
+using Firecrawl.Core.Extensions;
+using Firecrawl.Core.Models;
 
-namespace FirecrawlApi.Models.AnyOf;
+namespace Firecrawl.Models.AnyOf;
 
 [JsonConverter(typeof(SearchResearchPapersResponseConverter))]
 public record SearchResearchPapersResponse

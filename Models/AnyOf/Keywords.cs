@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using FirecrawlApi.Core.Extensions;
-using FirecrawlApi.Core.Models;
+using Firecrawl.Core.Extensions;
+using Firecrawl.Core.Models;
 
-namespace FirecrawlApi.Models.AnyOf;
+namespace Firecrawl.Models.AnyOf;
 
 /// <summary>
 /// Keywords extracted from the page, can be a string or array of strings

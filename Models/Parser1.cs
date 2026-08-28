@@ -1,9 +1,9 @@
 using System.Text.Json.Serialization;
-using FirecrawlApi.Core.Models;
-using FirecrawlApi.Core.Validation.Attributes;
-using FirecrawlApi.Models.Enums;
+using Firecrawl.Core.Models;
+using Firecrawl.Core.Validation.Attributes;
+using Firecrawl.Models.Enums;
 
-namespace FirecrawlApi.Models;
+namespace Firecrawl.Models;
 
 public record Parser1
 {

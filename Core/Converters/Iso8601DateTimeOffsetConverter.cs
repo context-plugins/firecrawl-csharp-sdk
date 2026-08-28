@@ -1,9 +1,9 @@
 using System;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using FirecrawlApi.Core.Extensions;
+using Firecrawl.Core.Extensions;
 
-namespace FirecrawlApi.Core.Converters;
+namespace Firecrawl.Core.Converters;
 
 internal sealed class Iso8601DateTimeOffsetConverter : JsonConverter<DateTimeOffset>
 {

@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using FirecrawlApi.Core.Enum;
+using Firecrawl.Core.Enum;
 
-namespace FirecrawlApi.Models.Enums;
+namespace Firecrawl.Models.Enums;
 
 /// <summary>
 /// The model to use for the agent task. spark-1-mini (default) is 60% cheaper, spark-1-pro offers higher accuracy for complex tasks

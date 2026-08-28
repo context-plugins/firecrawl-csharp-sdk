@@ -1,7 +1,7 @@
 using System;
 using System.Globalization;
 
-namespace FirecrawlApi.Core.Extensions;
+namespace Firecrawl.Core.Extensions;
 
 internal static class DateTimeOffsetExtensions
 {

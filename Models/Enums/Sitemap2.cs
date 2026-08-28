@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using FirecrawlApi.Core.Enum;
+using Firecrawl.Core.Enum;
 
-namespace FirecrawlApi.Models.Enums;
+namespace Firecrawl.Models.Enums;
 
 /// <summary>
 /// Sitemap mode when mapping. If you set it to <c>skip</c>, the sitemap won't be used to find URLs. If you set it to <c>only</c>, only URLs that are in the sitemap will be returned. By default (<c>include</c>), the sitemap and other methods will be used together to find URLs.

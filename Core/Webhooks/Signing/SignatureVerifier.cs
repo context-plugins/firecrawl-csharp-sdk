@@ -4,7 +4,7 @@ using System.Globalization;
 using System.Runtime.CompilerServices;
 using System.Text;
 
-namespace FirecrawlApi.Core.Webhooks.Signing;
+namespace Firecrawl.Core.Webhooks.Signing;
 
 internal sealed class SignatureVerifier
 {

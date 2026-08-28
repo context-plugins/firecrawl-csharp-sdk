@@ -1,8 +1,8 @@
 using System;
 using Microsoft.Extensions.Logging;
-using FirecrawlApi.Core.Configuration;
+using Firecrawl.Core.Configuration;
 
-namespace FirecrawlApi.Core.Logging;
+namespace Firecrawl.Core.Logging;
 
 internal static class LoggingEnvironment
 {

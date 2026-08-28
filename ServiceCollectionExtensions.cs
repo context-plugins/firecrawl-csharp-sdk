@@ -3,15 +3,15 @@ using System.Net.Http;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
-namespace FirecrawlApi;
+namespace Firecrawl;
 
 public static class ServiceCollectionExtensions
 {
     extension(IServiceCollection services)
     {
-        public IServiceCollection AddFirecrawlApiClient(Action<FirecrawlApiClientOptions>? configure = null)
+        public IServiceCollection AddFirecrawlClient(Action<FirecrawlClientOptions>? configure = null)
         {
-            var options = new FirecrawlApiClientOptions();
+            var options = new FirecrawlClientOptions();
             configure?.Invoke(options);
             services.AddHttpClient();
             services.AddSingleton(sp =>
@@ -23,7 +23,7 @@ public static class ServiceCollectionExtensions
                         };
                     var httpClientFactory = sp.GetRequiredService<IHttpClientFactory>();
                     var httpClient = httpClientFactory.CreateClient();
-                    return new FirecrawlApiClient(httpClient, options);
+                    return new FirecrawlClient(httpClient, options);
                 });
             return services;
         }

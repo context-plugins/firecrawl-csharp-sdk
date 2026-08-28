@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using Microsoft.Extensions.Logging;
 
-namespace FirecrawlApi.Core.Configuration;
+namespace Firecrawl.Core.Configuration;
 
 public record LoggingOptions
 {

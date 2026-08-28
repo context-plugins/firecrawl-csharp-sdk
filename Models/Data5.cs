@@ -1,8 +1,8 @@
 using System;
 using System.Text.Json.Serialization;
-using FirecrawlApi.Core.Models;
+using Firecrawl.Core.Models;
 
-namespace FirecrawlApi.Models;
+namespace Firecrawl.Models;
 
 public record Data5
 {

@@ -1,3 +1,3 @@
-namespace FirecrawlApi.Core.Models;
+namespace Firecrawl.Core.Models;
 
 public readonly record struct HeaderParam(string Key, object? Value);

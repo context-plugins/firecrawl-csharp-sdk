@@ -6,7 +6,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace FirecrawlApi.Core.Webhooks;
+namespace Firecrawl.Core.Webhooks;
 
 public sealed class WebhookRequest
 {

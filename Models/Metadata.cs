@@ -1,12 +1,11 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using FirecrawlApi.Core.Models;
-using FirecrawlApi.Core.Validation;
-using FirecrawlApi.Core.Validation.Attributes;
-using FirecrawlApi.Models.AnyOf;
-using FirecrawlApi.Models.Enums;
+using Firecrawl.Core.Models;
+using Firecrawl.Core.Validation;
+using Firecrawl.Core.Validation.Attributes;
+using Firecrawl.Models.AnyOf;
 
-namespace FirecrawlApi.Models;
+namespace Firecrawl.Models;
 
 public record Metadata
 {
@@ -29,7 +28,7 @@ public record Metadata
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("language")]
-    public Language? Language { get; init; }
+    public Language1? Language { get; init; }
 
     /// <summary>
     /// The original URL that was requested. May differ from the page's final URL if redirects occurred.

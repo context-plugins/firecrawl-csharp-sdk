@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace FirecrawlApi.Core.Exceptions;
+namespace Firecrawl.Core.Exceptions;
 
 public sealed class AuthSchemeException : Exception
 {

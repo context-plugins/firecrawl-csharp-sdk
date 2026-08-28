@@ -1,6 +1,6 @@
 using System;
 
-namespace FirecrawlApi.Core.Exceptions;
+namespace Firecrawl.Core.Exceptions;
 
 public sealed class SdkException<TError> : Exception
 {

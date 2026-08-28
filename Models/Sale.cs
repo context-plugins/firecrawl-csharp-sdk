@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using FirecrawlApi.Core.Models;
+using Firecrawl.Core.Models;
 
-namespace FirecrawlApi.Models;
+namespace Firecrawl.Models;
 
 /// <summary>
 /// Sale/discount information for the variant, present when the variant is discounted.

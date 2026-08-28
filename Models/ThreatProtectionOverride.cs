@@ -1,11 +1,11 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
-using FirecrawlApi.Core.Models;
-using FirecrawlApi.Core.Validation.Attributes;
-using FirecrawlApi.Models.Enums;
+using Firecrawl.Core.Models;
+using Firecrawl.Core.Validation.Attributes;
+using Firecrawl.Models.Enums;
 
-namespace FirecrawlApi.Models;
+namespace Firecrawl.Models;
 
 /// <summary>
 /// Per-request <see href="https://docs.firecrawl.dev/features/threat-protection">Threat Protection</see> override. Fields you provide replace the corresponding fields of your organization's policy for this request only; omitted fields keep their organization-level values. Requires Threat Protection to be enabled for your team (enterprise feature) — otherwise the request is rejected with a 403. If your organization has disabled request overrides, any request that includes this object is rejected with a 403. If Threat Protection is enforced for your team, <c>mode</c> may not be set to <c>off</c>.

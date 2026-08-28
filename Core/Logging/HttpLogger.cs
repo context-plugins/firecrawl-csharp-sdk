@@ -8,9 +8,9 @@ using System.Text;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
-using FirecrawlApi.Core.Configuration;
+using Firecrawl.Core.Configuration;
 
-namespace FirecrawlApi.Core.Logging;
+namespace Firecrawl.Core.Logging;
 
 internal sealed class HttpLogger
 {

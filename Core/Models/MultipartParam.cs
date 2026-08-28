@@ -1,4 +1,4 @@
-namespace FirecrawlApi.Core.Models;
+namespace Firecrawl.Core.Models;
 
 internal readonly record struct MultipartParam(
     string? Key,

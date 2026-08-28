@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using FirecrawlApi.Core.Models;
+using Firecrawl.Core.Models;
 
-namespace FirecrawlApi.Models;
+namespace Firecrawl.Models;
 
 /// <summary>
 /// Results of the actions specified in the <c>actions</c> parameter. Only present if the <c>actions</c> parameter was provided in the request

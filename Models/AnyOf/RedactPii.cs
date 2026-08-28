@@ -1,10 +1,10 @@
 using System;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using FirecrawlApi.Core.Extensions;
-using FirecrawlApi.Core.Models;
+using Firecrawl.Core.Extensions;
+using Firecrawl.Core.Models;
 
-namespace FirecrawlApi.Models.AnyOf;
+namespace Firecrawl.Models.AnyOf;
 
 /// <summary>
 /// Redact personally identifiable information from returned markdown. Pass <c>true</c> to use defaults, or an object to tune mode, entities, and replacement style.

@@ -1,7 +1,7 @@
-using FirecrawlApi.Core.Models;
-using FirecrawlApi.Servers;
+using Firecrawl.Core.Models;
+using Firecrawl.Servers;
 
-namespace FirecrawlApi;
+namespace Firecrawl;
 
 public class Server
 {

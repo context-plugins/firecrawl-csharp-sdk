@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json;
-using FirecrawlApi.Core.Models;
+using Firecrawl.Core.Models;
 
-namespace FirecrawlApi.Core;
+namespace Firecrawl.Core;
 
 internal static class ParameterFlattener
 {

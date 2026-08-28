@@ -4,9 +4,9 @@ using System.Linq;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
-using FirecrawlApi.Core.Models;
+using Firecrawl.Core.Models;
 
-namespace FirecrawlApi.Core.Request;
+namespace Firecrawl.Core.Request;
 
 internal sealed class FormRequest : IRequest
 {

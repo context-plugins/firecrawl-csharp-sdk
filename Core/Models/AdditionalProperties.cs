@@ -4,9 +4,9 @@ using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Text.Json;
-using FirecrawlApi.Core.Extensions;
+using Firecrawl.Core.Extensions;
 
-namespace FirecrawlApi.Core.Models;
+namespace Firecrawl.Core.Models;
 
 public sealed class AdditionalProperties : IDictionary<string, JsonElement>, IEquatable<AdditionalProperties>
 {

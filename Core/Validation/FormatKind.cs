@@ -1,4 +1,4 @@
-namespace FirecrawlApi.Core.Validation;
+namespace Firecrawl.Core.Validation;
 
 public enum FormatKind
 {

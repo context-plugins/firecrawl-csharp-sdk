@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace FirecrawlApi.Core.Webhooks.Signing;
+namespace Firecrawl.Core.Webhooks.Signing;
 
 internal abstract record MessageSegment
 {

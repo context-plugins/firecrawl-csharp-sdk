@@ -6,7 +6,7 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace FirecrawlApi.Core.ErrorResponse;
+namespace Firecrawl.Core.ErrorResponse;
 
 public sealed class RawError
 {

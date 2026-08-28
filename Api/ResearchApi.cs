@@ -2,18 +2,18 @@ using System;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using FirecrawlApi.Core;
-using FirecrawlApi.Core.Exceptions;
-using FirecrawlApi.Core.Extensions;
-using FirecrawlApi.Core.Models;
-using FirecrawlApi.Core.Request;
-using FirecrawlApi.Core.Response;
-using FirecrawlApi.Errors;
-using FirecrawlApi.Models;
-using FirecrawlApi.Models.AnyOf;
-using FirecrawlApi.Models.Enums;
+using Firecrawl.Core;
+using Firecrawl.Core.Exceptions;
+using Firecrawl.Core.Extensions;
+using Firecrawl.Core.Models;
+using Firecrawl.Core.Request;
+using Firecrawl.Core.Response;
+using Firecrawl.Errors;
+using Firecrawl.Models;
+using Firecrawl.Models.AnyOf;
+using Firecrawl.Models.Enums;
 
-namespace FirecrawlApi.Api;
+namespace Firecrawl.Api;
 
 public sealed class ResearchApi
 {

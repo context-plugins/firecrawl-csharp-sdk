@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using FirecrawlApi.Core.Models;
+using Firecrawl.Core.Models;
 
-namespace FirecrawlApi.Models;
+namespace Firecrawl.Models;
 
 /// <summary>
 /// Schedule for monitor checks. Provide either <c>cron</c> or <c>text</c>.

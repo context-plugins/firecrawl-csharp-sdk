@@ -3,9 +3,9 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
-using FirecrawlApi.Core.Extensions;
+using Firecrawl.Core.Extensions;
 
-namespace FirecrawlApi.Core.Response;
+namespace Firecrawl.Core.Response;
 
 internal sealed class JsonResponse<TResponse> : IResponse<TResponse>
 {

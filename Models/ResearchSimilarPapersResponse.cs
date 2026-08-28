@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using FirecrawlApi.Core.Models;
-using FirecrawlApi.Core.Validation.Attributes;
+using Firecrawl.Core.Models;
+using Firecrawl.Core.Validation.Attributes;
 
-namespace FirecrawlApi.Models;
+namespace Firecrawl.Models;
 
 public record ResearchSimilarPapersResponse
 {

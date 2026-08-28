@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using Microsoft.Extensions.Logging;
-using FirecrawlApi.Core.Hooks;
+using Firecrawl.Core.Hooks;
 
-namespace FirecrawlApi.Core;
+namespace Firecrawl.Core;
 
 public sealed record RequestOptions
 {

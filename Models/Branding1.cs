@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using FirecrawlApi.Core.Models;
-using FirecrawlApi.Models.Enums;
+using Firecrawl.Core.Models;
+using Firecrawl.Models.Enums;
 
-namespace FirecrawlApi.Models;
+namespace Firecrawl.Models;
 
 /// <summary>
 /// Branding information extracted from the page if <c>branding</c> is in <c>formats</c>. Includes colors, fonts, typography, spacing, components, and more.

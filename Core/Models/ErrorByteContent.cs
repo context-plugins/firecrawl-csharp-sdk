@@ -1,7 +1,7 @@
 using System;
 using System.Net.Http.Headers;
 
-namespace FirecrawlApi.Core.Models;
+namespace Firecrawl.Core.Models;
 
 public sealed class ErrorByteContent
 {

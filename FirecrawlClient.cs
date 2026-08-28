@@ -1,17 +1,17 @@
 using System.Net.Http;
-using FirecrawlApi.Api;
-using FirecrawlApi.Core;
-using FirecrawlApi.Core.Logging;
-using FirecrawlApi.Core.Models;
+using Firecrawl.Api;
+using Firecrawl.Core;
+using Firecrawl.Core.Logging;
+using Firecrawl.Core.Models;
 
-namespace FirecrawlApi;
+namespace Firecrawl;
 
 /// <summary>
 /// API for interacting with Firecrawl services to perform web scraping and crawling tasks.
 /// </summary>
-public sealed class FirecrawlApiClient
+public sealed class FirecrawlClient
 {
-    public FirecrawlApiClient(HttpClient httpClient, FirecrawlApiClientOptions options)
+    public FirecrawlClient(HttpClient httpClient, FirecrawlClientOptions options)
     {
         var server = new Server(options.Environment, options.Server);
         var queryParameterFactory = new QueryParameterFactory([]);
@@ -19,14 +19,14 @@ public sealed class FirecrawlApiClient
         var urlFactory = new UriFactory(queryParameterFactory, templateParamsFactory);
         var httpStatusPolicy = new HttpStatusPolicy([]);
         var headersFactory =
-            new HeadersFactory([new HeaderParam("User-Agent", "FirecrawlApiClient/v2 CSharp"),
+            new HeadersFactory([new HeaderParam("User-Agent", "FirecrawlClient/v2 CSharp"),
                     new HeaderParam("X-APIMatic-Lang", "CSharp"),
                     new HeaderParam("X-APIMatic-Package-Version", "v2"),
                     new HeaderParam("X-APIMatic-Gen-Version", "4.0.0"),
                     new HeaderParam("X-APIMatic-OS", RuntimeEnvironment.Os),
                     new HeaderParam("X-APIMatic-Runtime", RuntimeEnvironment.Runtime)]);
         var resiliencePipelineFactory = new ResiliencePipelineFactory(options.Retry);
-        var httpLogger = new HttpLogger(options.Logging, "FirecrawlApiClient");
+        var httpLogger = new HttpLogger(options.Logging, "FirecrawlClient");
         var rawClient =
             new RawClient(httpClient,
                 urlFactory,

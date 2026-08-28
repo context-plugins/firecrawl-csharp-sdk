@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Net.Http;
-using FirecrawlApi.Core.Authentication;
-using FirecrawlApi.Core.Request;
+using Firecrawl.Core.Authentication;
+using Firecrawl.Core.Request;
 
-namespace FirecrawlApi.Core.Models;
+namespace Firecrawl.Core.Models;
 
 internal sealed class ApiRequest
 {

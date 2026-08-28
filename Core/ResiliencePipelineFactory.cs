@@ -7,11 +7,11 @@ using System.Threading.Tasks;
 using Polly;
 using Polly.Retry;
 using Polly.Timeout;
-using FirecrawlApi.Core.Configuration;
-using FirecrawlApi.Core.Logging;
-using FirecrawlApi.Core.Request;
+using Firecrawl.Core.Configuration;
+using Firecrawl.Core.Logging;
+using Firecrawl.Core.Request;
 
-namespace FirecrawlApi.Core;
+namespace Firecrawl.Core;
 
 internal sealed class ResiliencePipelineFactory
 {

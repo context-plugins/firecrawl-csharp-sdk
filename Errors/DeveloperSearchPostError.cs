@@ -1,10 +1,10 @@
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using FirecrawlApi.Core.ErrorResponse;
-using FirecrawlApi.Core.Models;
+using Firecrawl.Core.ErrorResponse;
+using Firecrawl.Core.Models;
 
-namespace FirecrawlApi.Errors;
+namespace Firecrawl.Errors;
 
 public sealed class DeveloperSearchPostError : ApiError
 {

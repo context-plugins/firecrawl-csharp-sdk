@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using FirecrawlApi.Core.Enum;
+using Firecrawl.Core.Enum;
 
-namespace FirecrawlApi.Models.Enums;
+namespace Firecrawl.Models.Enums;
 
 /// <summary>
 /// Redaction strategy. <c>accurate</c> is model-only and optimized for precision, <c>aggressive</c> increases recall with additional heuristics, and <c>fast</c> uses heuristics without the model call.

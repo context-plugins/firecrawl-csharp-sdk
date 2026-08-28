@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace FirecrawlApi.Core.Webhooks;
+namespace Firecrawl.Core.Webhooks;
 
 public abstract class WebhookEventParser<TEvent>
     where TEvent : class

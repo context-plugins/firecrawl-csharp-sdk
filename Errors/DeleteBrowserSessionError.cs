@@ -1,11 +1,11 @@
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using FirecrawlApi.Core.ErrorResponse;
-using FirecrawlApi.Core.Models;
-using FirecrawlApi.Models;
+using Firecrawl.Core.ErrorResponse;
+using Firecrawl.Core.Models;
+using Firecrawl.Models;
 
-namespace FirecrawlApi.Errors;
+namespace Firecrawl.Errors;
 
 public sealed class DeleteBrowserSessionError : ApiError
 {

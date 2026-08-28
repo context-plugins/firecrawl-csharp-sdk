@@ -1,7 +1,7 @@
 using System;
 using System.Net.Http.Headers;
 
-namespace FirecrawlApi.Core.Pagination.States;
+namespace Firecrawl.Core.Pagination.States;
 
 internal sealed record KeysetState<TResponse> : IPageState<TResponse, KeysetState<TResponse>>
 {

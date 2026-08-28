@@ -2,10 +2,10 @@ using System;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using FirecrawlApi.Core.Models;
-using FirecrawlApi.Core.Response;
+using Firecrawl.Core.Models;
+using Firecrawl.Core.Response;
 
-namespace FirecrawlApi.Core.ErrorResponse;
+namespace Firecrawl.Core.ErrorResponse;
 
 public abstract class ApiError
 {

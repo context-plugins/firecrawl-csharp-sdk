@@ -1,11 +1,11 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using FirecrawlApi.Core.Models;
-using FirecrawlApi.Core.Validation.Attributes;
-using FirecrawlApi.Models.AnyOf;
-using FirecrawlApi.Models.Enums;
+using Firecrawl.Core.Models;
+using Firecrawl.Core.Validation.Attributes;
+using Firecrawl.Models.AnyOf;
+using Firecrawl.Models.Enums;
 
-namespace FirecrawlApi.Models;
+namespace Firecrawl.Models;
 
 public record BatchScrapeRequest
 {
@@ -37,7 +37,7 @@ public record BatchScrapeRequest
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("formats")]
-    public IReadOnlyList<Format>? Formats { get; init; }
+    public IReadOnlyList<Format1>? Formats { get; init; }
 
     /// <summary>
     /// Only return the main content of the page excluding headers, navs, footers, etc. This is a deterministic HTML-level filter applied before markdown is generated; no LLM is involved.

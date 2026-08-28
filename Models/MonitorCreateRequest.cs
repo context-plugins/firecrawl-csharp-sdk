@@ -1,11 +1,11 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
-using FirecrawlApi.Core.Models;
-using FirecrawlApi.Core.Validation.Attributes;
-using FirecrawlApi.Models.AnyOf;
+using Firecrawl.Core.Models;
+using Firecrawl.Core.Validation.Attributes;
+using Firecrawl.Models.AnyOf;
 
-namespace FirecrawlApi.Models;
+namespace Firecrawl.Models;
 
 public record MonitorCreateRequest
 {

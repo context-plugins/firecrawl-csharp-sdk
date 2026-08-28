@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace FirecrawlApi.Core.Webhooks.Signing;
+namespace Firecrawl.Core.Webhooks.Signing;
 
 internal abstract record SignatureHeaderFormat
 {

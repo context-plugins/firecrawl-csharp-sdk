@@ -6,18 +6,18 @@ using System.Threading;
 using System.Threading.Tasks;
 using Polly;
 using Polly.Timeout;
-using FirecrawlApi.Core.Authentication;
-using FirecrawlApi.Core.ErrorResponse;
-using FirecrawlApi.Core.Extensions;
-using FirecrawlApi.Core.Hooks;
-using FirecrawlApi.Core.Logging;
-using FirecrawlApi.Core.Models;
-using FirecrawlApi.Core.Pagination;
-using FirecrawlApi.Core.Pagination.States;
-using FirecrawlApi.Core.Request;
-using FirecrawlApi.Core.Response;
+using Firecrawl.Core.Authentication;
+using Firecrawl.Core.ErrorResponse;
+using Firecrawl.Core.Extensions;
+using Firecrawl.Core.Hooks;
+using Firecrawl.Core.Logging;
+using Firecrawl.Core.Models;
+using Firecrawl.Core.Pagination;
+using Firecrawl.Core.Pagination.States;
+using Firecrawl.Core.Request;
+using Firecrawl.Core.Response;
 
-namespace FirecrawlApi.Core;
+namespace Firecrawl.Core;
 
 internal sealed class RawClient
 {

@@ -1,6 +1,6 @@
-using FirecrawlApi.Core.Models;
+using Firecrawl.Core.Models;
 
-namespace FirecrawlApi.Servers;
+namespace Firecrawl.Servers;
 
 public class DefaultOptions
 {

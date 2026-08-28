@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Net.Http.Headers;
-using FirecrawlApi.Core.Models;
+using Firecrawl.Core.Models;
 
-namespace FirecrawlApi.Core.Extensions;
+namespace Firecrawl.Core.Extensions;
 
 internal static class HttpRequestExtensions
 {

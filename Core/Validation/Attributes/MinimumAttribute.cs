@@ -1,7 +1,7 @@
 using System;
 using System.ComponentModel.DataAnnotations;
 
-namespace FirecrawlApi.Core.Validation.Attributes;
+namespace Firecrawl.Core.Validation.Attributes;
 
 [AttributeUsage(AttributeTargets.Property | AttributeTargets.Field)]
 public sealed class MinimumAttribute : ValidationAttribute

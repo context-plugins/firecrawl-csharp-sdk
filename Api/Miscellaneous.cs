@@ -1,14 +1,14 @@
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using FirecrawlApi.Core;
-using FirecrawlApi.Core.ErrorResponse;
-using FirecrawlApi.Core.Exceptions;
-using FirecrawlApi.Core.Request;
-using FirecrawlApi.Core.Response;
-using FirecrawlApi.Models;
+using Firecrawl.Core;
+using Firecrawl.Core.ErrorResponse;
+using Firecrawl.Core.Exceptions;
+using Firecrawl.Core.Request;
+using Firecrawl.Core.Response;
+using Firecrawl.Models;
 
-namespace FirecrawlApi.Api;
+namespace Firecrawl.Api;
 
 public sealed class Miscellaneous
 {
