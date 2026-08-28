@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Models;
 using FirecrawlApi.Core.Validation;
 using FirecrawlApi.Core.Validation.Attributes;
 using FirecrawlApi.Models.Enums;
@@ -79,4 +80,7 @@ public record MapRequest
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("threatProtection")]
     public ThreatProtectionOverride? ThreatProtection { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

@@ -1,5 +1,6 @@
 using System;
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Models;
 
 namespace FirecrawlApi.Models;
 
@@ -32,4 +33,7 @@ public record Data6
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("billingPeriodEnd")]
     public DateTimeOffset? BillingPeriodEnd { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

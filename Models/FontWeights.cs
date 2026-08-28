@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Models;
 
 namespace FirecrawlApi.Models;
 
@@ -22,4 +23,7 @@ public record FontWeights
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("bold")]
     public int? Bold { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

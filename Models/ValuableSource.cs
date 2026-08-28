@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Models;
 using FirecrawlApi.Core.Validation;
 using FirecrawlApi.Core.Validation.Attributes;
 
@@ -15,4 +16,7 @@ public record ValuableSource
     [JsonPropertyName("reason")]
     [MaxLength(1000)]
     public string? Reason { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

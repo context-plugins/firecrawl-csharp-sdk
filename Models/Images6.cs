@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Models;
 
 namespace FirecrawlApi.Models;
 
@@ -45,4 +46,7 @@ public record Images6
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("position")]
     public int? Position { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

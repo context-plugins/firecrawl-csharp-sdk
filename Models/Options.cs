@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Models;
 
 namespace FirecrawlApi.Models;
 
@@ -10,4 +11,7 @@ public record Options
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("scrapeOptions")]
     public ScrapeOptions? ScrapeOptions { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

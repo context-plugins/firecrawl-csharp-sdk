@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Models;
 
 namespace FirecrawlApi.Models;
 
@@ -35,4 +36,7 @@ public record SearchResponse
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("creditsUsed")]
     public int? CreditsUsed { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

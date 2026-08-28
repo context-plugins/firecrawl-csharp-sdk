@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Models;
 using FirecrawlApi.Core.Validation.Attributes;
 using FirecrawlApi.Models.AnyOf;
 
@@ -53,4 +54,7 @@ public record MonitorCreateRequest
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("judgeEnabled")]
     public bool? JudgeEnabled { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

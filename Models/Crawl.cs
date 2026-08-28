@@ -1,5 +1,6 @@
 using System;
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Models;
 using FirecrawlApi.Core.Validation;
 using FirecrawlApi.Core.Validation.Attributes;
 
@@ -31,4 +32,7 @@ public record Crawl
     /// </summary>
     [JsonPropertyName("options")]
     public required Options Options { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

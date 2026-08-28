@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Models;
 using FirecrawlApi.Core.Validation.Attributes;
 using FirecrawlApi.Models.Enums;
 
@@ -59,4 +60,7 @@ public record SearchTarget
     [JsonPropertyName("excludeDomains")]
     [MaxLength(50)]
     public IReadOnlyList<string>? ExcludeDomains { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

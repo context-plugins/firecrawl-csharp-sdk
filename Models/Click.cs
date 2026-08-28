@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Models;
 using FirecrawlApi.Models.Enums;
 
 namespace FirecrawlApi.Models;
@@ -22,4 +23,7 @@ public record Click
     /// </summary>
     [JsonPropertyName("all")]
     public bool? All { get; init; } = false;
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

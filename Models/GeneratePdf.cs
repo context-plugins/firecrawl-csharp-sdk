@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Models;
 using FirecrawlApi.Models.Enums;
 
 namespace FirecrawlApi.Models;
@@ -28,4 +29,7 @@ public record GeneratePdf
     /// </summary>
     [JsonPropertyName("scale")]
     public double? Scale { get; init; } = 1d;
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

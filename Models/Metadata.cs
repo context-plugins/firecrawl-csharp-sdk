@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Models;
 using FirecrawlApi.Core.Validation;
 using FirecrawlApi.Core.Validation.Attributes;
 using FirecrawlApi.Models.AnyOf;
@@ -115,4 +116,7 @@ public record Metadata
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("concurrencyQueueDurationMs")]
     public double? ConcurrencyQueueDurationMs { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

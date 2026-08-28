@@ -1,5 +1,6 @@
 using System;
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Models;
 using FirecrawlApi.Models.Enums;
 
 namespace FirecrawlApi.Models;
@@ -31,4 +32,7 @@ public record ExtractStatusResponse
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("tokensUsed")]
     public int? TokensUsed { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

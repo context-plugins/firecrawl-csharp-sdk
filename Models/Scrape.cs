@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Models;
 using FirecrawlApi.Models.Enums;
 
 namespace FirecrawlApi.Models;
@@ -10,4 +11,7 @@ public record Scrape
     /// </summary>
     [JsonPropertyName("type")]
     public required Type25 Type { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

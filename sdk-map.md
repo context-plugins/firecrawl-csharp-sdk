@@ -53,6 +53,7 @@ All `FirecrawlApiClientOptions` properties (source: `FirecrawlApiClientOptions.c
 | `Retry` | `RetryOptions` |
 | `Logging` | `LoggingOptions` |
 | `Server` | `ServerOptions` |
+| `Hooks` | `IReadOnlyList<SdkHook>` |
 | `BearerAuth` | `string?` |
 
 `RetryOptions` members (namespace `FirecrawlApi.Core.Configuration` — add `using FirecrawlApi.Core.Configuration;`; source: `Core/Configuration/RetryOptions.cs`; all members are `required`, so build a full instance or start from `RetryOptions.Default()`):

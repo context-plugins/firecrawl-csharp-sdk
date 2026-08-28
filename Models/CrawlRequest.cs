@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Models;
 using FirecrawlApi.Core.Validation;
 using FirecrawlApi.Core.Validation.Attributes;
 using FirecrawlApi.Models.Enums;
@@ -140,4 +141,7 @@ public record CrawlRequest
     /// </summary>
     [JsonPropertyName("zeroDataRetention")]
     public bool? ZeroDataRetention { get; init; } = false;
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

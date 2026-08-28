@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Models;
 
 namespace FirecrawlApi.Models;
 
@@ -26,4 +27,7 @@ public record MonitorSchedule
     /// </summary>
     [JsonPropertyName("timezone")]
     public string? Timezone { get; init; } = "UTC";
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Models;
 
 namespace FirecrawlApi.Models;
 
@@ -9,4 +10,7 @@ public record ResearchPaperMetadataResponse
 
     [JsonPropertyName("paper")]
     public required ResearchPaperMetadata Paper { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

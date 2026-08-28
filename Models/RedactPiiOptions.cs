@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Models;
 using FirecrawlApi.Models.Enums;
 
 namespace FirecrawlApi.Models;
@@ -27,4 +28,7 @@ public record RedactPiiOptions
     /// </summary>
     [JsonPropertyName("replaceStyle")]
     public ReplaceStyle? ReplaceStyle { get; init; } = ReplaceStyle.Tag;
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

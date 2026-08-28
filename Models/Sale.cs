@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Models;
 
 namespace FirecrawlApi.Models;
 
@@ -12,4 +13,7 @@ public record Sale
     /// </summary>
     [JsonPropertyName("originalPrice")]
     public required OriginalPrice OriginalPrice { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

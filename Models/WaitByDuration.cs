@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Models;
 using FirecrawlApi.Core.Validation.Attributes;
 using FirecrawlApi.Models.Enums;
 
@@ -18,4 +19,7 @@ public record WaitByDuration
     [JsonPropertyName("milliseconds")]
     [Minimum(1)]
     public required int Milliseconds { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

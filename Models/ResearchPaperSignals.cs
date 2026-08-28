@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Models;
 using FirecrawlApi.Core.Validation.Attributes;
 
 namespace FirecrawlApi.Models;
@@ -29,4 +30,7 @@ public record ResearchPaperSignals
     [JsonPropertyName("seedOverlap")]
     [Minimum(0)]
     public required int SeedOverlap { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

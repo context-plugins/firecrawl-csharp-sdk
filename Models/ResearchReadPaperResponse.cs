@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Models;
 
 namespace FirecrawlApi.Models;
 
@@ -19,4 +20,7 @@ public record ResearchReadPaperResponse
 
     [JsonPropertyName("passages")]
     public required IReadOnlyList<ResearchPassage> Passages { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }
