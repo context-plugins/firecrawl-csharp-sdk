@@ -8,6 +8,7 @@ Accessor: `client.Search` · Source: `Api/Search.cs` · 2 operations
 
 ### SearchAndScrape
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `SearchAndScrape(SearchRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `SearchResponse`
 - **Error**: `SdkException<SearchAndScrapeError>` — **Case A (typed)**
@@ -23,6 +24,7 @@ Accessor: `client.Search` · Source: `Api/Search.cs` · 2 operations
 
 ### SubmitSearchFeedback
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `SubmitSearchFeedback(Guid jobId, SearchFeedbackRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `FeedbackResponse`
 - **Error**: `SdkException<SubmitSearchFeedbackError>` — **Case A (typed)**

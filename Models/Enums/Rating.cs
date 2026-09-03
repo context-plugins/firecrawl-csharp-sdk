@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using Firecrawl.Core.Enum;
+using FirecrawlApi.Core.Enum;
 
-namespace Firecrawl.Models.Enums;
+namespace FirecrawlApi.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<Rating>))]
 public sealed record Rating : StringEnum<Rating>

@@ -1,9 +1,8 @@
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
-using Firecrawl.Core.Models;
-using Firecrawl.Models.Enums;
+using FirecrawlApi.Core.Models;
 
-namespace Firecrawl.Models;
+namespace FirecrawlApi.Models;
 
 /// <summary>
 /// Ask a natural-language question about the page. Returns the answer in the response <c>answer</c> field.
@@ -11,7 +10,7 @@ namespace Firecrawl.Models;
 public record Question
 {
     [JsonPropertyName("type")]
-    public required Type15 Type { get; init; }
+    public string Type { get; } = "question";
 
     /// <summary>
     /// The question to answer about the page. Maximum 10,000 characters.

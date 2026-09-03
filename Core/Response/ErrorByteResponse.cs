@@ -1,9 +1,9 @@
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using Firecrawl.Core.Models;
+using FirecrawlApi.Core.Models;
 
-namespace Firecrawl.Core.Response;
+namespace FirecrawlApi.Core.Response;
 
 internal sealed class ErrorByteResponse : IResponse<ErrorByteContent>
 {

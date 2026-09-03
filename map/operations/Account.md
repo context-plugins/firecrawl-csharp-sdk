@@ -8,6 +8,7 @@ Accessor: `client.Account` · Source: `Api/Account.cs` · 1 operation
 
 ### GetActivity
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `GetActivity(Endpoint1? endpoint, string? cursor, int? limit = 50, RequestOptions? requestOptions = null, CancellationToken ct = default)`
   - `endpoint` — nullable, no default → **must pass explicitly**
   - `cursor` — nullable, no default → **must pass explicitly**

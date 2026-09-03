@@ -1,7 +1,7 @@
 using System;
 using System.Text;
 
-namespace Firecrawl.Core.Authentication.Basic;
+namespace FirecrawlApi.Core.Authentication.Basic;
 
 public sealed class BasicAuthCredentials
 {

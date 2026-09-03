@@ -1,8 +1,7 @@
 using System.Text.Json.Serialization;
-using Firecrawl.Core.Models;
-using Firecrawl.Models.Enums;
+using FirecrawlApi.Core.Models;
 
-namespace Firecrawl.Models;
+namespace FirecrawlApi.Models;
 
 /// <summary>
 /// Extract best-quality video from supported video URLs, e.g. YouTube. Returns a signed GCS URL.
@@ -10,7 +9,7 @@ namespace Firecrawl.Models;
 public record Video
 {
     [JsonPropertyName("type")]
-    public required Type14 Type { get; init; }
+    public string Type { get; } = "video";
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

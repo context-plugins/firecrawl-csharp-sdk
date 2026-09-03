@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using Firecrawl.Core.Models;
+using FirecrawlApi.Core.Models;
 
-namespace Firecrawl.Models;
+namespace FirecrawlApi.Models;
 
 /// <summary>
 /// Snapshot of the current JSON extraction at this run. Present on JSON-extraction and mixed-mode monitors; absent for markdown-only monitors.

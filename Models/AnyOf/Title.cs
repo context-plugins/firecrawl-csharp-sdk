@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Firecrawl.Core.Extensions;
-using Firecrawl.Core.Models;
+using FirecrawlApi.Core.Extensions;
+using FirecrawlApi.Core.Models;
 
-namespace Firecrawl.Models.AnyOf;
+namespace FirecrawlApi.Models.AnyOf;
 
 /// <summary>
 /// Title extracted from the page, can be a string or array of strings

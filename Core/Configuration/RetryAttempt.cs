@@ -1,7 +1,7 @@
 using System;
 using System.Net;
 
-namespace Firecrawl.Core.Configuration;
+namespace FirecrawlApi.Core.Configuration;
 
 public sealed record RetryAttempt
 {

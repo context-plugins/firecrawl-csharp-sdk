@@ -1,8 +1,8 @@
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
-using Firecrawl.Core.Models;
+using FirecrawlApi.Core.Models;
 
-namespace Firecrawl.Models;
+namespace FirecrawlApi.Models;
 
 /// <summary>
 /// Enable persistent browser storage across scrape and interact sessions. Pass a profile when scraping to preserve cookies, localStorage, and session data. Sessions with the same profile name share browser state.

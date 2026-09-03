@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using Firecrawl.Core.Enum;
+using FirecrawlApi.Core.Enum;
 
-namespace Firecrawl.Models.Enums;
+namespace FirecrawlApi.Models.Enums;
 
 /// <summary>
 /// Proxy mode for parse uploads. <c>/parse</c> supports only <c>basic</c> and <c>auto</c>.

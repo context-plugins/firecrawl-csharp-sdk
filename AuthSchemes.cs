@@ -1,13 +1,13 @@
-using Firecrawl.Core.Authentication;
-using Firecrawl.Core.Authentication.Bearer;
+using FirecrawlApi.Core.Authentication;
+using FirecrawlApi.Core.Authentication.Bearer;
 
-namespace Firecrawl;
+namespace FirecrawlApi;
 
 internal sealed class AuthSchemes
 {
     public IAuthScheme BearerAuth { get; }
 
-    public AuthSchemes(FirecrawlClientOptions options)
+    public AuthSchemes(FirecrawlApiClientOptions options)
     {
         BearerAuth = BearerAuthScheme.Create(options.BearerAuth);
     }

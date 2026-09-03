@@ -2,9 +2,9 @@ using System.Net.Http;
 using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Firecrawl.Core.Extensions;
+using FirecrawlApi.Core.Extensions;
 
-namespace Firecrawl.Core.Request;
+namespace FirecrawlApi.Core.Request;
 
 internal sealed class JsonRequest<TData>(TData data, JsonSerializerOptions options) : IRequest
 {

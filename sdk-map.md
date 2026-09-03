@@ -1,20 +1,20 @@
 <!-- Generated file — do not edit; regenerated with the SDK. -->
 
-# SDK map — Firecrawl (.NET)
+# SDK map — Firecrawl API (.NET)
 
 > A generated table of contents for this SDK. Consult this map and its sub-pages to learn signatures, error types, and server/auth wiring **by lookup**. Model shapes and enum values are *not* duplicated here — the map names the file declaring each type; read the shape there. The compiler is the backstop: a wrong name fails to build.
 
 |  |  |
 | --- | --- |
-| SDK display name | Firecrawl |
-| Root namespace | `Firecrawl` |
+| SDK display name | Firecrawl API |
+| Root namespace | `FirecrawlApi` |
 | Target framework | `netstandard2.0` (C# `LangVersion 14`, `Nullable enable`) |
 | API spec version | `v2` |
 | Generator | APIMatic |
 
 Staleness check: the API spec version above changes when the SDK is regenerated from a new spec. If a lookup here fails to compile, trust the compiler and re-read the source file named in the row.
 
-All `Source` paths on this map and its sub-pages are relative to the **SDK root** — the directory holding this file and `Firecrawl.csproj` — never to the page that carries them. Open them as-is from the SDK root, from any page; if the SDK sits under a subdirectory of a larger repo, prefix that subdirectory.
+All `Source` paths on this map and its sub-pages are relative to the **SDK root** — the directory holding this file and `FirecrawlApi.csproj` — never to the page that carries them. Open them as-is from the SDK root, from any page; if the SDK sits under a subdirectory of a larger repo, prefix that subdirectory.
 
 ---
 
@@ -24,18 +24,18 @@ All `Source` paths on this map and its sub-pages are relative to the **SDK root*
 var httpClient = new HttpClient();
 // TODO: configure more client options here
 var options =
-    new FirecrawlClientOptions
+    new FirecrawlApiClientOptions
     {
         BearerAuth = "YOUR_BEARER_TOKEN",
         Environment = ServerEnvironment.Production,
     };
-var client = new FirecrawlClient(httpClient, options);
+var client = new FirecrawlApiClient(httpClient, options);
 ```
 
-DI alternative (`services.AddFirecrawlClient`):
+DI alternative (`services.AddFirecrawlApiClient`):
 
 ```csharp
-services.AddFirecrawlClient(options =>
+services.AddFirecrawlApiClient(options =>
     {
         options.BearerAuth = "YOUR_BEARER_TOKEN";
         options.Environment = ServerEnvironment.Production;
@@ -43,9 +43,9 @@ services.AddFirecrawlClient(options =>
     });
 ```
 
-Every API group is a property on the client (e.g. `client.Account`). Source: `FirecrawlClient.cs`. The only constructor is `FirecrawlClient(HttpClient httpClient, FirecrawlClientOptions options)`.
+Every API group is a property on the client (e.g. `client.Account`). Source: `FirecrawlApiClient.cs`. The only constructor is `FirecrawlApiClient(HttpClient httpClient, FirecrawlApiClientOptions options)`.
 
-All `FirecrawlClientOptions` properties (source: `FirecrawlClientOptions.cs`):
+All `FirecrawlApiClientOptions` properties (source: `FirecrawlApiClientOptions.cs`):
 
 | Property | Type |
 | --- | --- |
@@ -56,7 +56,7 @@ All `FirecrawlClientOptions` properties (source: `FirecrawlClientOptions.cs`):
 | `Hooks` | `IReadOnlyList<SdkHook>` |
 | `BearerAuth` | `string?` |
 
-`RetryOptions` members (namespace `Firecrawl.Core.Configuration` — add `using Firecrawl.Core.Configuration;`; source: `Core/Configuration/RetryOptions.cs`; all members are `required`, so build a full instance or start from `RetryOptions.Default()`):
+`RetryOptions` members (namespace `FirecrawlApi.Core.Configuration` — add `using FirecrawlApi.Core.Configuration;`; source: `Core/Configuration/RetryOptions.cs`; all members are `required`, so build a full instance or start from `RetryOptions.Default()`):
 
 | Member | Type |
 | --- | --- |
@@ -163,7 +163,7 @@ Each links to a sub-page with one row per operation: signature with must-pass-ex
 | --- | --- | --- |
 | Records (plain `record` data models) | 303 | `Models/` |
 | Unions (`AnyOf`) — variant factories + `TryGet…` | 16 | `Models/AnyOf/` |
-| Enums (`StringEnum<T>` / `IntEnum<T>`) — C# member names + wire values | 85 | `Models/Enums/` |
+| Enums (`StringEnum<T>` / `IntEnum<T>`) — C# member names + wire values | 51 | `Models/Enums/` |
 | Typed error classes (`: ApiError`, one per Case A operation) | 44 | `Errors/` |
 
 Conventions: records are immutable, `init`-only; `required` properties must be set in the object initializer; `T?` is optional. A field's wire name is its `[JsonPropertyName]` and often differs from the C# name (`AmountInCents` ↔ `amount_in_cents`) — read it off the property, don't derive it. `OneOf`/`AnyOf` unions wrap `Optional<T>` variants — build via static factory or implicit conversion, read via `TryGet…(out …)`; `AllOf` compositions are not unions — every constituent is a `required` property, so set them all, and those constituent properties carry no `[JsonPropertyName]` and have no wire name of their own, because the generated converter flattens each constituent's own fields directly into the one parent JSON object. Enums are **not** C# enums — build with `Type.FromValue("wire")` or the static members, whose names are PascalCase even when the wire value isn't (`CollectionMethod.Invoice`, not `.invoice`).
@@ -172,18 +172,25 @@ Namespaces by content type (add `using` accordingly):
 
 | Contents | Namespace |
 | --- | --- |
-| Client & options (root) | `Firecrawl` |
-| Operation controllers (`Api/`) | `Firecrawl.Api` |
-| Records (`Models/`) | `Firecrawl.Models` |
-| Enums (`Models/Enums/`) | `Firecrawl.Models.Enums` |
-| AnyOf unions (`Models/AnyOf/`) | `Firecrawl.Models.AnyOf` |
-| Error classes (`Errors/`) | `Firecrawl.Errors` |
+| Client & options (root) | `FirecrawlApi` |
+| Operation controllers (`Api/`) | `FirecrawlApi.Api` |
+| Records (`Models/`) | `FirecrawlApi.Models` |
+| Enums (`Models/Enums/`) | `FirecrawlApi.Models.Enums` |
+| AnyOf unions (`Models/AnyOf/`) | `FirecrawlApi.Models.AnyOf` |
+| Error classes (`Errors/`) | `FirecrawlApi.Errors` |
 
 ---
 
 ## Servers & auth
 
 **Bearer token.** Set `options.BearerAuth = "<token>"`.
+
+Operation blocks name their credential in an **Auth** bullet; an operation whose spec declares no scheme carries no such bullet.
+
+- `AND` — every credential listed must be set for the call to be fully authenticated.
+- `OR` — the first credential you set that applies successfully is the one sent, in the order listed.
+
+A credential you never set is skipped rather than throwing, and the request is sent anyway — so an authentication failure can mean no credential was sent rather than a bad one. Under `OR`, if every credential you did set fails to apply, `AuthSchemeException` is thrown.
 
 **Environments.** `options.Environment` selects the target environment (`Servers/ServerEnvironment.cs`):
 

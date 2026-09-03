@@ -1,6 +1,6 @@
 using System.Net.Http.Headers;
 
-namespace Firecrawl.Core.Pagination.States;
+namespace FirecrawlApi.Core.Pagination.States;
 
 internal interface IPageState<in TResponse, out TState>
 {

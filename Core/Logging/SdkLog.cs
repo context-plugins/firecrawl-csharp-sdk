@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Text;
 using Microsoft.Extensions.Logging;
 
-namespace Firecrawl.Core.Logging;
+namespace FirecrawlApi.Core.Logging;
 
 internal static partial class SdkLog
 {

@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
-using Firecrawl.Core.Models;
+using FirecrawlApi.Core.Models;
 
-namespace Firecrawl.Models;
+namespace FirecrawlApi.Models;
 
 public record Email
 {

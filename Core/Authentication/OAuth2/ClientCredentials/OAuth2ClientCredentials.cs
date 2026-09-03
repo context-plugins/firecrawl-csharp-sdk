@@ -1,4 +1,4 @@
-namespace Firecrawl.Core.Authentication.OAuth2.ClientCredentials;
+namespace FirecrawlApi.Core.Authentication.OAuth2.ClientCredentials;
 
 public sealed class OAuth2ClientCredentials
 {

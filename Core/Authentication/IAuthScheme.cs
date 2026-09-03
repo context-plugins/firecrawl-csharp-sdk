@@ -4,7 +4,7 @@ using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Firecrawl.Core.Authentication;
+namespace FirecrawlApi.Core.Authentication;
 
 public interface IAuthScheme
 {

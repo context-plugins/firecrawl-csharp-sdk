@@ -1,13 +1,12 @@
 using System.Text.Json.Serialization;
-using Firecrawl.Core.Models;
-using Firecrawl.Models.Enums;
+using FirecrawlApi.Core.Models;
 
-namespace Firecrawl.Models;
+namespace FirecrawlApi.Models;
 
 public record Json
 {
     [JsonPropertyName("type")]
-    public required Type8 Type { get; init; }
+    public string Type { get; } = "json";
 
     /// <summary>
     /// The schema to use for the JSON output. Must conform to <see href="https://json-schema.org/">JSON Schema</see>.

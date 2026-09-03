@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using Firecrawl.Core.Enum;
+using FirecrawlApi.Core.Enum;
 
-namespace Firecrawl.Models.Enums;
+namespace FirecrawlApi.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<TypeEnum>))]
 public sealed record TypeEnum : StringEnum<TypeEnum>
@@ -10,7 +10,11 @@ public sealed record TypeEnum : StringEnum<TypeEnum>
     {
     }
 
-    public static readonly TypeEnum Scrape = new("scrape");
+    public static readonly TypeEnum Added = new("added");
+
+    public static readonly TypeEnum Removed = new("removed");
+
+    public static readonly TypeEnum Changed = new("changed");
 
     public static TypeEnum FromValue(string value) => FromValueCore(value);
 }

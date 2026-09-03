@@ -3,7 +3,7 @@ using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Firecrawl.Core.Request;
+namespace FirecrawlApi.Core.Request;
 
 internal sealed class NonDisposingStream : Stream
 {

@@ -8,6 +8,7 @@ Accessor: `client.Interact` · Source: `Api/Interact.cs` · 4 operations
 
 ### CreateBrowserSession
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `CreateBrowserSession(InteractRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `InteractResponse`
 - **Error**: `SdkException<CreateBrowserSessionError>` — **Case A (typed)**
@@ -22,6 +23,7 @@ Accessor: `client.Interact` · Source: `Api/Interact.cs` · 4 operations
 
 ### DeleteBrowserSession
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `DeleteBrowserSession(string sessionId, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `InteractResponse2`
 - **Error**: `SdkException<DeleteBrowserSessionError>` — **Case A (typed)**
@@ -35,6 +37,7 @@ Accessor: `client.Interact` · Source: `Api/Interact.cs` · 4 operations
 
 ### ExecuteBrowserCode
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `ExecuteBrowserCode(string sessionId, InteractExecuteRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `InteractExecuteResponse`
 - **Error**: `SdkException<ExecuteBrowserCodeError>` — **Case A (typed)**
@@ -49,6 +52,7 @@ Accessor: `client.Interact` · Source: `Api/Interact.cs` · 4 operations
 
 ### ListBrowserSessions
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `ListBrowserSessions(Status10? status, RequestOptions? requestOptions = null, CancellationToken ct = default)`
   - `status` — nullable, no default → **must pass explicitly**
 - **Query params (wire ← C#)**: `status` ← `status`

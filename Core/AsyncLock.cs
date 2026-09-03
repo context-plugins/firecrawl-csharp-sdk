@@ -2,7 +2,7 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Firecrawl.Core;
+namespace FirecrawlApi.Core;
 
 internal sealed class AsyncLock
 {

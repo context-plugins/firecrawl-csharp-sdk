@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using Firecrawl.Core.Enum;
+using FirecrawlApi.Core.Enum;
 
-namespace Firecrawl.Models.Enums;
+namespace FirecrawlApi.Models.Enums;
 
 /// <summary>
 /// The visibility of the current page/URL. 'visible' means the URL was discovered through an organic route (links or sitemap), 'hidden' means the URL was discovered through memory from previous crawls.

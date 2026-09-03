@@ -5,9 +5,9 @@ using System.Net.ServerSentEvents;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
-using Firecrawl.Core.Exceptions;
+using FirecrawlApi.Core.Exceptions;
 
-namespace Firecrawl.Core.Response;
+namespace FirecrawlApi.Core.Response;
 
 internal static class SseFrameReader
 {

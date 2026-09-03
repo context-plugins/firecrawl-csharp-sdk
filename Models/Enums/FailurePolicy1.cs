@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using Firecrawl.Core.Enum;
+using FirecrawlApi.Core.Enum;
 
-namespace Firecrawl.Models.Enums;
+namespace FirecrawlApi.Models.Enums;
 
 /// <summary>
 /// Behavior when the classifier is unreachable: <c>closed</c> blocks (default), <c>open</c> allows.

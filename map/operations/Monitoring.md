@@ -8,6 +8,7 @@ Accessor: `client.Monitoring` · Source: `Api/Monitoring.cs` · 8 operations
 
 ### CreateMonitor
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `CreateMonitor(MonitorCreateRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `MonitorResponse`
 - **Error**: `SdkException<CreateMonitorError>` — **Case A (typed)**
@@ -21,6 +22,7 @@ Accessor: `client.Monitoring` · Source: `Api/Monitoring.cs` · 8 operations
 
 ### DeleteMonitor
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `DeleteMonitor(Guid monitorId, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `SuccessResponse`
 - **Error**: `SdkException<DeleteMonitorError>` — **Case A (typed)**
@@ -33,6 +35,7 @@ Accessor: `client.Monitoring` · Source: `Api/Monitoring.cs` · 8 operations
 
 ### GetMonitor
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `GetMonitor(Guid monitorId, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `MonitorResponse`
 - **Error**: `SdkException<GetMonitorError>` — **Case A (typed)**
@@ -45,6 +48,7 @@ Accessor: `client.Monitoring` · Source: `Api/Monitoring.cs` · 8 operations
 
 ### GetMonitorCheck
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `GetMonitorCheck(Guid monitorId, Guid checkId, Status3? status, int? limit = 25, int? skip = 0, RequestOptions? requestOptions = null, CancellationToken ct = default)`
   - `status` — nullable, no default → **must pass explicitly**
   - defaults: `limit` = `25`, `skip` = `0`
@@ -61,6 +65,7 @@ Accessor: `client.Monitoring` · Source: `Api/Monitoring.cs` · 8 operations
 
 ### ListMonitorChecks
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `ListMonitorChecks(Guid monitorId, Status2? status, int? limit = 25, int? offset = 0, RequestOptions? requestOptions = null, CancellationToken ct = default)`
   - `status` — nullable, no default → **must pass explicitly**
   - defaults: `limit` = `25`, `offset` = `0`
@@ -75,6 +80,7 @@ Accessor: `client.Monitoring` · Source: `Api/Monitoring.cs` · 8 operations
 
 ### ListMonitors
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `ListMonitors(int? limit = 25, int? offset = 0, RequestOptions? requestOptions = null, CancellationToken ct = default)`
   - defaults: `limit` = `25`, `offset` = `0`
 - **Query params (wire ← C#)**: `limit` ← `limit`, `offset` ← `offset`
@@ -87,6 +93,7 @@ Accessor: `client.Monitoring` · Source: `Api/Monitoring.cs` · 8 operations
 
 ### RunMonitor
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `RunMonitor(Guid monitorId, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `MonitorRunResponse`
 - **Error**: `SdkException<RunMonitorError>` — **Case A (typed)**
@@ -99,6 +106,7 @@ Accessor: `client.Monitoring` · Source: `Api/Monitoring.cs` · 8 operations
 
 ### UpdateMonitor
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `UpdateMonitor(Guid monitorId, MonitorUpdateRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `MonitorResponse`
 - **Error**: `SdkException<UpdateMonitorError>` — **Case A (typed)**

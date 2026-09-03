@@ -8,6 +8,7 @@ Accessor: `client.Miscellaneous` · Source: `Api/Miscellaneous.cs` · 1 operatio
 
 ### GetQueueStatus
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `GetQueueStatus(RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `TeamQueueStatusResponse`
 - **Error**: `SdkException<RawError>` — **Case B**

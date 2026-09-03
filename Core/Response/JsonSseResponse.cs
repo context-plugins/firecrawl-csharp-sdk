@@ -7,10 +7,10 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
-using Firecrawl.Core.Exceptions;
-using Firecrawl.Core.Extensions;
+using FirecrawlApi.Core.Exceptions;
+using FirecrawlApi.Core.Extensions;
 
-namespace Firecrawl.Core.Response;
+namespace FirecrawlApi.Core.Response;
 
 internal sealed class JsonSseResponse<TResponse> : IResponse<IAsyncEnumerable<TResponse>>
 {

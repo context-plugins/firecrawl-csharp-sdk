@@ -8,6 +8,7 @@ Accessor: `client.ThreatProtection` · Source: `Api/ThreatProtection.cs` · 2 op
 
 ### GetThreatProtection
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `GetThreatProtection(RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `TeamThreatProtectionResponse`
 - **Error**: `SdkException<GetThreatProtectionError>` — **Case A (typed)**
@@ -20,6 +21,7 @@ Accessor: `client.ThreatProtection` · Source: `Api/ThreatProtection.cs` · 2 op
 
 ### UpdateThreatProtection
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `UpdateThreatProtection(TeamThreatProtectionRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `TeamThreatProtectionResponse`
 - **Error**: `SdkException<UpdateThreatProtectionError>` — **Case A (typed)**

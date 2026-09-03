@@ -1,11 +1,10 @@
 using System;
 using System.Text.Json.Serialization;
-using Firecrawl.Core.Models;
-using Firecrawl.Core.Validation;
-using Firecrawl.Core.Validation.Attributes;
-using Firecrawl.Models.Enums;
+using FirecrawlApi.Core.Models;
+using FirecrawlApi.Core.Validation;
+using FirecrawlApi.Core.Validation.Attributes;
 
-namespace Firecrawl.Models;
+namespace FirecrawlApi.Models;
 
 public record CrawlTarget
 {
@@ -17,7 +16,7 @@ public record CrawlTarget
     public Guid? Id { get; init; }
 
     [JsonPropertyName("type")]
-    public required Type28 Type { get; init; }
+    public string Type { get; } = "crawl";
 
     [JsonPropertyName("url")]
     [Format(FormatKind.Uri)]

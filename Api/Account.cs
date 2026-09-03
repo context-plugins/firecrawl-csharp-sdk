@@ -1,16 +1,16 @@
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using Firecrawl.Core;
-using Firecrawl.Core.ErrorResponse;
-using Firecrawl.Core.Exceptions;
-using Firecrawl.Core.Models;
-using Firecrawl.Core.Request;
-using Firecrawl.Core.Response;
-using Firecrawl.Models;
-using Firecrawl.Models.Enums;
+using FirecrawlApi.Core;
+using FirecrawlApi.Core.ErrorResponse;
+using FirecrawlApi.Core.Exceptions;
+using FirecrawlApi.Core.Models;
+using FirecrawlApi.Core.Request;
+using FirecrawlApi.Core.Response;
+using FirecrawlApi.Models;
+using FirecrawlApi.Models.Enums;
 
-namespace Firecrawl.Api;
+namespace FirecrawlApi.Api;
 
 public sealed class Account
 {

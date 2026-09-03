@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using Firecrawl.Core.Models;
-using Firecrawl.Models.Enums;
+using FirecrawlApi.Core.Models;
+using FirecrawlApi.Models.Enums;
 
-namespace Firecrawl.Models;
+namespace FirecrawlApi.Models;
 
 public record Data
 {

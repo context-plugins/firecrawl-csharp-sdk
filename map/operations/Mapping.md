@@ -8,6 +8,7 @@ Accessor: `client.Mapping` · Source: `Api/Mapping.cs` · 1 operation
 
 ### MapUrls
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `MapUrls(MapRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `MapResponse`
 - **Error**: `SdkException<MapUrlsError>` — **Case A (typed)**

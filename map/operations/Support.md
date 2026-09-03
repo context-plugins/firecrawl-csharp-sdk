@@ -8,6 +8,7 @@ Accessor: `client.Support` · Source: `Api/Support.cs` · 2 operations
 
 ### AskSupportAgent
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `AskSupportAgent(SupportAskRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `SupportAskResponse`
 - **Error**: `SdkException<AskSupportAgentError>` — **Case A (typed)**
@@ -22,6 +23,7 @@ Accessor: `client.Support` · Source: `Api/Support.cs` · 2 operations
 
 ### SearchSupportDocs
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `SearchSupportDocs(SupportDocsSearchRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `SupportDocsSearchResponse`
 - **Error**: `SdkException<SearchSupportDocsError>` — **Case A (typed)**

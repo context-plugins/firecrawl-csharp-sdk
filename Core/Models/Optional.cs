@@ -1,6 +1,6 @@
 using System.Diagnostics;
 
-namespace Firecrawl.Core.Models;
+namespace FirecrawlApi.Core.Models;
 
 [DebuggerDisplay("{GetDebuggerDisplay(),nq}")]
 internal readonly record struct Optional<TValue>

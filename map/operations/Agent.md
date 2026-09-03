@@ -8,6 +8,7 @@ Accessor: `client.Agent` · Source: `Api/Agent.cs` · 3 operations
 
 ### CancelAgent
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `CancelAgent(Guid jobId, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `SuccessResponse`
 - **Error**: `SdkException<RawError>` — **Case B**
@@ -18,6 +19,7 @@ Accessor: `client.Agent` · Source: `Api/Agent.cs` · 3 operations
 
 ### GetAgentStatus
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `GetAgentStatus(Guid jobId, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `AgentResponse1`
 - **Error**: `SdkException<RawError>` — **Case B**
@@ -28,6 +30,7 @@ Accessor: `client.Agent` · Source: `Api/Agent.cs` · 3 operations
 
 ### StartAgent
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `StartAgent(AgentRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `AgentResponse`
 - **Error**: `SdkException<StartAgentError>` — **Case A (typed)**

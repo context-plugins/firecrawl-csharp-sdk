@@ -1,10 +1,10 @@
 using System.Text.Json.Serialization;
-using Firecrawl.Core.Models;
-using Firecrawl.Core.Validation;
-using Firecrawl.Core.Validation.Attributes;
-using Firecrawl.Models.Enums;
+using FirecrawlApi.Core.Models;
+using FirecrawlApi.Core.Validation;
+using FirecrawlApi.Core.Validation.Attributes;
+using FirecrawlApi.Models.Enums;
 
-namespace Firecrawl.Models;
+namespace FirecrawlApi.Models;
 
 public record MapRequest
 {

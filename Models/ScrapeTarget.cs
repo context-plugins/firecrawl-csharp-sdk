@@ -2,10 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
-using Firecrawl.Core.Models;
-using Firecrawl.Models.Enums;
+using FirecrawlApi.Core.Models;
 
-namespace Firecrawl.Models;
+namespace FirecrawlApi.Models;
 
 public record ScrapeTarget
 {
@@ -17,7 +16,7 @@ public record ScrapeTarget
     public Guid? Id { get; init; }
 
     [JsonPropertyName("type")]
-    public required TypeEnum Type { get; init; }
+    public string Type { get; } = "scrape";
 
     [JsonPropertyName("urls")]
     [MinLength(1)]

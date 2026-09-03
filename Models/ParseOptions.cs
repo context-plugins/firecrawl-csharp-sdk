@@ -1,11 +1,11 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using Firecrawl.Core.Models;
-using Firecrawl.Core.Validation.Attributes;
-using Firecrawl.Models.AnyOf;
-using Firecrawl.Models.Enums;
+using FirecrawlApi.Core.Models;
+using FirecrawlApi.Core.Validation.Attributes;
+using FirecrawlApi.Models.AnyOf;
+using FirecrawlApi.Models.Enums;
 
-namespace Firecrawl.Models;
+namespace FirecrawlApi.Models;
 
 /// <summary>
 /// Optional parse options sent as JSON in the multipart <c>options</c> field.

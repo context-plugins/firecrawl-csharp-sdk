@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using Firecrawl.Core.Models;
+using FirecrawlApi.Core.Models;
 
-namespace Firecrawl.Models;
+namespace FirecrawlApi.Models;
 
 /// <summary>
 /// Inline diff artifact when the page changed. The shape depends on what the monitor's scrapeOptions.formats asked for. Markdown-only monitors populate both <c>text</c> (unified diff) and <c>json</c> (parseDiff AST). JSON-extraction monitors populate <c>json</c> as a per-field <c>{previous, current}</c> map keyed by JSON path. Mixed-mode monitors (<c>changeTracking</c> with both <c>json</c> and <c>git-diff</c> modes) populate both <c>text</c> (markdown sidecar) and <c>json</c> (per-field diff).

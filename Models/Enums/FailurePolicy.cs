@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using Firecrawl.Core.Enum;
+using FirecrawlApi.Core.Enum;
 
-namespace Firecrawl.Models.Enums;
+namespace FirecrawlApi.Models.Enums;
 
 /// <summary>
 /// What to do when the classifier can't be reached: <c>closed</c> blocks the request, <c>open</c> allows it.

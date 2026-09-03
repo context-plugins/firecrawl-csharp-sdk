@@ -1,9 +1,9 @@
 using System.Net.Http;
 using System.Net.Http.Headers;
-using Firecrawl.Core.Extensions;
-using Firecrawl.Core.Models;
+using FirecrawlApi.Core.Extensions;
+using FirecrawlApi.Core.Models;
 
-namespace Firecrawl.Core.Request;
+namespace FirecrawlApi.Core.Request;
 
 internal sealed class BinaryRequest : IRequest
 {

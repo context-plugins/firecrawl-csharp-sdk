@@ -1,8 +1,7 @@
 using System.Text.Json.Serialization;
-using Firecrawl.Core.Models;
-using Firecrawl.Models.Enums;
+using FirecrawlApi.Core.Models;
 
-namespace Firecrawl.Models;
+namespace FirecrawlApi.Models;
 
 public record Scrape
 {
@@ -10,7 +9,7 @@ public record Scrape
     /// Scrape the current page content, returns the url and the html.
     /// </summary>
     [JsonPropertyName("type")]
-    public required Type25 Type { get; init; }
+    public string Type { get; } = "scrape";
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

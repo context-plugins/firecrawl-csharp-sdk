@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using Firecrawl.Core.Enum;
+using FirecrawlApi.Core.Enum;
 
-namespace Firecrawl.Models.Enums;
+namespace FirecrawlApi.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<Endpoint1>))]
 public sealed record Endpoint1 : StringEnum<Endpoint1>

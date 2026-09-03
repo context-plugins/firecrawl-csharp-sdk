@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Firecrawl.Core.Extensions;
+namespace FirecrawlApi.Core.Extensions;
 
 internal static class CollectionExtensions
 {

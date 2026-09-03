@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace Firecrawl.Core;
+namespace FirecrawlApi.Core;
 
 internal static class RuntimeEnvironment
 {

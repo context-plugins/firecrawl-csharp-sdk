@@ -8,6 +8,7 @@ Accessor: `client.ResearchApi` · Source: `Api/ResearchApi.cs` · 3 operations
 
 ### ResearchGetPaper
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `ResearchGetPaper(string id, string? query, int? k = 4, RequestOptions? requestOptions = null, CancellationToken ct = default)`
   - `query` — nullable, no default → **must pass explicitly**
   - defaults: `k` = `4`
@@ -23,6 +24,7 @@ Accessor: `client.ResearchApi` · Source: `Api/ResearchApi.cs` · 3 operations
 
 ### ResearchRelatedPapers
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `ResearchRelatedPapers(string id, string intent, Mode5? mode, bool? rerank, string? anchor, int? k = 40, RequestOptions? requestOptions = null, CancellationToken ct = default)`
   - `mode` — nullable, no default → **must pass explicitly**
   - `rerank` — nullable, no default → **must pass explicitly**
@@ -41,6 +43,7 @@ Accessor: `client.ResearchApi` · Source: `Api/ResearchApi.cs` · 3 operations
 
 ### ResearchSearchPapers
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `ResearchSearchPapers(string query, string? authors, string? categories, DateTimeOffset? from, DateTimeOffset? to, int? k = 40, RequestOptions? requestOptions = null, CancellationToken ct = default)`
   - 4 params (`authors` … `to`) — nullable, no default → **must pass explicitly** (pass `null` to skip)
   - defaults: `k` = `40`

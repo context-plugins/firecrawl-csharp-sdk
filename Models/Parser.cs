@@ -1,14 +1,14 @@
 using System.Text.Json.Serialization;
-using Firecrawl.Core.Models;
-using Firecrawl.Core.Validation.Attributes;
-using Firecrawl.Models.Enums;
+using FirecrawlApi.Core.Models;
+using FirecrawlApi.Core.Validation.Attributes;
+using FirecrawlApi.Models.Enums;
 
-namespace Firecrawl.Models;
+namespace FirecrawlApi.Models;
 
 public record Parser
 {
     [JsonPropertyName("type")]
-    public required Type17 Type { get; init; }
+    public string Type { get; } = "pdf";
 
     /// <summary>
     /// PDF parsing mode. "fast": text-based extraction only (embedded text, fastest). "auto" (default): attempts fast extraction first, falls back to OCR if needed. "ocr": forces OCR parsing on every page.

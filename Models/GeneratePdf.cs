@@ -1,8 +1,8 @@
 using System.Text.Json.Serialization;
-using Firecrawl.Core.Models;
-using Firecrawl.Models.Enums;
+using FirecrawlApi.Core.Models;
+using FirecrawlApi.Models.Enums;
 
-namespace Firecrawl.Models;
+namespace FirecrawlApi.Models;
 
 public record GeneratePdf
 {
@@ -10,7 +10,7 @@ public record GeneratePdf
     /// Generate a PDF of the current page. The PDF will be returned in the <c>actions.pdfs</c> array of the response.
     /// </summary>
     [JsonPropertyName("type")]
-    public required Type27 Type { get; init; }
+    public string Type { get; } = "pdf";
 
     /// <summary>
     /// The page size of the resulting PDF

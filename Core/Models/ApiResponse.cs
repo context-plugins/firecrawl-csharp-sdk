@@ -1,7 +1,7 @@
-using Firecrawl.Core.ErrorResponse;
-using Firecrawl.Core.Response;
+using FirecrawlApi.Core.ErrorResponse;
+using FirecrawlApi.Core.Response;
 
-namespace Firecrawl.Core.Models;
+namespace FirecrawlApi.Core.Models;
 
 internal sealed class ApiResponse<TResponse, TError>
 {

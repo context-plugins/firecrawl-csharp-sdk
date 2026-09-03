@@ -8,6 +8,7 @@ Accessor: `client.Developer` · Source: `Api/Developer.cs` · 2 operations
 
 ### DeveloperSearch
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `DeveloperSearch(string query, IReadOnlyList<Types1>? types, IReadOnlyList<string>? repos, IReadOnlyList<string>? sources, Skills? skills, string? language, string? topic, string? license, int? minStars, int? maxStars, bool? archived, bool? fork, int? k = 10, int? passages = 1, RequestOptions? requestOptions = null, CancellationToken ct = default)`
   - 11 params (`types` … `fork`) — nullable, no default → **must pass explicitly** (pass `null` to skip)
   - defaults: `k` = `10`, `passages` = `1`
@@ -25,6 +26,7 @@ Accessor: `client.Developer` · Source: `Api/Developer.cs` · 2 operations
 
 ### DeveloperSearchPost
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `DeveloperSearchPost(SearchDeveloperRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `DeveloperSearchResponse`
 - **Error**: `SdkException<DeveloperSearchPostError>` — **Case A (typed)**

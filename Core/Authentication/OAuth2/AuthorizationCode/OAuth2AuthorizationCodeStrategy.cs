@@ -5,12 +5,12 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using Firecrawl.Core.ErrorResponse;
-using Firecrawl.Core.Models;
-using Firecrawl.Core.Request;
-using Firecrawl.Core.Response;
+using FirecrawlApi.Core.ErrorResponse;
+using FirecrawlApi.Core.Models;
+using FirecrawlApi.Core.Request;
+using FirecrawlApi.Core.Response;
 
-namespace Firecrawl.Core.Authentication.OAuth2.AuthorizationCode;
+namespace FirecrawlApi.Core.Authentication.OAuth2.AuthorizationCode;
 
 internal sealed class OAuth2AuthorizationCodeStrategy
     : IOAuth2RefreshableTokenStrategy<OAuth2AuthorizationCodeCredentials>

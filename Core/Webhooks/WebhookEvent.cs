@@ -1,6 +1,6 @@
-using Firecrawl.Core.Enum;
+using FirecrawlApi.Core.Enum;
 
-namespace Firecrawl.Core.Webhooks;
+namespace FirecrawlApi.Core.Webhooks;
 
 public abstract record WebhookEvent<TPayload>
 {

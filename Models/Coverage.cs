@@ -1,8 +1,8 @@
 using System.Text.Json.Serialization;
-using Firecrawl.Core.Models;
-using Firecrawl.Models.Enums;
+using FirecrawlApi.Core.Models;
+using FirecrawlApi.Models.Enums;
 
-namespace Firecrawl.Models;
+namespace FirecrawlApi.Models;
 
 /// <summary>
 /// Outcome for each result type. Check this when an expected result type is missing: <c>skipped</c> means your <c>types</c> value did not ask for that type, while <c>degraded</c> or <c>unavailable</c> means the gap came from the index or from a filter, not from the query. A repository filter is one such cause — see <see href="/api-reference/endpoint/developer-search#how-the-repository-filters-scope-a-search">how the repository filters scope a search</see>.

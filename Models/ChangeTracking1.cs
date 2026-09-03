@@ -1,9 +1,9 @@
 using System;
 using System.Text.Json.Serialization;
-using Firecrawl.Core.Models;
-using Firecrawl.Models.Enums;
+using FirecrawlApi.Core.Models;
+using FirecrawlApi.Models.Enums;
 
-namespace Firecrawl.Models;
+namespace FirecrawlApi.Models;
 
 /// <summary>
 /// Change tracking information if <c>changeTracking</c> is in <c>formats</c>. Only present when the <c>changeTracking</c> format is requested.

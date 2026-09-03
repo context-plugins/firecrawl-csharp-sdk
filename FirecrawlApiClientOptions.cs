@@ -1,11 +1,11 @@
 using System.Collections.Generic;
-using Firecrawl.Core.Configuration;
-using Firecrawl.Core.Hooks;
-using Firecrawl.Servers;
+using FirecrawlApi.Core.Configuration;
+using FirecrawlApi.Core.Hooks;
+using FirecrawlApi.Servers;
 
-namespace Firecrawl;
+namespace FirecrawlApi;
 
-public class FirecrawlClientOptions
+public class FirecrawlApiClientOptions
 {
     public ServerEnvironment Environment { get; set; } = ServerEnvironment.Default();
     public RetryOptions Retry { get; set; } = RetryOptions.Default();

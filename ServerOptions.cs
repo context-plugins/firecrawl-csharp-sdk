@@ -1,6 +1,6 @@
-using Firecrawl.Servers;
+using FirecrawlApi.Servers;
 
-namespace Firecrawl;
+namespace FirecrawlApi;
 
 public class ServerOptions
 {

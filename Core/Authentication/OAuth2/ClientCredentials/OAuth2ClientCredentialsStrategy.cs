@@ -4,12 +4,12 @@ using System.Net.Http;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using Firecrawl.Core.ErrorResponse;
-using Firecrawl.Core.Models;
-using Firecrawl.Core.Request;
-using Firecrawl.Core.Response;
+using FirecrawlApi.Core.ErrorResponse;
+using FirecrawlApi.Core.Models;
+using FirecrawlApi.Core.Request;
+using FirecrawlApi.Core.Response;
 
-namespace Firecrawl.Core.Authentication.OAuth2.ClientCredentials;
+namespace FirecrawlApi.Core.Authentication.OAuth2.ClientCredentials;
 
 internal sealed class OAuth2ClientCredentialsStrategy : IOAuth2TokenStrategy<OAuth2ClientCredentials>
 {

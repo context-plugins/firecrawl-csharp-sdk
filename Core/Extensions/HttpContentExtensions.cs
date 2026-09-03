@@ -1,6 +1,6 @@
 using System.Net.Http;
 
-namespace Firecrawl.Core.Extensions;
+namespace FirecrawlApi.Core.Extensions;
 
 internal static class HttpContentExtension
 {

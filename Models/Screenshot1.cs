@@ -1,8 +1,7 @@
 using System.Text.Json.Serialization;
-using Firecrawl.Core.Models;
-using Firecrawl.Models.Enums;
+using FirecrawlApi.Core.Models;
 
-namespace Firecrawl.Models;
+namespace FirecrawlApi.Models;
 
 public record Screenshot1
 {
@@ -10,7 +9,7 @@ public record Screenshot1
     /// Take a screenshot. The links will be in the response's <c>actions.screenshots</c> array.
     /// </summary>
     [JsonPropertyName("type")]
-    public required Type20 Type { get; init; }
+    public string Type { get; } = "screenshot";
 
     /// <summary>
     /// Whether to capture a full-page screenshot (ignores viewport.height) or limit to the current viewport.

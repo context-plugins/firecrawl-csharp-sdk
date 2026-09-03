@@ -1,13 +1,12 @@
 using System.Text.Json.Serialization;
-using Firecrawl.Core.Models;
-using Firecrawl.Models.Enums;
+using FirecrawlApi.Core.Models;
 
-namespace Firecrawl.Models;
+namespace FirecrawlApi.Models;
 
 public record Pdf
 {
     [JsonPropertyName("type")]
-    public required Type17 Type { get; init; }
+    public string Type { get; } = "pdf";
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

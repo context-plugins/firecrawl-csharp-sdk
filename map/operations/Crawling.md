@@ -8,6 +8,7 @@ Accessor: `client.Crawling` · Source: `Api/Crawling.cs` · 6 operations
 
 ### CancelCrawl
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `CancelCrawl(Guid id, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `CrawlResponse1`
 - **Error**: `SdkException<CancelCrawlError>` — **Case A (typed)**
@@ -22,6 +23,7 @@ Accessor: `client.Crawling` · Source: `Api/Crawling.cs` · 6 operations
 
 ### CrawlParamsPreview
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `CrawlParamsPreview(CrawlParamsPreviewRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `CrawlParamsPreviewResponse`
 - **Error**: `SdkException<CrawlParamsPreviewError>` — **Case A (typed)**
@@ -38,6 +40,7 @@ Accessor: `client.Crawling` · Source: `Api/Crawling.cs` · 6 operations
 
 ### CrawlUrls
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `CrawlUrls(CrawlRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `CrawlResponse`
 - **Error**: `SdkException<CrawlUrlsError>` — **Case A (typed)**
@@ -54,6 +57,7 @@ Accessor: `client.Crawling` · Source: `Api/Crawling.cs` · 6 operations
 
 ### GetActiveCrawls
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `GetActiveCrawls(RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `CrawlActiveResponse`
 - **Error**: `SdkException<GetActiveCrawlsError>` — **Case A (typed)**
@@ -69,6 +73,7 @@ Accessor: `client.Crawling` · Source: `Api/Crawling.cs` · 6 operations
 
 ### GetCrawlErrors
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `GetCrawlErrors(Guid id, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `CrawlErrorsResponseObj`
 - **Error**: `SdkException<GetCrawlErrorsError>` — **Case A (typed)**
@@ -84,6 +89,7 @@ Accessor: `client.Crawling` · Source: `Api/Crawling.cs` · 6 operations
 
 ### GetCrawlStatus
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `GetCrawlStatus(Guid id, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `CrawlStatusResponseObj`
 - **Error**: `SdkException<GetCrawlStatusError>` — **Case A (typed)**

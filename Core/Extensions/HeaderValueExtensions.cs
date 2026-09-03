@@ -3,7 +3,7 @@ using System.Globalization;
 using System.Linq;
 using System.Net.Http.Headers;
 
-namespace Firecrawl.Core.Extensions;
+namespace FirecrawlApi.Core.Extensions;
 
 internal static class HeaderValueExtensions
 {

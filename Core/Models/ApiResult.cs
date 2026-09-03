@@ -2,9 +2,9 @@ using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Net;
 using System.Net.Http.Headers;
-using Firecrawl.Core.Exceptions;
+using FirecrawlApi.Core.Exceptions;
 
-namespace Firecrawl.Core.Models;
+namespace FirecrawlApi.Core.Models;
 
 /// <summary>
 ///     Represents either a successful response of type <typeparamref name="TResponse" />

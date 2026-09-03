@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using Firecrawl.Core.Enum;
+using FirecrawlApi.Core.Enum;
 
-namespace Firecrawl.Models.Enums;
+namespace FirecrawlApi.Models.Enums;
 
 /// <summary>
 /// <c>tag</c> replaces spans with placeholders like <c>&lt;EMAIL&gt;</c>, <c>mask</c> replaces characters with <c>*</c>, and <c>remove</c> deletes the span text.

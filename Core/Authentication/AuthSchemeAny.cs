@@ -4,9 +4,9 @@ using System.Linq;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using Firecrawl.Core.Exceptions;
+using FirecrawlApi.Core.Exceptions;
 
-namespace Firecrawl.Core.Authentication;
+namespace FirecrawlApi.Core.Authentication;
 
 /// <summary>
 /// Represents multiple alternative schemes (OR logic).

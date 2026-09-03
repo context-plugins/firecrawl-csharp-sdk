@@ -2,7 +2,7 @@ using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Firecrawl.Core.ErrorResponse;
+namespace FirecrawlApi.Core.ErrorResponse;
 
 public interface IErrorResponse<TError>
 {

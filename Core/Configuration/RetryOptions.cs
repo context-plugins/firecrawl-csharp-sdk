@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Net;
 using System.Net.Http;
 
-namespace Firecrawl.Core.Configuration;
+namespace FirecrawlApi.Core.Configuration;
 
 public record RetryOptions
 {

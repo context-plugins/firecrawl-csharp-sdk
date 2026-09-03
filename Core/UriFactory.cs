@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using Firecrawl.Core.Models;
+using FirecrawlApi.Core.Models;
 
-namespace Firecrawl.Core;
+namespace FirecrawlApi.Core;
 
 internal sealed class UriFactory
 {

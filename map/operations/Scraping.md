@@ -8,6 +8,7 @@ Accessor: `client.Scraping` · Source: `Api/Scraping.cs` · 9 operations
 
 ### CancelBatchScrape
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `CancelBatchScrape(Guid id, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `BatchScrapeResponse`
 - **Error**: `SdkException<CancelBatchScrapeError>` — **Case A (typed)**
@@ -22,6 +23,7 @@ Accessor: `client.Scraping` · Source: `Api/Scraping.cs` · 9 operations
 
 ### GetBatchScrapeErrors
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `GetBatchScrapeErrors(Guid id, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `CrawlErrorsResponseObj`
 - **Error**: `SdkException<GetBatchScrapeErrorsError>` — **Case A (typed)**
@@ -37,6 +39,7 @@ Accessor: `client.Scraping` · Source: `Api/Scraping.cs` · 9 operations
 
 ### GetBatchScrapeStatus
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `GetBatchScrapeStatus(Guid id, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `BatchScrapeStatusResponseObj`
 - **Error**: `SdkException<GetBatchScrapeStatusError>` — **Case A (typed)**
@@ -52,6 +55,7 @@ Accessor: `client.Scraping` · Source: `Api/Scraping.cs` · 9 operations
 
 ### GetScrapeStatus
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `GetScrapeStatus(Guid jobId, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `ScrapeResponse`
 - **Error**: `SdkException<GetScrapeStatusError>` — **Case A (typed)**
@@ -67,6 +71,7 @@ Accessor: `client.Scraping` · Source: `Api/Scraping.cs` · 9 operations
 
 ### InteractWithScrapeBrowserSession
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `InteractWithScrapeBrowserSession(Guid jobId, ScrapeInteractRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `ScrapeInteractResponse`
 - **Error**: `SdkException<InteractWithScrapeBrowserSessionError>` — **Case A (typed)**
@@ -88,6 +93,7 @@ Accessor: `client.Scraping` · Source: `Api/Scraping.cs` · 9 operations
 
 ### ParseFile
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `ParseFile(BinaryContent file, ParseOptions? options, RequestOptions? requestOptions = null, CancellationToken ct = default)`
   - `options` — nullable, no default → **must pass explicitly**
 - **Returns**: `ScrapeResponse`
@@ -106,6 +112,7 @@ Accessor: `client.Scraping` · Source: `Api/Scraping.cs` · 9 operations
 
 ### ScrapeAndExtractFromUrl
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `ScrapeAndExtractFromUrl(ScrapeRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `ScrapeResponse`
 - **Error**: `SdkException<ScrapeAndExtractFromUrlError>` — **Case A (typed)**
@@ -122,6 +129,7 @@ Accessor: `client.Scraping` · Source: `Api/Scraping.cs` · 9 operations
 
 ### ScrapeAndExtractFromUrls
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `ScrapeAndExtractFromUrls(BatchScrapeRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `BatchScrapeResponseObj`
 - **Error**: `SdkException<ScrapeAndExtractFromUrlsError>` — **Case A (typed)**
@@ -138,6 +146,7 @@ Accessor: `client.Scraping` · Source: `Api/Scraping.cs` · 9 operations
 
 ### StopInteractiveScrapeBrowserSession
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `StopInteractiveScrapeBrowserSession(Guid jobId, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `SuccessResponse`
 - **Error**: `SdkException<StopInteractiveScrapeBrowserSessionError>` — **Case A (typed)**

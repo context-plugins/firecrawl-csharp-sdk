@@ -1,10 +1,10 @@
 using System;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Firecrawl.Core.Extensions;
-using Firecrawl.Core.Models;
+using FirecrawlApi.Core.Extensions;
+using FirecrawlApi.Core.Models;
 
-namespace Firecrawl.Models.AnyOf;
+namespace FirecrawlApi.Models.AnyOf;
 
 [JsonConverter(typeof(ActionModelConverter))]
 public record ActionModel

@@ -1,6 +1,6 @@
 using System.Security.Cryptography;
 
-namespace Firecrawl.Core.Webhooks.Signing;
+namespace FirecrawlApi.Core.Webhooks.Signing;
 
 internal abstract record SignatureAlgorithm
 {

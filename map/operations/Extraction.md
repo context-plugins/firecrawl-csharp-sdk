@@ -8,6 +8,7 @@ Accessor: `client.Extraction` · Source: `Api/Extraction.cs` · 2 operations
 
 ### ExtractData
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `ExtractData(ExtractRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `ExtractResponse`
 - **Error**: `SdkException<ExtractDataError>` — **Case A (typed)**
@@ -23,6 +24,7 @@ Accessor: `client.Extraction` · Source: `Api/Extraction.cs` · 2 operations
 
 ### GetExtractStatus
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `GetExtractStatus(Guid id, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `ExtractStatusResponse`
 - **Error**: `SdkException<RawError>` — **Case B**

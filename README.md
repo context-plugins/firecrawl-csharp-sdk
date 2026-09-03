@@ -1,8 +1,8 @@
-# Firecrawl
+# Firecrawl API
 
 [![Built with APIMatic][apimatic-badge]][apimatic-url] [![License: MIT][license-badge]][license-url]
 
-The Firecrawl SDK for .NET provides access to the Firecrawl REST APIs from .NET applications.
+The Firecrawl API SDK for .NET provides access to the Firecrawl API REST APIs from .NET applications.
 
 > [!TIP]
 > **Looking for a specific signature, model, enum, or error type?** This SDK ships a generated,
@@ -19,7 +19,7 @@ API for interacting with Firecrawl services to perform web scraping and crawling
 Add the .NET SDK as a project reference into your solution:
 
 ```bash
-dotnet add reference <path-to-sdk>/Firecrawl.csproj
+dotnet add reference <path-to-sdk>/FirecrawlApi.csproj
 ```
 
 ---
@@ -28,10 +28,10 @@ dotnet add reference <path-to-sdk>/Firecrawl.csproj
 
 ### Dependency Injection
 
-Register the client with `IServiceCollection` and resolve it from the container. The `HttpClient` is managed by `IHttpClientFactory`. Configure the client's behavior through [FirecrawlClientOptions](FirecrawlClientOptions.cs).
+Register the client with `IServiceCollection` and resolve it from the container. The `HttpClient` is managed by `IHttpClientFactory`. Configure the client's behavior through [FirecrawlApiClientOptions](FirecrawlApiClientOptions.cs).
 
 ```csharp
-services.AddFirecrawlClient(options =>
+services.AddFirecrawlApiClient(options =>
     {
         options.BearerAuth = "YOUR_BEARER_TOKEN";
         options.Environment = ServerEnvironment.Production;
@@ -41,18 +41,18 @@ services.AddFirecrawlClient(options =>
 
 ### Direct Instantiation
 
-Create the client by passing an `HttpClient` you manage yourself. Configure the client's behavior through [FirecrawlClientOptions](FirecrawlClientOptions.cs).
+Create the client by passing an `HttpClient` you manage yourself. Configure the client's behavior through [FirecrawlApiClientOptions](FirecrawlApiClientOptions.cs).
 
 ```csharp
 var httpClient = new HttpClient();
 // TODO: configure more client options here
 var options =
-    new FirecrawlClientOptions
+    new FirecrawlApiClientOptions
     {
         BearerAuth = "YOUR_BEARER_TOKEN",
         Environment = ServerEnvironment.Production,
     };
-var client = new FirecrawlClient(httpClient, options);
+var client = new FirecrawlApiClient(httpClient, options);
 ```
 
 ---
@@ -90,7 +90,7 @@ The map and the [API Reference](api-reference.md) answer different questions, an
 ## Best Practices
 
 > [!TIP]
-> Use a **single `FirecrawlClient` instance** for the lifetime of your application and
+> Use a **single `FirecrawlApiClient` instance** for the lifetime of your application and
 > reuse it across all requests. Creating a new instance per request might exhaust the
 > connection pool.
 

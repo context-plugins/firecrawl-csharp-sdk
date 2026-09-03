@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using Firecrawl.Core.Models;
+using FirecrawlApi.Core.Models;
 
-namespace Firecrawl.Models;
+namespace FirecrawlApi.Models;
 
 /// <summary>
 /// Product information extracted from the page if <c>product</c> is in <c>formats</c>. Includes title, brand, category, description, and variants. Pricing, availability, and images live on each variant.

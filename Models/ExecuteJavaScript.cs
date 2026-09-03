@@ -1,8 +1,7 @@
 using System.Text.Json.Serialization;
-using Firecrawl.Core.Models;
-using Firecrawl.Models.Enums;
+using FirecrawlApi.Core.Models;
 
-namespace Firecrawl.Models;
+namespace FirecrawlApi.Models;
 
 public record ExecuteJavaScript
 {
@@ -10,7 +9,7 @@ public record ExecuteJavaScript
     /// Execute JavaScript code on the page
     /// </summary>
     [JsonPropertyName("type")]
-    public required Type26 Type { get; init; }
+    public string Type { get; } = "executeJavascript";
 
     /// <summary>
     /// JavaScript code to execute

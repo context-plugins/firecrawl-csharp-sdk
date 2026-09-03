@@ -1,7 +1,7 @@
 using System;
 using System.ComponentModel.DataAnnotations;
 
-namespace Firecrawl.Core.Validation.Attributes;
+namespace FirecrawlApi.Core.Validation.Attributes;
 
 [AttributeUsage(AttributeTargets.Property | AttributeTargets.Field)]
 public sealed class ExclusiveMaximumAttribute : ValidationAttribute

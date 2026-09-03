@@ -1,8 +1,7 @@
 using System.Text.Json.Serialization;
-using Firecrawl.Core.Models;
-using Firecrawl.Models.Enums;
+using FirecrawlApi.Core.Models;
 
-namespace Firecrawl.Models;
+namespace FirecrawlApi.Models;
 
 public record Click
 {
@@ -10,7 +9,7 @@ public record Click
     /// Click on an element
     /// </summary>
     [JsonPropertyName("type")]
-    public required Type21 Type { get; init; }
+    public string Type { get; } = "click";
 
     /// <summary>
     /// Query selector to find the element by

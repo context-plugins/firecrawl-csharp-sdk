@@ -1,9 +1,8 @@
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
-using Firecrawl.Core.Models;
-using Firecrawl.Models.Enums;
+using FirecrawlApi.Core.Models;
 
-namespace Firecrawl.Models;
+namespace FirecrawlApi.Models;
 
 /// <summary>
 /// Find relevant source text from the page. Returns the selected text in the response <c>highlights</c> field.
@@ -11,7 +10,7 @@ namespace Firecrawl.Models;
 public record Highlights
 {
     [JsonPropertyName("type")]
-    public required Type16 Type { get; init; }
+    public string Type { get; } = "highlights";
 
     /// <summary>
     /// The text-selection query to run against the page. Maximum 10,000 characters.

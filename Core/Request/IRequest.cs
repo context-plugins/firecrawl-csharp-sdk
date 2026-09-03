@@ -1,6 +1,6 @@
 using System.Net.Http;
 
-namespace Firecrawl.Core.Request;
+namespace FirecrawlApi.Core.Request;
 
 internal interface IRequest
 {

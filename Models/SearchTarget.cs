@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
-using Firecrawl.Core.Models;
-using Firecrawl.Core.Validation.Attributes;
-using Firecrawl.Models.Enums;
+using FirecrawlApi.Core.Models;
+using FirecrawlApi.Core.Validation.Attributes;
+using FirecrawlApi.Models.Enums;
 
-namespace Firecrawl.Models;
+namespace FirecrawlApi.Models;
 
 /// <summary>
 /// Runs web search queries on each check and alerts on new results that match the monitor's goal. Requires a non-empty top-level <c>goal</c> on the monitor unless <c>judgeEnabled</c> is <c>false</c>.
@@ -21,7 +21,7 @@ public record SearchTarget
     public Guid? Id { get; init; }
 
     [JsonPropertyName("type")]
-    public required Type29 Type { get; init; }
+    public string Type { get; } = "search";
 
     /// <summary>
     /// Search queries to run on each check (1-12).

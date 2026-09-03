@@ -8,6 +8,7 @@ Accessor: `client.Billing` · Source: `Api/Billing.cs` · 4 operations
 
 ### GetCreditUsage
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `GetCreditUsage(RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `TeamCreditUsageResponse`
 - **Error**: `SdkException<GetCreditUsageError>` — **Case A (typed)**
@@ -22,6 +23,7 @@ Accessor: `client.Billing` · Source: `Api/Billing.cs` · 4 operations
 
 ### GetHistoricalCreditUsage
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `GetHistoricalCreditUsage(bool? byApiKey = false, RequestOptions? requestOptions = null, CancellationToken ct = default)`
   - defaults: `byApiKey` = `false`
 - **Query params (wire ← C#)**: `byApiKey` ← `byApiKey`
@@ -37,6 +39,7 @@ Accessor: `client.Billing` · Source: `Api/Billing.cs` · 4 operations
 
 ### GetHistoricalTokenUsage
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `GetHistoricalTokenUsage(bool? byApiKey = false, RequestOptions? requestOptions = null, CancellationToken ct = default)`
   - defaults: `byApiKey` = `false`
 - **Query params (wire ← C#)**: `byApiKey` ← `byApiKey`
@@ -52,6 +55,7 @@ Accessor: `client.Billing` · Source: `Api/Billing.cs` · 4 operations
 
 ### GetTokenUsage
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `GetTokenUsage(RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `TeamTokenUsageResponse`
 - **Error**: `SdkException<GetTokenUsageError>` — **Case A (typed)**

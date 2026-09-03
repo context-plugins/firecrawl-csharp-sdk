@@ -1,8 +1,7 @@
 using System.Text.Json.Serialization;
-using Firecrawl.Core.Models;
-using Firecrawl.Models.Enums;
+using FirecrawlApi.Core.Models;
 
-namespace Firecrawl.Models;
+namespace FirecrawlApi.Models;
 
 public record WaitForElement
 {
@@ -10,7 +9,7 @@ public record WaitForElement
     /// Wait for a specific element to appear
     /// </summary>
     [JsonPropertyName("type")]
-    public required Type19 Type { get; init; }
+    public string Type { get; } = "wait";
 
     /// <summary>
     /// CSS selector to wait for

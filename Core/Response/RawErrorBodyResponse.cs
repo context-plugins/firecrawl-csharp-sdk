@@ -1,9 +1,9 @@
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using Firecrawl.Core.ErrorResponse;
+using FirecrawlApi.Core.ErrorResponse;
 
-namespace Firecrawl.Core.Response;
+namespace FirecrawlApi.Core.Response;
 
 internal sealed class RawErrorBodyResponse : IResponse<RawError>
 {

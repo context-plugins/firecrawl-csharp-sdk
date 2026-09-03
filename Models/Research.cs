@@ -1,13 +1,12 @@
 using System.Text.Json.Serialization;
-using Firecrawl.Core.Models;
-using Firecrawl.Models.Enums;
+using FirecrawlApi.Core.Models;
 
-namespace Firecrawl.Models;
+namespace FirecrawlApi.Models;
 
 public record Research
 {
     [JsonPropertyName("type")]
-    public required Type44 Type { get; init; }
+    public string Type { get; } = "research";
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

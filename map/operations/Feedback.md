@@ -8,6 +8,7 @@ Accessor: `client.Feedback` · Source: `Api/Feedback.cs` · 2 operations
 
 ### SubmitEndpointFeedback
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `SubmitEndpointFeedback(EndpointFeedbackRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `FeedbackResponse`
 - **Error**: `SdkException<SubmitEndpointFeedbackError>` — **Case A (typed)**
@@ -22,6 +23,7 @@ Accessor: `client.Feedback` · Source: `Api/Feedback.cs` · 2 operations
 
 ### SubmitSearchFeedback
 
+- **Auth**: `options.BearerAuth`
 - **Signature**: `SubmitSearchFeedback(Guid jobId, SearchFeedbackRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default)`
 - **Returns**: `FeedbackResponse`
 - **Error**: `SdkException<SubmitSearchFeedbackError>` — **Case A (typed)**

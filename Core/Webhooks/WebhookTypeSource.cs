@@ -1,7 +1,7 @@
 using System;
 using System.Text.Json;
 
-namespace Firecrawl.Core.Webhooks;
+namespace FirecrawlApi.Core.Webhooks;
 
 internal abstract record WebhookTypeSource
 {

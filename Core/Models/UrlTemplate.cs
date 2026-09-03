@@ -1,3 +1,3 @@
-namespace Firecrawl.Core.Models;
+namespace FirecrawlApi.Core.Models;
 
 internal readonly record struct UrlTemplate(string BaseUrl, string Path, TemplateParam[] Variables);

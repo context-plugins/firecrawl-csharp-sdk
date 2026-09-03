@@ -1,8 +1,7 @@
 using System.Text.Json.Serialization;
-using Firecrawl.Core.Models;
-using Firecrawl.Models.Enums;
+using FirecrawlApi.Core.Models;
 
-namespace Firecrawl.Models;
+namespace FirecrawlApi.Models;
 
 /// <summary>
 /// Press a key on the page. See https://asawicki.info/nosense/doc/devices/keyboard/key_codes.html for key codes.
@@ -13,7 +12,7 @@ public record PressAKey
     /// Press a key on the page
     /// </summary>
     [JsonPropertyName("type")]
-    public required Type23 Type { get; init; }
+    public string Type { get; } = "press";
 
     /// <summary>
     /// Key to press

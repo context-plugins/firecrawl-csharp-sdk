@@ -1,6 +1,6 @@
 # Reference
 
-> Source: [FirecrawlClient](FirecrawlClient.cs)
+> Source: [FirecrawlApiClient](FirecrawlApiClient.cs)
 
 ## Account
 

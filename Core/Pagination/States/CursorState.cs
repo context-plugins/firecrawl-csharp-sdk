@@ -1,7 +1,7 @@
 using System;
 using System.Net.Http.Headers;
 
-namespace Firecrawl.Core.Pagination.States;
+namespace FirecrawlApi.Core.Pagination.States;
 
 internal sealed record CursorState<TResponse> : IPageState<TResponse, CursorState<TResponse>>
 {

@@ -1,11 +1,11 @@
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using Firecrawl.Core.ErrorResponse;
-using Firecrawl.Core.Models;
-using Firecrawl.Models;
+using FirecrawlApi.Core.ErrorResponse;
+using FirecrawlApi.Core.Models;
+using FirecrawlApi.Models;
 
-namespace Firecrawl.Errors;
+namespace FirecrawlApi.Errors;
 
 public sealed class GetTokenUsageError : ApiError
 {

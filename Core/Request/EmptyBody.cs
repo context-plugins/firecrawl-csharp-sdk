@@ -1,7 +1,7 @@
 using System.Net.Http;
-using Firecrawl.Core.Extensions;
+using FirecrawlApi.Core.Extensions;
 
-namespace Firecrawl.Core.Request;
+namespace FirecrawlApi.Core.Request;
 
 internal sealed class EmptyBody : IRequest
 {

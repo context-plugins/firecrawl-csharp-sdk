@@ -1,6 +1,6 @@
 using System;
 
-namespace Firecrawl.Core.Exceptions;
+namespace FirecrawlApi.Core.Exceptions;
 
 public abstract class SseException : Exception
 {

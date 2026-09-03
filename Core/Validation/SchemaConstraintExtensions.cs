@@ -3,7 +3,7 @@ using System.Net;
 using System.Net.Sockets;
 using System.Text.RegularExpressions;
 
-namespace Firecrawl.Core.Validation;
+namespace FirecrawlApi.Core.Validation;
 
 internal static class SchemaConstraintExtensions
 {
