@@ -2,69 +2,69 @@
 
 # Billing — operations
 
-Accessor: `client.Billing` · Source: `Api/Billing.cs` · 4 operations
+Accessor: `client.Billing` · Source: `src/FirecrawlApi/Api/Billing.cs` · 4 operations
 
 **Type sources**: the file declaring each type an operation names (`RawError` excluded — see sdk-map.md).
 
 ### GetCreditUsage
 
 - **Auth**: `options.BearerAuth`
-- **Signature**: `GetCreditUsage(RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `GetCreditUsage(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `TeamCreditUsageResponse`
-- **Error**: `SdkException<GetCreditUsageError>` — **Case A (typed)**
+- **Error**: `ApiException<GetCreditUsageError>` — **Case A (typed)**
 - **Error accessors**: `TryGetTeamCreditUsage404Error1(out TeamCreditUsage404Error1)` [404] · `TryGetTeamCreditUsage500Error1(out TeamCreditUsage500Error1)` [500] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `TeamCreditUsageResponse` | `Models/TeamCreditUsageResponse.cs` |
-| `GetCreditUsageError` | `Errors/GetCreditUsageError.cs` |
-| `TeamCreditUsage404Error1` | `Models/TeamCreditUsage404Error1.cs` |
-| `TeamCreditUsage500Error1` | `Models/TeamCreditUsage500Error1.cs` |
+| `TeamCreditUsageResponse` | `src/FirecrawlApi/Models/TeamCreditUsageResponse.cs` |
+| `GetCreditUsageError` | `src/FirecrawlApi/Errors/GetCreditUsageError.cs` |
+| `TeamCreditUsage404Error1` | `src/FirecrawlApi/Models/TeamCreditUsage404Error1.cs` |
+| `TeamCreditUsage500Error1` | `src/FirecrawlApi/Models/TeamCreditUsage500Error1.cs` |
 
 ### GetHistoricalCreditUsage
 
 - **Auth**: `options.BearerAuth`
-- **Signature**: `GetHistoricalCreditUsage(bool? byApiKey = false, RequestOptions? requestOptions = null, CancellationToken ct = default)`
-  - defaults: `byApiKey` = `false`
-- **Query params (wire ← C#)**: `byApiKey` ← `byApiKey`
+- **Signature**: `GetHistoricalCreditUsage(GetHistoricalCreditUsageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+- **Query params (wire ← C#)**: `byApiKey` ← `ByApiKey`
 - **Returns**: `TeamCreditUsageHistoricalResponse`
-- **Error**: `SdkException<GetHistoricalCreditUsageError>` — **Case A (typed)**
+- **Error**: `ApiException<GetHistoricalCreditUsageError>` — **Case A (typed)**
 - **Error accessors**: `TryGetTeamCreditUsageHistorical500Error1(out TeamCreditUsageHistorical500Error1)` [500] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `TeamCreditUsageHistoricalResponse` | `Models/TeamCreditUsageHistoricalResponse.cs` |
-| `GetHistoricalCreditUsageError` | `Errors/GetHistoricalCreditUsageError.cs` |
-| `TeamCreditUsageHistorical500Error1` | `Models/TeamCreditUsageHistorical500Error1.cs` |
+| `GetHistoricalCreditUsageRequest` | `src/FirecrawlApi/Requests/Billing/GetHistoricalCreditUsageRequest.cs` |
+| `TeamCreditUsageHistoricalResponse` | `src/FirecrawlApi/Models/TeamCreditUsageHistoricalResponse.cs` |
+| `GetHistoricalCreditUsageError` | `src/FirecrawlApi/Errors/GetHistoricalCreditUsageError.cs` |
+| `TeamCreditUsageHistorical500Error1` | `src/FirecrawlApi/Models/TeamCreditUsageHistorical500Error1.cs` |
 
 ### GetHistoricalTokenUsage
 
 - **Auth**: `options.BearerAuth`
-- **Signature**: `GetHistoricalTokenUsage(bool? byApiKey = false, RequestOptions? requestOptions = null, CancellationToken ct = default)`
-  - defaults: `byApiKey` = `false`
-- **Query params (wire ← C#)**: `byApiKey` ← `byApiKey`
+- **Signature**: `GetHistoricalTokenUsage(GetHistoricalTokenUsageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+- **Query params (wire ← C#)**: `byApiKey` ← `ByApiKey`
 - **Returns**: `TeamTokenUsageHistoricalResponse`
-- **Error**: `SdkException<GetHistoricalTokenUsageError>` — **Case A (typed)**
+- **Error**: `ApiException<GetHistoricalTokenUsageError>` — **Case A (typed)**
 - **Error accessors**: `TryGetTeamTokenUsageHistorical500Error1(out TeamTokenUsageHistorical500Error1)` [500] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `TeamTokenUsageHistoricalResponse` | `Models/TeamTokenUsageHistoricalResponse.cs` |
-| `GetHistoricalTokenUsageError` | `Errors/GetHistoricalTokenUsageError.cs` |
-| `TeamTokenUsageHistorical500Error1` | `Models/TeamTokenUsageHistorical500Error1.cs` |
+| `GetHistoricalTokenUsageRequest` | `src/FirecrawlApi/Requests/Billing/GetHistoricalTokenUsageRequest.cs` |
+| `TeamTokenUsageHistoricalResponse` | `src/FirecrawlApi/Models/TeamTokenUsageHistoricalResponse.cs` |
+| `GetHistoricalTokenUsageError` | `src/FirecrawlApi/Errors/GetHistoricalTokenUsageError.cs` |
+| `TeamTokenUsageHistorical500Error1` | `src/FirecrawlApi/Models/TeamTokenUsageHistorical500Error1.cs` |
 
 ### GetTokenUsage
 
 - **Auth**: `options.BearerAuth`
-- **Signature**: `GetTokenUsage(RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `GetTokenUsage(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `TeamTokenUsageResponse`
-- **Error**: `SdkException<GetTokenUsageError>` — **Case A (typed)**
+- **Error**: `ApiException<GetTokenUsageError>` — **Case A (typed)**
 - **Error accessors**: `TryGetTeamTokenUsage404Error1(out TeamTokenUsage404Error1)` [404] · `TryGetTeamTokenUsage500Error1(out TeamTokenUsage500Error1)` [500] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `TeamTokenUsageResponse` | `Models/TeamTokenUsageResponse.cs` |
-| `GetTokenUsageError` | `Errors/GetTokenUsageError.cs` |
-| `TeamTokenUsage404Error1` | `Models/TeamTokenUsage404Error1.cs` |
-| `TeamTokenUsage500Error1` | `Models/TeamTokenUsage500Error1.cs` |
+| `TeamTokenUsageResponse` | `src/FirecrawlApi/Models/TeamTokenUsageResponse.cs` |
+| `GetTokenUsageError` | `src/FirecrawlApi/Errors/GetTokenUsageError.cs` |
+| `TeamTokenUsage404Error1` | `src/FirecrawlApi/Models/TeamTokenUsage404Error1.cs` |
+| `TeamTokenUsage500Error1` | `src/FirecrawlApi/Models/TeamTokenUsage500Error1.cs` |
 

@@ -2,119 +2,129 @@
 
 # Monitoring — operations
 
-Accessor: `client.Monitoring` · Source: `Api/Monitoring.cs` · 8 operations
+Accessor: `client.Monitoring` · Source: `src/FirecrawlApi/Api/Monitoring.cs` · 8 operations
 
 **Type sources**: the file declaring each type an operation names (`RawError` excluded — see sdk-map.md).
 
 ### CreateMonitor
 
 - **Auth**: `options.BearerAuth`
-- **Signature**: `CreateMonitor(MonitorCreateRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `CreateMonitor(CreateMonitorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Body`
 - **Returns**: `MonitorResponse`
-- **Error**: `SdkException<CreateMonitorError>` — **Case A (typed)**
+- **Error**: `ApiException<CreateMonitorError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent(out RawError)` [400] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `MonitorCreateRequest` | `Models/MonitorCreateRequest.cs` |
-| `MonitorResponse` | `Models/MonitorResponse.cs` |
-| `CreateMonitorError` | `Errors/CreateMonitorError.cs` |
+| `CreateMonitorRequest` | `src/FirecrawlApi/Requests/Monitoring/CreateMonitorRequest.cs` |
+| `MonitorCreateRequest` | `src/FirecrawlApi/Models/MonitorCreateRequest.cs` |
+| `MonitorResponse` | `src/FirecrawlApi/Models/MonitorResponse.cs` |
+| `CreateMonitorError` | `src/FirecrawlApi/Errors/CreateMonitorError.cs` |
 
 ### DeleteMonitor
 
 - **Auth**: `options.BearerAuth`
-- **Signature**: `DeleteMonitor(Guid monitorId, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `DeleteMonitor(DeleteMonitorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `MonitorId`
 - **Returns**: `SuccessResponse`
-- **Error**: `SdkException<DeleteMonitorError>` — **Case A (typed)**
+- **Error**: `ApiException<DeleteMonitorError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent(out RawError)` [404] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `SuccessResponse` | `Models/SuccessResponse.cs` |
-| `DeleteMonitorError` | `Errors/DeleteMonitorError.cs` |
+| `DeleteMonitorRequest` | `src/FirecrawlApi/Requests/Monitoring/DeleteMonitorRequest.cs` |
+| `SuccessResponse` | `src/FirecrawlApi/Models/SuccessResponse.cs` |
+| `DeleteMonitorError` | `src/FirecrawlApi/Errors/DeleteMonitorError.cs` |
 
 ### GetMonitor
 
 - **Auth**: `options.BearerAuth`
-- **Signature**: `GetMonitor(Guid monitorId, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `GetMonitor(GetMonitorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `MonitorId`
 - **Returns**: `MonitorResponse`
-- **Error**: `SdkException<GetMonitorError>` — **Case A (typed)**
+- **Error**: `ApiException<GetMonitorError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent(out RawError)` [404] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `MonitorResponse` | `Models/MonitorResponse.cs` |
-| `GetMonitorError` | `Errors/GetMonitorError.cs` |
+| `GetMonitorRequest` | `src/FirecrawlApi/Requests/Monitoring/GetMonitorRequest.cs` |
+| `MonitorResponse` | `src/FirecrawlApi/Models/MonitorResponse.cs` |
+| `GetMonitorError` | `src/FirecrawlApi/Errors/GetMonitorError.cs` |
 
 ### GetMonitorCheck
 
 - **Auth**: `options.BearerAuth`
-- **Signature**: `GetMonitorCheck(Guid monitorId, Guid checkId, Status3? status, int? limit = 25, int? skip = 0, RequestOptions? requestOptions = null, CancellationToken ct = default)`
-  - `status` — nullable, no default → **must pass explicitly**
-  - defaults: `limit` = `25`, `skip` = `0`
-- **Query params (wire ← C#)**: `limit` ← `limit`, `skip` ← `skip`, `status` ← `status`
+- **Signature**: `GetMonitorCheck(GetMonitorCheckRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `MonitorId`, `CheckId`
+- **Query params (wire ← C#)**: `limit` ← `Limit`, `skip` ← `Skip`, `status` ← `Status`
 - **Returns**: `MonitorCheckDetailResponse`
-- **Error**: `SdkException<GetMonitorCheckError>` — **Case A (typed)**
+- **Error**: `ApiException<GetMonitorCheckError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent(out RawError)` [404] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Status3` | `Models/Enums/Status3.cs` |
-| `MonitorCheckDetailResponse` | `Models/MonitorCheckDetailResponse.cs` |
-| `GetMonitorCheckError` | `Errors/GetMonitorCheckError.cs` |
+| `GetMonitorCheckRequest` | `src/FirecrawlApi/Requests/Monitoring/GetMonitorCheckRequest.cs` |
+| `Status3` | `src/FirecrawlApi/Models/Enums/Status3.cs` |
+| `MonitorCheckDetailResponse` | `src/FirecrawlApi/Models/MonitorCheckDetailResponse.cs` |
+| `GetMonitorCheckError` | `src/FirecrawlApi/Errors/GetMonitorCheckError.cs` |
 
 ### ListMonitorChecks
 
 - **Auth**: `options.BearerAuth`
-- **Signature**: `ListMonitorChecks(Guid monitorId, Status2? status, int? limit = 25, int? offset = 0, RequestOptions? requestOptions = null, CancellationToken ct = default)`
-  - `status` — nullable, no default → **must pass explicitly**
-  - defaults: `limit` = `25`, `offset` = `0`
-- **Query params (wire ← C#)**: `limit` ← `limit`, `offset` ← `offset`, `status` ← `status`
+- **Signature**: `ListMonitorChecks(ListMonitorChecksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `MonitorId`
+- **Query params (wire ← C#)**: `limit` ← `Limit`, `offset` ← `Offset`, `status` ← `Status`
 - **Returns**: `MonitorCheckListResponse`
-- **Error**: `SdkException<RawError>` — **Case B**
+- **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
 | --- | --- |
-| `Status2` | `Models/Enums/Status2.cs` |
-| `MonitorCheckListResponse` | `Models/MonitorCheckListResponse.cs` |
+| `ListMonitorChecksRequest` | `src/FirecrawlApi/Requests/Monitoring/ListMonitorChecksRequest.cs` |
+| `Status2` | `src/FirecrawlApi/Models/Enums/Status2.cs` |
+| `MonitorCheckListResponse` | `src/FirecrawlApi/Models/MonitorCheckListResponse.cs` |
 
 ### ListMonitors
 
 - **Auth**: `options.BearerAuth`
-- **Signature**: `ListMonitors(int? limit = 25, int? offset = 0, RequestOptions? requestOptions = null, CancellationToken ct = default)`
-  - defaults: `limit` = `25`, `offset` = `0`
-- **Query params (wire ← C#)**: `limit` ← `limit`, `offset` ← `offset`
+- **Signature**: `ListMonitors(ListMonitorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+- **Query params (wire ← C#)**: `limit` ← `Limit`, `offset` ← `Offset`
 - **Returns**: `MonitorListResponse`
-- **Error**: `SdkException<RawError>` — **Case B**
+- **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
 | --- | --- |
-| `MonitorListResponse` | `Models/MonitorListResponse.cs` |
+| `ListMonitorsRequest` | `src/FirecrawlApi/Requests/Monitoring/ListMonitorsRequest.cs` |
+| `MonitorListResponse` | `src/FirecrawlApi/Models/MonitorListResponse.cs` |
 
 ### RunMonitor
 
 - **Auth**: `options.BearerAuth`
-- **Signature**: `RunMonitor(Guid monitorId, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `RunMonitor(RunMonitorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `MonitorId`
 - **Returns**: `MonitorRunResponse`
-- **Error**: `SdkException<RunMonitorError>` — **Case A (typed)**
+- **Error**: `ApiException<RunMonitorError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent(out RawError)` [409] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `MonitorRunResponse` | `Models/MonitorRunResponse.cs` |
-| `RunMonitorError` | `Errors/RunMonitorError.cs` |
+| `RunMonitorRequest` | `src/FirecrawlApi/Requests/Monitoring/RunMonitorRequest.cs` |
+| `MonitorRunResponse` | `src/FirecrawlApi/Models/MonitorRunResponse.cs` |
+| `RunMonitorError` | `src/FirecrawlApi/Errors/RunMonitorError.cs` |
 
 ### UpdateMonitor
 
 - **Auth**: `options.BearerAuth`
-- **Signature**: `UpdateMonitor(Guid monitorId, MonitorUpdateRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `UpdateMonitor(UpdateMonitorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `MonitorId`, `Body`
 - **Returns**: `MonitorResponse`
-- **Error**: `SdkException<UpdateMonitorError>` — **Case A (typed)**
+- **Error**: `ApiException<UpdateMonitorError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent(out RawError)` [404] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `MonitorUpdateRequest` | `Models/MonitorUpdateRequest.cs` |
-| `MonitorResponse` | `Models/MonitorResponse.cs` |
-| `UpdateMonitorError` | `Errors/UpdateMonitorError.cs` |
+| `UpdateMonitorRequest` | `src/FirecrawlApi/Requests/Monitoring/UpdateMonitorRequest.cs` |
+| `MonitorUpdateRequest` | `src/FirecrawlApi/Models/MonitorUpdateRequest.cs` |
+| `MonitorResponse` | `src/FirecrawlApi/Models/MonitorResponse.cs` |
+| `UpdateMonitorError` | `src/FirecrawlApi/Errors/UpdateMonitorError.cs` |
 

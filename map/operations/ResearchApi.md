@@ -2,58 +2,56 @@
 
 # ResearchApi — operations
 
-Accessor: `client.ResearchApi` · Source: `Api/ResearchApi.cs` · 3 operations
+Accessor: `client.ResearchApi` · Source: `src/FirecrawlApi/Api/ResearchApi.cs` · 3 operations
 
 **Type sources**: the file declaring each type an operation names (`RawError` excluded — see sdk-map.md).
 
 ### ResearchGetPaper
 
 - **Auth**: `options.BearerAuth`
-- **Signature**: `ResearchGetPaper(string id, string? query, int? k = 4, RequestOptions? requestOptions = null, CancellationToken ct = default)`
-  - `query` — nullable, no default → **must pass explicitly**
-  - defaults: `k` = `4`
-- **Query params (wire ← C#)**: `query` ← `query`, `k` ← `k`
+- **Signature**: `ResearchGetPaper(ResearchGetPaperRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Id`
+- **Query params (wire ← C#)**: `query` ← `Query`, `k` ← `K`
 - **Returns**: `SearchResearchPapersResponse`
-- **Error**: `SdkException<ResearchGetPaperError>` — **Case A (typed)**
+- **Error**: `ApiException<ResearchGetPaperError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent(out RawError)` [400, 401, 404, 429, 500] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `SearchResearchPapersResponse` | `Models/AnyOf/SearchResearchPapersResponse.cs` |
-| `ResearchGetPaperError` | `Errors/ResearchGetPaperError.cs` |
+| `ResearchGetPaperRequest` | `src/FirecrawlApi/Requests/ResearchApi/ResearchGetPaperRequest.cs` |
+| `SearchResearchPapersResponse` | `src/FirecrawlApi/Models/AnyOf/SearchResearchPapersResponse.cs` |
+| `ResearchGetPaperError` | `src/FirecrawlApi/Errors/ResearchGetPaperError.cs` |
 
 ### ResearchRelatedPapers
 
 - **Auth**: `options.BearerAuth`
-- **Signature**: `ResearchRelatedPapers(string id, string intent, Mode5? mode, bool? rerank, string? anchor, int? k = 40, RequestOptions? requestOptions = null, CancellationToken ct = default)`
-  - `mode` — nullable, no default → **must pass explicitly**
-  - `rerank` — nullable, no default → **must pass explicitly**
-  - `anchor` — nullable, no default → **must pass explicitly**
-  - defaults: `k` = `40`
-- **Query params (wire ← C#)**: `intent` ← `intent`, `mode` ← `mode`, `k` ← `k`, `rerank` ← `rerank`, `anchor` ← `anchor`
+- **Signature**: `ResearchRelatedPapers(ResearchRelatedPapersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Id`, `Intent`
+- **Query params (wire ← C#)**: `intent` ← `Intent`, `mode` ← `Mode`, `k` ← `K`, `rerank` ← `Rerank`, `anchor` ← `Anchor`
 - **Returns**: `ResearchSimilarPapersResponse`
-- **Error**: `SdkException<ResearchRelatedPapersError>` — **Case A (typed)**
+- **Error**: `ApiException<ResearchRelatedPapersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent(out RawError)` [400, 401, 429, 500] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `Mode5` | `Models/Enums/Mode5.cs` |
-| `ResearchSimilarPapersResponse` | `Models/ResearchSimilarPapersResponse.cs` |
-| `ResearchRelatedPapersError` | `Errors/ResearchRelatedPapersError.cs` |
+| `ResearchRelatedPapersRequest` | `src/FirecrawlApi/Requests/ResearchApi/ResearchRelatedPapersRequest.cs` |
+| `Mode5` | `src/FirecrawlApi/Models/Enums/Mode5.cs` |
+| `ResearchSimilarPapersResponse` | `src/FirecrawlApi/Models/ResearchSimilarPapersResponse.cs` |
+| `ResearchRelatedPapersError` | `src/FirecrawlApi/Errors/ResearchRelatedPapersError.cs` |
 
 ### ResearchSearchPapers
 
 - **Auth**: `options.BearerAuth`
-- **Signature**: `ResearchSearchPapers(string query, string? authors, string? categories, DateTimeOffset? from, DateTimeOffset? to, int? k = 40, RequestOptions? requestOptions = null, CancellationToken ct = default)`
-  - 4 params (`authors` … `to`) — nullable, no default → **must pass explicitly** (pass `null` to skip)
-  - defaults: `k` = `40`
-- **Query params (wire ← C#)**: `query` ← `query`, `k` ← `k`, `authors` ← `authors`, `categories` ← `categories`, `from` ← `from`, `to` ← `to`
+- **Signature**: `ResearchSearchPapers(ResearchSearchPapersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Query`
+- **Query params (wire ← C#)**: `query` ← `Query`, `k` ← `K`, `authors` ← `Authors`, `categories` ← `Categories`, `from` ← `From`, `to` ← `To`
 - **Returns**: `ResearchSearchPapersResponse`
-- **Error**: `SdkException<ResearchSearchPapersError>` — **Case A (typed)**
+- **Error**: `ApiException<ResearchSearchPapersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent(out RawError)` [400, 401, 429, 500] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `ResearchSearchPapersResponse` | `Models/ResearchSearchPapersResponse.cs` |
-| `ResearchSearchPapersError` | `Errors/ResearchSearchPapersError.cs` |
+| `ResearchSearchPapersRequest` | `src/FirecrawlApi/Requests/ResearchApi/ResearchSearchPapersRequest.cs` |
+| `ResearchSearchPapersResponse` | `src/FirecrawlApi/Models/ResearchSearchPapersResponse.cs` |
+| `ResearchSearchPapersError` | `src/FirecrawlApi/Errors/ResearchSearchPapersError.cs` |
 

@@ -2,18 +2,18 @@
 
 # Miscellaneous — operations
 
-Accessor: `client.Miscellaneous` · Source: `Api/Miscellaneous.cs` · 1 operation
+Accessor: `client.Miscellaneous` · Source: `src/FirecrawlApi/Api/Miscellaneous.cs` · 1 operation
 
 **Type sources**: the file declaring each type an operation names (`RawError` excluded — see sdk-map.md).
 
 ### GetQueueStatus
 
 - **Auth**: `options.BearerAuth`
-- **Signature**: `GetQueueStatus(RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `GetQueueStatus(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `TeamQueueStatusResponse`
-- **Error**: `SdkException<RawError>` — **Case B**
+- **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
 | --- | --- |
-| `TeamQueueStatusResponse` | `Models/TeamQueueStatusResponse.cs` |
+| `TeamQueueStatusResponse` | `src/FirecrawlApi/Models/TeamQueueStatusResponse.cs` |
 

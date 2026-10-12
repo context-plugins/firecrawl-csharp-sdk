@@ -2,37 +2,41 @@
 
 # Support — operations
 
-Accessor: `client.Support` · Source: `Api/Support.cs` · 2 operations
+Accessor: `client.Support` · Source: `src/FirecrawlApi/Api/Support.cs` · 2 operations
 
 **Type sources**: the file declaring each type an operation names (`RawError` excluded — see sdk-map.md).
 
 ### AskSupportAgent
 
 - **Auth**: `options.BearerAuth`
-- **Signature**: `AskSupportAgent(SupportAskRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `AskSupportAgent(AskSupportAgentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Body`
 - **Returns**: `SupportAskResponse`
-- **Error**: `SdkException<AskSupportAgentError>` — **Case A (typed)**
+- **Error**: `ApiException<AskSupportAgentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSupportProxyErrorResponse(out SupportProxyErrorResponse)` [400, 401, 503, 504] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `SupportAskRequest` | `Models/SupportAskRequest.cs` |
-| `SupportAskResponse` | `Models/SupportAskResponse.cs` |
-| `AskSupportAgentError` | `Errors/AskSupportAgentError.cs` |
-| `SupportProxyErrorResponse` | `Models/SupportProxyErrorResponse.cs` |
+| `AskSupportAgentRequest` | `src/FirecrawlApi/Requests/Support/AskSupportAgentRequest.cs` |
+| `SupportAskRequest` | `src/FirecrawlApi/Models/SupportAskRequest.cs` |
+| `SupportAskResponse` | `src/FirecrawlApi/Models/SupportAskResponse.cs` |
+| `AskSupportAgentError` | `src/FirecrawlApi/Errors/AskSupportAgentError.cs` |
+| `SupportProxyErrorResponse` | `src/FirecrawlApi/Models/SupportProxyErrorResponse.cs` |
 
 ### SearchSupportDocs
 
 - **Auth**: `options.BearerAuth`
-- **Signature**: `SearchSupportDocs(SupportDocsSearchRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `SearchSupportDocs(SearchSupportDocsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Body`
 - **Returns**: `SupportDocsSearchResponse`
-- **Error**: `SdkException<SearchSupportDocsError>` — **Case A (typed)**
+- **Error**: `ApiException<SearchSupportDocsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSupportProxyErrorResponse(out SupportProxyErrorResponse)` [400, 401, 503, 504] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `SupportDocsSearchRequest` | `Models/SupportDocsSearchRequest.cs` |
-| `SupportDocsSearchResponse` | `Models/SupportDocsSearchResponse.cs` |
-| `SearchSupportDocsError` | `Errors/SearchSupportDocsError.cs` |
-| `SupportProxyErrorResponse` | `Models/SupportProxyErrorResponse.cs` |
+| `SearchSupportDocsRequest` | `src/FirecrawlApi/Requests/Support/SearchSupportDocsRequest.cs` |
+| `SupportDocsSearchRequest` | `src/FirecrawlApi/Models/SupportDocsSearchRequest.cs` |
+| `SupportDocsSearchResponse` | `src/FirecrawlApi/Models/SupportDocsSearchResponse.cs` |
+| `SearchSupportDocsError` | `src/FirecrawlApi/Errors/SearchSupportDocsError.cs` |
+| `SupportProxyErrorResponse` | `src/FirecrawlApi/Models/SupportProxyErrorResponse.cs` |
 

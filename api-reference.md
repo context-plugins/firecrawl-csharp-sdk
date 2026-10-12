@@ -1,13 +1,15 @@
 # Reference
 
-> Source: [FirecrawlApiClient](FirecrawlApiClient.cs)
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a credential that cannot be applied as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+
+> Source: [FirecrawlApiClient](src/FirecrawlApi/FirecrawlApiClient.cs)
 
 ## Account
 
-> Source: [Account](Api/Account.cs)
+> Source: [Account](src/FirecrawlApi/Api/Account.cs)
 
 <details>
-<summary><code>Task&lt;TeamActivityResponse&gt; GetActivity(Endpoint1? endpoint, string? cursor, int? limit = 50, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;TeamActivityResponse&gt; GetActivity(GetActivityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -30,10 +32,10 @@ Lists your team's recent API activity from the last 24 hours. Returns metadata a
 ```csharp
 try
 {
-    var response = await client.Account.GetActivity(endpoint, cursor);
+    var response = await client.Account.GetActivity(new GetActivityRequest());
     // TODO: Handle 'response' of type TeamActivityResponse
 }
-catch (SdkException<RawError> ex)
+catch (ApiException<RawError> ex)
 {
     // TODO: Handle 'ex.Error' of type RawError
 }
@@ -42,16 +44,12 @@ catch (SdkException<RawError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>endpoint</code> | <code>[Endpoint1?](Models/Enums/Endpoint1.cs)</code> | Filter by endpoint |
-| <code>cursor</code> | <code>string?</code> | Cursor for pagination. Use the cursor value from the previous response. |
-| <code>limit</code> | <code>int?</code> | Maximum number of results per page<br>**Default**: 50 |
+<code>[GetActivityRequest](src/FirecrawlApi/Requests/Account/GetActivityRequest.cs)</code>
 
 </dd>
 </dl>
@@ -61,9 +59,9 @@ catch (SdkException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[TeamActivityResponse](Models/TeamActivityResponse.cs)</code>
+**OnSuccess**: <code>[TeamActivityResponse](src/FirecrawlApi/Models/TeamActivityResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[RawError](Core/ErrorResponse/RawError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[RawError](src/FirecrawlApi/Core/ErrorResponse/RawError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -75,10 +73,10 @@ catch (SdkException<RawError> ex)
 
 ## Agent
 
-> Source: [Agent](Api/Agent.cs)
+> Source: [Agent](src/FirecrawlApi/Api/Agent.cs)
 
 <details>
-<summary><code>Task&lt;SuccessResponse&gt; CancelAgent(Guid jobId, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;SuccessResponse&gt; CancelAgent(CancelAgentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -91,10 +89,13 @@ catch (SdkException<RawError> ex)
 ```csharp
 try
 {
-    var response = await client.Agent.CancelAgent(jobId);
+    var response = await client.Agent.CancelAgent(new CancelAgentRequest
+    {
+        JobId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    });
     // TODO: Handle 'response' of type SuccessResponse
 }
-catch (SdkException<RawError> ex)
+catch (ApiException<RawError> ex)
 {
     // TODO: Handle 'ex.Error' of type RawError
 }
@@ -103,14 +104,12 @@ catch (SdkException<RawError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>jobId</code> | <code>Guid</code> | The ID of the agent job |
+<code>[CancelAgentRequest](src/FirecrawlApi/Requests/Agent/CancelAgentRequest.cs)</code>
 
 </dd>
 </dl>
@@ -120,9 +119,9 @@ catch (SdkException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[SuccessResponse](Models/SuccessResponse.cs)</code>
+**OnSuccess**: <code>[SuccessResponse](src/FirecrawlApi/Models/SuccessResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[RawError](Core/ErrorResponse/RawError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[RawError](src/FirecrawlApi/Core/ErrorResponse/RawError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -133,7 +132,7 @@ catch (SdkException<RawError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;AgentResponse1&gt; GetAgentStatus(Guid jobId, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;AgentResponse1&gt; GetAgentStatus(GetAgentStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -146,10 +145,13 @@ catch (SdkException<RawError> ex)
 ```csharp
 try
 {
-    var response = await client.Agent.GetAgentStatus(jobId);
+    var response = await client.Agent.GetAgentStatus(new GetAgentStatusRequest
+    {
+        JobId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    });
     // TODO: Handle 'response' of type AgentResponse1
 }
-catch (SdkException<RawError> ex)
+catch (ApiException<RawError> ex)
 {
     // TODO: Handle 'ex.Error' of type RawError
 }
@@ -158,14 +160,12 @@ catch (SdkException<RawError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>jobId</code> | <code>Guid</code> | The ID of the agent job |
+<code>[GetAgentStatusRequest](src/FirecrawlApi/Requests/Agent/GetAgentStatusRequest.cs)</code>
 
 </dd>
 </dl>
@@ -175,9 +175,9 @@ catch (SdkException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[AgentResponse1](Models/AgentResponse1.cs)</code>
+**OnSuccess**: <code>[AgentResponse1](src/FirecrawlApi/Models/AgentResponse1.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[RawError](Core/ErrorResponse/RawError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[RawError](src/FirecrawlApi/Core/ErrorResponse/RawError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -188,7 +188,7 @@ catch (SdkException<RawError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;AgentResponse&gt; StartAgent(AgentRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;AgentResponse&gt; StartAgent(StartAgentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -201,10 +201,13 @@ catch (SdkException<RawError> ex)
 ```csharp
 try
 {
-    var response = await client.Agent.StartAgent(body);
+    var response = await client.Agent.StartAgent(new StartAgentRequest
+    {
+        Body = new AgentRequest { Prompt = "some example string" },
+    });
     // TODO: Handle 'response' of type AgentResponse
 }
-catch (SdkException<StartAgentError> ex)
+catch (ApiException<StartAgentError> ex)
 {
     if (ex.Error.TryGetAgent402Error1(out var error))
     {
@@ -216,14 +219,12 @@ catch (SdkException<StartAgentError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>body</code> | <code>[AgentRequest](Models/AgentRequest.cs)</code> | - |
+<code>[StartAgentRequest](src/FirecrawlApi/Requests/Agent/StartAgentRequest.cs)</code>
 
 </dd>
 </dl>
@@ -233,9 +234,9 @@ catch (SdkException<StartAgentError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[AgentResponse](Models/AgentResponse.cs)</code>
+**OnSuccess**: <code>[AgentResponse](src/FirecrawlApi/Models/AgentResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[StartAgentError](Errors/StartAgentError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[StartAgentError](src/FirecrawlApi/Errors/StartAgentError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -247,10 +248,10 @@ catch (SdkException<StartAgentError> ex)
 
 ## Billing
 
-> Source: [Billing](Api/Billing.cs)
+> Source: [Billing](src/FirecrawlApi/Api/Billing.cs)
 
 <details>
-<summary><code>Task&lt;TeamCreditUsageResponse&gt; GetCreditUsage(RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;TeamCreditUsageResponse&gt; GetCreditUsage(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -266,7 +267,7 @@ try
     var response = await client.Billing.GetCreditUsage();
     // TODO: Handle 'response' of type TeamCreditUsageResponse
 }
-catch (SdkException<GetCreditUsageError> ex)
+catch (ApiException<GetCreditUsageError> ex)
 {
     if (ex.Error.TryGetTeamCreditUsage404Error1(out var error))
     {
@@ -283,9 +284,9 @@ catch (SdkException<GetCreditUsageError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[TeamCreditUsageResponse](Models/TeamCreditUsageResponse.cs)</code>
+**OnSuccess**: <code>[TeamCreditUsageResponse](src/FirecrawlApi/Models/TeamCreditUsageResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[GetCreditUsageError](Errors/GetCreditUsageError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[GetCreditUsageError](src/FirecrawlApi/Errors/GetCreditUsageError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -296,7 +297,7 @@ catch (SdkException<GetCreditUsageError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;TeamCreditUsageHistoricalResponse&gt; GetHistoricalCreditUsage(bool? byApiKey = false, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;TeamCreditUsageHistoricalResponse&gt; GetHistoricalCreditUsage(GetHistoricalCreditUsageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -309,10 +310,10 @@ catch (SdkException<GetCreditUsageError> ex)
 ```csharp
 try
 {
-    var response = await client.Billing.GetHistoricalCreditUsage();
+    var response = await client.Billing.GetHistoricalCreditUsage(new GetHistoricalCreditUsageRequest());
     // TODO: Handle 'response' of type TeamCreditUsageHistoricalResponse
 }
-catch (SdkException<GetHistoricalCreditUsageError> ex)
+catch (ApiException<GetHistoricalCreditUsageError> ex)
 {
     if (ex.Error.TryGetTeamCreditUsageHistorical500Error1(out var error))
     {
@@ -324,14 +325,12 @@ catch (SdkException<GetHistoricalCreditUsageError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>byApiKey</code> | <code>bool?</code> | Get historical credit usage by API key<br>**Default**: false |
+<code>[GetHistoricalCreditUsageRequest](src/FirecrawlApi/Requests/Billing/GetHistoricalCreditUsageRequest.cs)</code>
 
 </dd>
 </dl>
@@ -341,9 +340,9 @@ catch (SdkException<GetHistoricalCreditUsageError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[TeamCreditUsageHistoricalResponse](Models/TeamCreditUsageHistoricalResponse.cs)</code>
+**OnSuccess**: <code>[TeamCreditUsageHistoricalResponse](src/FirecrawlApi/Models/TeamCreditUsageHistoricalResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[GetHistoricalCreditUsageError](Errors/GetHistoricalCreditUsageError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[GetHistoricalCreditUsageError](src/FirecrawlApi/Errors/GetHistoricalCreditUsageError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -354,7 +353,7 @@ catch (SdkException<GetHistoricalCreditUsageError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;TeamTokenUsageHistoricalResponse&gt; GetHistoricalTokenUsage(bool? byApiKey = false, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;TeamTokenUsageHistoricalResponse&gt; GetHistoricalTokenUsage(GetHistoricalTokenUsageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -367,10 +366,10 @@ catch (SdkException<GetHistoricalCreditUsageError> ex)
 ```csharp
 try
 {
-    var response = await client.Billing.GetHistoricalTokenUsage();
+    var response = await client.Billing.GetHistoricalTokenUsage(new GetHistoricalTokenUsageRequest());
     // TODO: Handle 'response' of type TeamTokenUsageHistoricalResponse
 }
-catch (SdkException<GetHistoricalTokenUsageError> ex)
+catch (ApiException<GetHistoricalTokenUsageError> ex)
 {
     if (ex.Error.TryGetTeamTokenUsageHistorical500Error1(out var error))
     {
@@ -382,14 +381,12 @@ catch (SdkException<GetHistoricalTokenUsageError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>byApiKey</code> | <code>bool?</code> | Get historical token usage by API key<br>**Default**: false |
+<code>[GetHistoricalTokenUsageRequest](src/FirecrawlApi/Requests/Billing/GetHistoricalTokenUsageRequest.cs)</code>
 
 </dd>
 </dl>
@@ -399,9 +396,9 @@ catch (SdkException<GetHistoricalTokenUsageError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[TeamTokenUsageHistoricalResponse](Models/TeamTokenUsageHistoricalResponse.cs)</code>
+**OnSuccess**: <code>[TeamTokenUsageHistoricalResponse](src/FirecrawlApi/Models/TeamTokenUsageHistoricalResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[GetHistoricalTokenUsageError](Errors/GetHistoricalTokenUsageError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[GetHistoricalTokenUsageError](src/FirecrawlApi/Errors/GetHistoricalTokenUsageError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -412,7 +409,7 @@ catch (SdkException<GetHistoricalTokenUsageError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;TeamTokenUsageResponse&gt; GetTokenUsage(RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;TeamTokenUsageResponse&gt; GetTokenUsage(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -428,7 +425,7 @@ try
     var response = await client.Billing.GetTokenUsage();
     // TODO: Handle 'response' of type TeamTokenUsageResponse
 }
-catch (SdkException<GetTokenUsageError> ex)
+catch (ApiException<GetTokenUsageError> ex)
 {
     if (ex.Error.TryGetTeamTokenUsage404Error1(out var error))
     {
@@ -445,9 +442,9 @@ catch (SdkException<GetTokenUsageError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[TeamTokenUsageResponse](Models/TeamTokenUsageResponse.cs)</code>
+**OnSuccess**: <code>[TeamTokenUsageResponse](src/FirecrawlApi/Models/TeamTokenUsageResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[GetTokenUsageError](Errors/GetTokenUsageError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[GetTokenUsageError](src/FirecrawlApi/Errors/GetTokenUsageError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -459,10 +456,10 @@ catch (SdkException<GetTokenUsageError> ex)
 
 ## Crawling
 
-> Source: [Crawling](Api/Crawling.cs)
+> Source: [Crawling](src/FirecrawlApi/Api/Crawling.cs)
 
 <details>
-<summary><code>Task&lt;CrawlResponse1&gt; CancelCrawl(Guid id, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;CrawlResponse1&gt; CancelCrawl(CancelCrawlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -475,10 +472,13 @@ catch (SdkException<GetTokenUsageError> ex)
 ```csharp
 try
 {
-    var response = await client.Crawling.CancelCrawl(id);
+    var response = await client.Crawling.CancelCrawl(new CancelCrawlRequest
+    {
+        Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    });
     // TODO: Handle 'response' of type CrawlResponse1
 }
-catch (SdkException<CancelCrawlError> ex)
+catch (ApiException<CancelCrawlError> ex)
 {
     if (ex.Error.TryGetCrawl404Error1(out var error))
     {
@@ -490,14 +490,12 @@ catch (SdkException<CancelCrawlError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>Guid</code> | The ID of the crawl job |
+<code>[CancelCrawlRequest](src/FirecrawlApi/Requests/Crawling/CancelCrawlRequest.cs)</code>
 
 </dd>
 </dl>
@@ -507,9 +505,9 @@ catch (SdkException<CancelCrawlError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[CrawlResponse1](Models/CrawlResponse1.cs)</code>
+**OnSuccess**: <code>[CrawlResponse1](src/FirecrawlApi/Models/CrawlResponse1.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CancelCrawlError](Errors/CancelCrawlError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[CancelCrawlError](src/FirecrawlApi/Errors/CancelCrawlError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -520,7 +518,7 @@ catch (SdkException<CancelCrawlError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;CrawlParamsPreviewResponse&gt; CrawlParamsPreview(CrawlParamsPreviewRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;CrawlParamsPreviewResponse&gt; CrawlParamsPreview(CrawlParamsPreviewOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -533,10 +531,13 @@ catch (SdkException<CancelCrawlError> ex)
 ```csharp
 try
 {
-    var response = await client.Crawling.CrawlParamsPreview(body);
+    var response = await client.Crawling.CrawlParamsPreview(new CrawlParamsPreviewOperationRequest
+    {
+        Body = new CrawlParamsPreviewRequest { Url = "https://example.com", Prompt = "some example string" },
+    });
     // TODO: Handle 'response' of type CrawlParamsPreviewResponse
 }
-catch (SdkException<CrawlParamsPreviewError> ex)
+catch (ApiException<CrawlParamsPreviewError> ex)
 {
     if (ex.Error.TryGetCrawlParamsPreview400Error1(out var error))
     {
@@ -548,14 +549,12 @@ catch (SdkException<CrawlParamsPreviewError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>body</code> | <code>[CrawlParamsPreviewRequest](Models/CrawlParamsPreviewRequest.cs)</code> | - |
+<code>[CrawlParamsPreviewOperationRequest](src/FirecrawlApi/Requests/Crawling/CrawlParamsPreviewOperationRequest.cs)</code>
 
 </dd>
 </dl>
@@ -565,9 +564,9 @@ catch (SdkException<CrawlParamsPreviewError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[CrawlParamsPreviewResponse](Models/CrawlParamsPreviewResponse.cs)</code>
+**OnSuccess**: <code>[CrawlParamsPreviewResponse](src/FirecrawlApi/Models/CrawlParamsPreviewResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CrawlParamsPreviewError](Errors/CrawlParamsPreviewError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[CrawlParamsPreviewError](src/FirecrawlApi/Errors/CrawlParamsPreviewError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -578,7 +577,7 @@ catch (SdkException<CrawlParamsPreviewError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;CrawlResponse&gt; CrawlUrls(CrawlRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;CrawlResponse&gt; CrawlUrls(CrawlUrlsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -591,10 +590,13 @@ catch (SdkException<CrawlParamsPreviewError> ex)
 ```csharp
 try
 {
-    var response = await client.Crawling.CrawlUrls(body);
+    var response = await client.Crawling.CrawlUrls(new CrawlUrlsRequest
+    {
+        Body = new CrawlRequest { Url = "https://example.com" },
+    });
     // TODO: Handle 'response' of type CrawlResponse
 }
-catch (SdkException<CrawlUrlsError> ex)
+catch (ApiException<CrawlUrlsError> ex)
 {
     if (ex.Error.TryGetCrawl402Error1(out var error))
     {
@@ -606,14 +608,12 @@ catch (SdkException<CrawlUrlsError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>body</code> | <code>[CrawlRequest](Models/CrawlRequest.cs)</code> | - |
+<code>[CrawlUrlsRequest](src/FirecrawlApi/Requests/Crawling/CrawlUrlsRequest.cs)</code>
 
 </dd>
 </dl>
@@ -623,9 +623,9 @@ catch (SdkException<CrawlUrlsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[CrawlResponse](Models/CrawlResponse.cs)</code>
+**OnSuccess**: <code>[CrawlResponse](src/FirecrawlApi/Models/CrawlResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CrawlUrlsError](Errors/CrawlUrlsError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[CrawlUrlsError](src/FirecrawlApi/Errors/CrawlUrlsError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -636,7 +636,7 @@ catch (SdkException<CrawlUrlsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;CrawlActiveResponse&gt; GetActiveCrawls(RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;CrawlActiveResponse&gt; GetActiveCrawls(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -652,7 +652,7 @@ try
     var response = await client.Crawling.GetActiveCrawls();
     // TODO: Handle 'response' of type CrawlActiveResponse
 }
-catch (SdkException<GetActiveCrawlsError> ex)
+catch (ApiException<GetActiveCrawlsError> ex)
 {
     if (ex.Error.TryGetCrawlActive402Error1(out var error))
     {
@@ -669,9 +669,9 @@ catch (SdkException<GetActiveCrawlsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[CrawlActiveResponse](Models/CrawlActiveResponse.cs)</code>
+**OnSuccess**: <code>[CrawlActiveResponse](src/FirecrawlApi/Models/CrawlActiveResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[GetActiveCrawlsError](Errors/GetActiveCrawlsError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[GetActiveCrawlsError](src/FirecrawlApi/Errors/GetActiveCrawlsError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -682,7 +682,7 @@ catch (SdkException<GetActiveCrawlsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;CrawlErrorsResponseObj&gt; GetCrawlErrors(Guid id, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;CrawlErrorsResponseObj&gt; GetCrawlErrors(GetCrawlErrorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -695,10 +695,13 @@ catch (SdkException<GetActiveCrawlsError> ex)
 ```csharp
 try
 {
-    var response = await client.Crawling.GetCrawlErrors(id);
+    var response = await client.Crawling.GetCrawlErrors(new GetCrawlErrorsRequest
+    {
+        Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    });
     // TODO: Handle 'response' of type CrawlErrorsResponseObj
 }
-catch (SdkException<GetCrawlErrorsError> ex)
+catch (ApiException<GetCrawlErrorsError> ex)
 {
     if (ex.Error.TryGetCrawlErrors402Error1(out var error))
     {
@@ -710,14 +713,12 @@ catch (SdkException<GetCrawlErrorsError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>Guid</code> | The ID of the crawl job |
+<code>[GetCrawlErrorsRequest](src/FirecrawlApi/Requests/Crawling/GetCrawlErrorsRequest.cs)</code>
 
 </dd>
 </dl>
@@ -727,9 +728,9 @@ catch (SdkException<GetCrawlErrorsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[CrawlErrorsResponseObj](Models/CrawlErrorsResponseObj.cs)</code>
+**OnSuccess**: <code>[CrawlErrorsResponseObj](src/FirecrawlApi/Models/CrawlErrorsResponseObj.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[GetCrawlErrorsError](Errors/GetCrawlErrorsError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[GetCrawlErrorsError](src/FirecrawlApi/Errors/GetCrawlErrorsError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -740,7 +741,7 @@ catch (SdkException<GetCrawlErrorsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;CrawlStatusResponseObj&gt; GetCrawlStatus(Guid id, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;CrawlStatusResponseObj&gt; GetCrawlStatus(GetCrawlStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -753,10 +754,13 @@ catch (SdkException<GetCrawlErrorsError> ex)
 ```csharp
 try
 {
-    var response = await client.Crawling.GetCrawlStatus(id);
+    var response = await client.Crawling.GetCrawlStatus(new GetCrawlStatusRequest
+    {
+        Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    });
     // TODO: Handle 'response' of type CrawlStatusResponseObj
 }
-catch (SdkException<GetCrawlStatusError> ex)
+catch (ApiException<GetCrawlStatusError> ex)
 {
     if (ex.Error.TryGetCrawl402Error1(out var error))
     {
@@ -768,14 +772,12 @@ catch (SdkException<GetCrawlStatusError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>Guid</code> | The ID of the crawl job |
+<code>[GetCrawlStatusRequest](src/FirecrawlApi/Requests/Crawling/GetCrawlStatusRequest.cs)</code>
 
 </dd>
 </dl>
@@ -785,9 +787,9 @@ catch (SdkException<GetCrawlStatusError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[CrawlStatusResponseObj](Models/CrawlStatusResponseObj.cs)</code>
+**OnSuccess**: <code>[CrawlStatusResponseObj](src/FirecrawlApi/Models/CrawlStatusResponseObj.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[GetCrawlStatusError](Errors/GetCrawlStatusError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[GetCrawlStatusError](src/FirecrawlApi/Errors/GetCrawlStatusError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -799,10 +801,10 @@ catch (SdkException<GetCrawlStatusError> ex)
 
 ## Developer
 
-> Source: [Developer](Api/Developer.cs)
+> Source: [Developer](src/FirecrawlApi/Api/Developer.cs)
 
 <details>
-<summary><code>Task&lt;DeveloperSearchResponse&gt; DeveloperSearch(string query, IReadOnlyList&lt;Types1&gt;? types, IReadOnlyList&lt;string&gt;? repos, IReadOnlyList&lt;string&gt;? sources, Skills? skills, string? language, string? topic, string? license, int? minStars, int? maxStars, bool? archived, bool? fork, int? k = 10, int? passages = 1, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;DeveloperSearchResponse&gt; DeveloperSearch(DeveloperSearchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -815,21 +817,16 @@ catch (SdkException<GetCrawlStatusError> ex)
 ```csharp
 try
 {
-    var response = await client.Developer.DeveloperSearch(query,
-        types,
-        repos,
-        sources,
-        skills,
-        language,
-        topic,
-        license,
-        minStars,
-        maxStars,
-        archived,
-        fork);
+    var response = await client.Developer.DeveloperSearch(new DeveloperSearchRequest
+    {
+        Query = "some example string",
+        Language = "Rust",
+        Topic = "async",
+        License = "MIT",
+    });
     // TODO: Handle 'response' of type DeveloperSearchResponse
 }
-catch (SdkException<DeveloperSearchError> ex)
+catch (ApiException<DeveloperSearchError> ex)
 {
     if (ex.Error.TryGetNoContent(out var error))
     {
@@ -841,27 +838,12 @@ catch (SdkException<DeveloperSearchError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>query</code> | <code>string</code> | Natural-language question or search phrase. |
-| <code>types</code> | <code>IReadOnlyList&lt;[Types1](Models/Enums/Types1.cs)&gt;?</code> | Result kinds to search. Defaults to all four. Accepts a repeated parameter (`types=issue&types=pull_request`) or one comma-separated value (`types=issue,pull_request`). |
-| <code>repos</code> | <code>IReadOnlyList&lt;string&gt;?</code> | Repository slugs to scope the repository half of the index to, such as `firecrawl/firecrawl`. Applies to the `issue`, `pull_request`, and `readme` types only. Sent together with `sources`, the two halves are combined rather than intersected, so matching results come back from either. Returns 400 when no repository type is in `types`, reporting that `repos` cannot match any requested type and that you should add repository types or drop `repos`. |
-| <code>sources</code> | <code>IReadOnlyList&lt;string&gt;?</code> | Documentation source ids to scope the documentation half to, at most 20. Applies to the `doc` type only. Not a fixed enum: ids reflect the documentation sites in the index and the set grows over time, so confirm an id resolves by sending it and reading the `sources` array on the response. Returns 400 with `sources cannot match any requested type; add doc or drop sources` when `doc` is not in `types`. |
-| <code>skills</code> | <code>[Skills?](Models/Enums/Skills.cs)</code> | Set to `only` to limit the search to indexed agent-skill files. |
-| <code>language</code> | <code>string?</code> | Repository primary language, such as `Rust`. Applies to repository results only; sending it with no `sources` scope returns no `doc` results. See [how the repository filters scope a search](/api-reference/endpoint/developer-search#how-the-repository-filters-scope-a-search). |
-| <code>topic</code> | <code>string?</code> | Repository topic, such as `async`. Applies to repository results only; sending it with no `sources` scope returns no `doc` results. |
-| <code>license</code> | <code>string?</code> | Repository license, such as `MIT`. Applies to repository results only; sending it with no `sources` scope returns no `doc` results. |
-| <code>minStars</code> | <code>int?</code> | Lower bound on repository stars. Applies to repository results only; sending it with no `sources` scope returns no `doc` results. |
-| <code>maxStars</code> | <code>int?</code> | Upper bound on repository stars. Applies to repository results only; sending it with no `sources` scope returns no `doc` results. |
-| <code>archived</code> | <code>bool?</code> | Include or exclude archived repositories. Applies to repository results only; sending it with no `sources` scope returns no `doc` results. |
-| <code>fork</code> | <code>bool?</code> | Include or exclude forks. Applies to repository results only; sending it with no `sources` scope returns no `doc` results. |
-| <code>k</code> | <code>int?</code> | Number of ranked results to return.<br>**Default**: 10 |
-| <code>passages</code> | <code>int?</code> | Matched passages to return per result.<br>**Default**: 1 |
+<code>[DeveloperSearchRequest](src/FirecrawlApi/Requests/Developer/DeveloperSearchRequest.cs)</code>
 
 </dd>
 </dl>
@@ -871,9 +853,9 @@ catch (SdkException<DeveloperSearchError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[DeveloperSearchResponse](Models/DeveloperSearchResponse.cs)</code>
+**OnSuccess**: <code>[DeveloperSearchResponse](src/FirecrawlApi/Models/DeveloperSearchResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[DeveloperSearchError](Errors/DeveloperSearchError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[DeveloperSearchError](src/FirecrawlApi/Errors/DeveloperSearchError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -884,7 +866,7 @@ catch (SdkException<DeveloperSearchError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;DeveloperSearchResponse&gt; DeveloperSearchPost(SearchDeveloperRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;DeveloperSearchResponse&gt; DeveloperSearchPost(DeveloperSearchPostRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -897,10 +879,18 @@ catch (SdkException<DeveloperSearchError> ex)
 ```csharp
 try
 {
-    var response = await client.Developer.DeveloperSearchPost(body);
+    var response = await client.Developer.DeveloperSearchPost(new DeveloperSearchPostRequest
+    {
+        Body = new SearchDeveloperRequest
+        {
+            Query = "how do I configure retries",
+            K = 10,
+            Types = [Types1.Issue, Types1.PullRequest],
+        },
+    });
     // TODO: Handle 'response' of type DeveloperSearchResponse
 }
-catch (SdkException<DeveloperSearchPostError> ex)
+catch (ApiException<DeveloperSearchPostError> ex)
 {
     if (ex.Error.TryGetNoContent(out var error))
     {
@@ -912,14 +902,12 @@ catch (SdkException<DeveloperSearchPostError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>body</code> | <code>[SearchDeveloperRequest](Models/SearchDeveloperRequest.cs)</code> | - |
+<code>[DeveloperSearchPostRequest](src/FirecrawlApi/Requests/Developer/DeveloperSearchPostRequest.cs)</code>
 
 </dd>
 </dl>
@@ -929,9 +917,9 @@ catch (SdkException<DeveloperSearchPostError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[DeveloperSearchResponse](Models/DeveloperSearchResponse.cs)</code>
+**OnSuccess**: <code>[DeveloperSearchResponse](src/FirecrawlApi/Models/DeveloperSearchResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[DeveloperSearchPostError](Errors/DeveloperSearchPostError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[DeveloperSearchPostError](src/FirecrawlApi/Errors/DeveloperSearchPostError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -943,10 +931,10 @@ catch (SdkException<DeveloperSearchPostError> ex)
 
 ## Extraction
 
-> Source: [Extraction](Api/Extraction.cs)
+> Source: [Extraction](src/FirecrawlApi/Api/Extraction.cs)
 
 <details>
-<summary><code>Task&lt;ExtractResponse&gt; ExtractData(ExtractRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;ExtractResponse&gt; ExtractData(ExtractDataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -959,10 +947,13 @@ catch (SdkException<DeveloperSearchPostError> ex)
 ```csharp
 try
 {
-    var response = await client.Extraction.ExtractData(body);
+    var response = await client.Extraction.ExtractData(new ExtractDataRequest
+    {
+        Body = new ExtractRequest { Urls = ["https://example.com"] },
+    });
     // TODO: Handle 'response' of type ExtractResponse
 }
-catch (SdkException<ExtractDataError> ex)
+catch (ApiException<ExtractDataError> ex)
 {
     if (ex.Error.TryGetExtract400Error1(out var error))
     {
@@ -974,14 +965,12 @@ catch (SdkException<ExtractDataError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>body</code> | <code>[ExtractRequest](Models/ExtractRequest.cs)</code> | - |
+<code>[ExtractDataRequest](src/FirecrawlApi/Requests/Extraction/ExtractDataRequest.cs)</code>
 
 </dd>
 </dl>
@@ -991,9 +980,9 @@ catch (SdkException<ExtractDataError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ExtractResponse](Models/ExtractResponse.cs)</code>
+**OnSuccess**: <code>[ExtractResponse](src/FirecrawlApi/Models/ExtractResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[ExtractDataError](Errors/ExtractDataError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[ExtractDataError](src/FirecrawlApi/Errors/ExtractDataError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -1004,7 +993,7 @@ catch (SdkException<ExtractDataError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;ExtractStatusResponse&gt; GetExtractStatus(Guid id, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;ExtractStatusResponse&gt; GetExtractStatus(GetExtractStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1017,10 +1006,13 @@ catch (SdkException<ExtractDataError> ex)
 ```csharp
 try
 {
-    var response = await client.Extraction.GetExtractStatus(id);
+    var response = await client.Extraction.GetExtractStatus(new GetExtractStatusRequest
+    {
+        Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    });
     // TODO: Handle 'response' of type ExtractStatusResponse
 }
-catch (SdkException<RawError> ex)
+catch (ApiException<RawError> ex)
 {
     // TODO: Handle 'ex.Error' of type RawError
 }
@@ -1029,14 +1021,12 @@ catch (SdkException<RawError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>Guid</code> | The ID of the extract job |
+<code>[GetExtractStatusRequest](src/FirecrawlApi/Requests/Extraction/GetExtractStatusRequest.cs)</code>
 
 </dd>
 </dl>
@@ -1046,9 +1036,9 @@ catch (SdkException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ExtractStatusResponse](Models/ExtractStatusResponse.cs)</code>
+**OnSuccess**: <code>[ExtractStatusResponse](src/FirecrawlApi/Models/ExtractStatusResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[RawError](Core/ErrorResponse/RawError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[RawError](src/FirecrawlApi/Core/ErrorResponse/RawError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -1060,10 +1050,10 @@ catch (SdkException<RawError> ex)
 
 ## Feedback
 
-> Source: [Feedback](Api/Feedback.cs)
+> Source: [Feedback](src/FirecrawlApi/Api/Feedback.cs)
 
 <details>
-<summary><code>Task&lt;FeedbackResponse&gt; SubmitEndpointFeedback(EndpointFeedbackRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;FeedbackResponse&gt; SubmitEndpointFeedback(SubmitEndpointFeedbackRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1076,10 +1066,18 @@ catch (SdkException<RawError> ex)
 ```csharp
 try
 {
-    var response = await client.Feedback.SubmitEndpointFeedback(body);
+    var response = await client.Feedback.SubmitEndpointFeedback(new SubmitEndpointFeedbackRequest
+    {
+        Body = new EndpointFeedbackRequest
+        {
+            Rating = Rating.Good,
+            Endpoint = Endpoint.Search,
+            JobId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+        },
+    });
     // TODO: Handle 'response' of type FeedbackResponse
 }
-catch (SdkException<SubmitEndpointFeedbackError> ex)
+catch (ApiException<SubmitEndpointFeedbackError> ex)
 {
     if (ex.Error.TryGetFeedbackErrorResponse(out var error))
     {
@@ -1091,14 +1089,12 @@ catch (SdkException<SubmitEndpointFeedbackError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>body</code> | <code>[EndpointFeedbackRequest](Models/EndpointFeedbackRequest.cs)</code> | - |
+<code>[SubmitEndpointFeedbackRequest](src/FirecrawlApi/Requests/Feedback/SubmitEndpointFeedbackRequest.cs)</code>
 
 </dd>
 </dl>
@@ -1108,9 +1104,9 @@ catch (SdkException<SubmitEndpointFeedbackError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[FeedbackResponse](Models/FeedbackResponse.cs)</code>
+**OnSuccess**: <code>[FeedbackResponse](src/FirecrawlApi/Models/FeedbackResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SubmitEndpointFeedbackError](Errors/SubmitEndpointFeedbackError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[SubmitEndpointFeedbackError](src/FirecrawlApi/Errors/SubmitEndpointFeedbackError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -1121,7 +1117,7 @@ catch (SdkException<SubmitEndpointFeedbackError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;FeedbackResponse&gt; SubmitSearchFeedback(Guid jobId, SearchFeedbackRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;FeedbackResponse&gt; SubmitSearchFeedback(SubmitSearchFeedbackRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1134,10 +1130,14 @@ catch (SdkException<SubmitEndpointFeedbackError> ex)
 ```csharp
 try
 {
-    var response = await client.Feedback.SubmitSearchFeedback(jobId, body);
+    var response = await client.Feedback.SubmitSearchFeedback(new SubmitSearchFeedbackRequest
+    {
+        JobId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+        Body = new SearchFeedbackRequest { Rating = Rating.Good },
+    });
     // TODO: Handle 'response' of type FeedbackResponse
 }
-catch (SdkException<SubmitSearchFeedbackError> ex)
+catch (ApiException<SubmitSearchFeedbackError> ex)
 {
     if (ex.Error.TryGetFeedbackErrorResponse(out var error))
     {
@@ -1149,15 +1149,12 @@ catch (SdkException<SubmitSearchFeedbackError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>jobId</code> | <code>Guid</code> | Search job id returned by /search. |
-| <code>body</code> | <code>[SearchFeedbackRequest](Models/SearchFeedbackRequest.cs)</code> | - |
+<code>[SubmitSearchFeedbackRequest](src/FirecrawlApi/Requests/Search/SubmitSearchFeedbackRequest.cs)</code>
 
 </dd>
 </dl>
@@ -1167,9 +1164,9 @@ catch (SdkException<SubmitSearchFeedbackError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[FeedbackResponse](Models/FeedbackResponse.cs)</code>
+**OnSuccess**: <code>[FeedbackResponse](src/FirecrawlApi/Models/FeedbackResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SubmitSearchFeedbackError](Errors/SubmitSearchFeedbackError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[SubmitSearchFeedbackError](src/FirecrawlApi/Errors/SubmitSearchFeedbackError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -1181,10 +1178,10 @@ catch (SdkException<SubmitSearchFeedbackError> ex)
 
 ## Interact
 
-> Source: [Interact](Api/Interact.cs)
+> Source: [Interact](src/FirecrawlApi/Api/Interact.cs)
 
 <details>
-<summary><code>Task&lt;InteractResponse&gt; CreateBrowserSession(InteractRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;InteractResponse&gt; CreateBrowserSession(CreateBrowserSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1197,10 +1194,13 @@ catch (SdkException<SubmitSearchFeedbackError> ex)
 ```csharp
 try
 {
-    var response = await client.Interact.CreateBrowserSession(body);
+    var response = await client.Interact.CreateBrowserSession(new CreateBrowserSessionRequest
+    {
+        Body = new InteractRequest(),
+    });
     // TODO: Handle 'response' of type InteractResponse
 }
-catch (SdkException<CreateBrowserSessionError> ex)
+catch (ApiException<CreateBrowserSessionError> ex)
 {
     if (ex.Error.TryGetInteract402Error1(out var error))
     {
@@ -1212,14 +1212,12 @@ catch (SdkException<CreateBrowserSessionError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>body</code> | <code>[InteractRequest](Models/InteractRequest.cs)</code> | - |
+<code>[CreateBrowserSessionRequest](src/FirecrawlApi/Requests/Interact/CreateBrowserSessionRequest.cs)</code>
 
 </dd>
 </dl>
@@ -1229,9 +1227,9 @@ catch (SdkException<CreateBrowserSessionError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[InteractResponse](Models/InteractResponse.cs)</code>
+**OnSuccess**: <code>[InteractResponse](src/FirecrawlApi/Models/InteractResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CreateBrowserSessionError](Errors/CreateBrowserSessionError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[CreateBrowserSessionError](src/FirecrawlApi/Errors/CreateBrowserSessionError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -1242,7 +1240,7 @@ catch (SdkException<CreateBrowserSessionError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;InteractResponse2&gt; DeleteBrowserSession(string sessionId, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;InteractResponse2&gt; DeleteBrowserSession(DeleteBrowserSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1255,10 +1253,13 @@ catch (SdkException<CreateBrowserSessionError> ex)
 ```csharp
 try
 {
-    var response = await client.Interact.DeleteBrowserSession(sessionId);
+    var response = await client.Interact.DeleteBrowserSession(new DeleteBrowserSessionRequest
+    {
+        SessionId = "some example string",
+    });
     // TODO: Handle 'response' of type InteractResponse2
 }
-catch (SdkException<DeleteBrowserSessionError> ex)
+catch (ApiException<DeleteBrowserSessionError> ex)
 {
     if (ex.Error.TryGetInteract402Error1(out var error))
     {
@@ -1270,14 +1271,12 @@ catch (SdkException<DeleteBrowserSessionError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>sessionId</code> | <code>string</code> | The interact session ID |
+<code>[DeleteBrowserSessionRequest](src/FirecrawlApi/Requests/Interact/DeleteBrowserSessionRequest.cs)</code>
 
 </dd>
 </dl>
@@ -1287,9 +1286,9 @@ catch (SdkException<DeleteBrowserSessionError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[InteractResponse2](Models/InteractResponse2.cs)</code>
+**OnSuccess**: <code>[InteractResponse2](src/FirecrawlApi/Models/InteractResponse2.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[DeleteBrowserSessionError](Errors/DeleteBrowserSessionError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[DeleteBrowserSessionError](src/FirecrawlApi/Errors/DeleteBrowserSessionError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -1300,7 +1299,7 @@ catch (SdkException<DeleteBrowserSessionError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;InteractExecuteResponse&gt; ExecuteBrowserCode(string sessionId, InteractExecuteRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;InteractExecuteResponse&gt; ExecuteBrowserCode(ExecuteBrowserCodeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1313,10 +1312,14 @@ catch (SdkException<DeleteBrowserSessionError> ex)
 ```csharp
 try
 {
-    var response = await client.Interact.ExecuteBrowserCode(sessionId, body);
+    var response = await client.Interact.ExecuteBrowserCode(new ExecuteBrowserCodeRequest
+    {
+        SessionId = "some example string",
+        Body = new InteractExecuteRequest { Code = "some example string" },
+    });
     // TODO: Handle 'response' of type InteractExecuteResponse
 }
-catch (SdkException<ExecuteBrowserCodeError> ex)
+catch (ApiException<ExecuteBrowserCodeError> ex)
 {
     if (ex.Error.TryGetInteractExecute402Error1(out var error))
     {
@@ -1328,15 +1331,12 @@ catch (SdkException<ExecuteBrowserCodeError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>sessionId</code> | <code>string</code> | The interact session ID |
-| <code>body</code> | <code>[InteractExecuteRequest](Models/InteractExecuteRequest.cs)</code> | - |
+<code>[ExecuteBrowserCodeRequest](src/FirecrawlApi/Requests/Interact/ExecuteBrowserCodeRequest.cs)</code>
 
 </dd>
 </dl>
@@ -1346,9 +1346,9 @@ catch (SdkException<ExecuteBrowserCodeError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[InteractExecuteResponse](Models/InteractExecuteResponse.cs)</code>
+**OnSuccess**: <code>[InteractExecuteResponse](src/FirecrawlApi/Models/InteractExecuteResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[ExecuteBrowserCodeError](Errors/ExecuteBrowserCodeError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[ExecuteBrowserCodeError](src/FirecrawlApi/Errors/ExecuteBrowserCodeError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -1359,7 +1359,7 @@ catch (SdkException<ExecuteBrowserCodeError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;InteractResponse1&gt; ListBrowserSessions(Status10? status, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;InteractResponse1&gt; ListBrowserSessions(ListBrowserSessionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1372,10 +1372,10 @@ catch (SdkException<ExecuteBrowserCodeError> ex)
 ```csharp
 try
 {
-    var response = await client.Interact.ListBrowserSessions(status);
+    var response = await client.Interact.ListBrowserSessions(new ListBrowserSessionsRequest());
     // TODO: Handle 'response' of type InteractResponse1
 }
-catch (SdkException<ListBrowserSessionsError> ex)
+catch (ApiException<ListBrowserSessionsError> ex)
 {
     if (ex.Error.TryGetInteract402Error1(out var error))
     {
@@ -1387,14 +1387,12 @@ catch (SdkException<ListBrowserSessionsError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>status</code> | <code>[Status10?](Models/Enums/Status10.cs)</code> | Filter sessions by status |
+<code>[ListBrowserSessionsRequest](src/FirecrawlApi/Requests/Interact/ListBrowserSessionsRequest.cs)</code>
 
 </dd>
 </dl>
@@ -1404,9 +1402,9 @@ catch (SdkException<ListBrowserSessionsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[InteractResponse1](Models/InteractResponse1.cs)</code>
+**OnSuccess**: <code>[InteractResponse1](src/FirecrawlApi/Models/InteractResponse1.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[ListBrowserSessionsError](Errors/ListBrowserSessionsError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[ListBrowserSessionsError](src/FirecrawlApi/Errors/ListBrowserSessionsError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -1418,10 +1416,10 @@ catch (SdkException<ListBrowserSessionsError> ex)
 
 ## Mapping
 
-> Source: [Mapping](Api/Mapping.cs)
+> Source: [Mapping](src/FirecrawlApi/Api/Mapping.cs)
 
 <details>
-<summary><code>Task&lt;MapResponse&gt; MapUrls(MapRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;MapResponse&gt; MapUrls(MapUrlsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1434,10 +1432,13 @@ catch (SdkException<ListBrowserSessionsError> ex)
 ```csharp
 try
 {
-    var response = await client.Mapping.MapUrls(body);
+    var response = await client.Mapping.MapUrls(new MapUrlsRequest
+    {
+        Body = new MapRequest { Url = "https://example.com" },
+    });
     // TODO: Handle 'response' of type MapResponse
 }
-catch (SdkException<MapUrlsError> ex)
+catch (ApiException<MapUrlsError> ex)
 {
     if (ex.Error.TryGetMap402Error1(out var error))
     {
@@ -1449,14 +1450,12 @@ catch (SdkException<MapUrlsError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>body</code> | <code>[MapRequest](Models/MapRequest.cs)</code> | - |
+<code>[MapUrlsRequest](src/FirecrawlApi/Requests/Mapping/MapUrlsRequest.cs)</code>
 
 </dd>
 </dl>
@@ -1466,9 +1465,9 @@ catch (SdkException<MapUrlsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[MapResponse](Models/MapResponse.cs)</code>
+**OnSuccess**: <code>[MapResponse](src/FirecrawlApi/Models/MapResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[MapUrlsError](Errors/MapUrlsError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[MapUrlsError](src/FirecrawlApi/Errors/MapUrlsError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -1480,10 +1479,10 @@ catch (SdkException<MapUrlsError> ex)
 
 ## Miscellaneous
 
-> Source: [Miscellaneous](Api/Miscellaneous.cs)
+> Source: [Miscellaneous](src/FirecrawlApi/Api/Miscellaneous.cs)
 
 <details>
-<summary><code>Task&lt;TeamQueueStatusResponse&gt; GetQueueStatus(RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;TeamQueueStatusResponse&gt; GetQueueStatus(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1499,7 +1498,7 @@ try
     var response = await client.Miscellaneous.GetQueueStatus();
     // TODO: Handle 'response' of type TeamQueueStatusResponse
 }
-catch (SdkException<RawError> ex)
+catch (ApiException<RawError> ex)
 {
     // TODO: Handle 'ex.Error' of type RawError
 }
@@ -1513,9 +1512,9 @@ catch (SdkException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[TeamQueueStatusResponse](Models/TeamQueueStatusResponse.cs)</code>
+**OnSuccess**: <code>[TeamQueueStatusResponse](src/FirecrawlApi/Models/TeamQueueStatusResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[RawError](Core/ErrorResponse/RawError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[RawError](src/FirecrawlApi/Core/ErrorResponse/RawError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -1527,10 +1526,10 @@ catch (SdkException<RawError> ex)
 
 ## Monitoring
 
-> Source: [Monitoring](Api/Monitoring.cs)
+> Source: [Monitoring](src/FirecrawlApi/Api/Monitoring.cs)
 
 <details>
-<summary><code>Task&lt;MonitorResponse&gt; CreateMonitor(MonitorCreateRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;MonitorResponse&gt; CreateMonitor(CreateMonitorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1543,10 +1542,23 @@ catch (SdkException<RawError> ex)
 ```csharp
 try
 {
-    var response = await client.Monitoring.CreateMonitor(body);
+    var response = await client.Monitoring.CreateMonitor(new CreateMonitorRequest
+    {
+        Body = new MonitorCreateRequest
+        {
+            Name = "Blog monitor",
+            Schedule = new MonitorSchedule { Text = "every 30 minutes", Timezone = "UTC" },
+            Notification = new MonitorNotification
+            {
+                Email = new Email { Enabled = true, Recipients = ["alerts@example.com"], IncludeDiffs = true },
+            },
+            Targets = [new ScrapeTarget { Type = TypeEnum.Scrape, Urls = ["https://example.com/blog"] }],
+            Goal = "Notify me when a new blog post is published or the headline changes",
+        },
+    });
     // TODO: Handle 'response' of type MonitorResponse
 }
-catch (SdkException<CreateMonitorError> ex)
+catch (ApiException<CreateMonitorError> ex)
 {
     if (ex.Error.TryGetNoContent(out var error))
     {
@@ -1558,14 +1570,12 @@ catch (SdkException<CreateMonitorError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>body</code> | <code>[MonitorCreateRequest](Models/MonitorCreateRequest.cs)</code> | - |
+<code>[CreateMonitorRequest](src/FirecrawlApi/Requests/Monitoring/CreateMonitorRequest.cs)</code>
 
 </dd>
 </dl>
@@ -1575,9 +1585,9 @@ catch (SdkException<CreateMonitorError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[MonitorResponse](Models/MonitorResponse.cs)</code>
+**OnSuccess**: <code>[MonitorResponse](src/FirecrawlApi/Models/MonitorResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CreateMonitorError](Errors/CreateMonitorError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[CreateMonitorError](src/FirecrawlApi/Errors/CreateMonitorError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -1588,7 +1598,7 @@ catch (SdkException<CreateMonitorError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;SuccessResponse&gt; DeleteMonitor(Guid monitorId, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;SuccessResponse&gt; DeleteMonitor(DeleteMonitorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1601,10 +1611,13 @@ catch (SdkException<CreateMonitorError> ex)
 ```csharp
 try
 {
-    var response = await client.Monitoring.DeleteMonitor(monitorId);
+    var response = await client.Monitoring.DeleteMonitor(new DeleteMonitorRequest
+    {
+        MonitorId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    });
     // TODO: Handle 'response' of type SuccessResponse
 }
-catch (SdkException<DeleteMonitorError> ex)
+catch (ApiException<DeleteMonitorError> ex)
 {
     if (ex.Error.TryGetNoContent(out var error))
     {
@@ -1616,14 +1629,12 @@ catch (SdkException<DeleteMonitorError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>monitorId</code> | <code>Guid</code> | The monitor ID |
+<code>[DeleteMonitorRequest](src/FirecrawlApi/Requests/Monitoring/DeleteMonitorRequest.cs)</code>
 
 </dd>
 </dl>
@@ -1633,9 +1644,9 @@ catch (SdkException<DeleteMonitorError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[SuccessResponse](Models/SuccessResponse.cs)</code>
+**OnSuccess**: <code>[SuccessResponse](src/FirecrawlApi/Models/SuccessResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[DeleteMonitorError](Errors/DeleteMonitorError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[DeleteMonitorError](src/FirecrawlApi/Errors/DeleteMonitorError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -1646,7 +1657,7 @@ catch (SdkException<DeleteMonitorError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;MonitorResponse&gt; GetMonitor(Guid monitorId, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;MonitorResponse&gt; GetMonitor(GetMonitorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1659,10 +1670,13 @@ catch (SdkException<DeleteMonitorError> ex)
 ```csharp
 try
 {
-    var response = await client.Monitoring.GetMonitor(monitorId);
+    var response = await client.Monitoring.GetMonitor(new GetMonitorRequest
+    {
+        MonitorId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    });
     // TODO: Handle 'response' of type MonitorResponse
 }
-catch (SdkException<GetMonitorError> ex)
+catch (ApiException<GetMonitorError> ex)
 {
     if (ex.Error.TryGetNoContent(out var error))
     {
@@ -1674,14 +1688,12 @@ catch (SdkException<GetMonitorError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>monitorId</code> | <code>Guid</code> | The monitor ID |
+<code>[GetMonitorRequest](src/FirecrawlApi/Requests/Monitoring/GetMonitorRequest.cs)</code>
 
 </dd>
 </dl>
@@ -1691,9 +1703,9 @@ catch (SdkException<GetMonitorError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[MonitorResponse](Models/MonitorResponse.cs)</code>
+**OnSuccess**: <code>[MonitorResponse](src/FirecrawlApi/Models/MonitorResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[GetMonitorError](Errors/GetMonitorError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[GetMonitorError](src/FirecrawlApi/Errors/GetMonitorError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -1704,7 +1716,7 @@ catch (SdkException<GetMonitorError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;MonitorCheckDetailResponse&gt; GetMonitorCheck(Guid monitorId, Guid checkId, Status3? status, int? limit = 25, int? skip = 0, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;MonitorCheckDetailResponse&gt; GetMonitorCheck(GetMonitorCheckRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1717,10 +1729,14 @@ catch (SdkException<GetMonitorError> ex)
 ```csharp
 try
 {
-    var response = await client.Monitoring.GetMonitorCheck(monitorId, checkId, status);
+    var response = await client.Monitoring.GetMonitorCheck(new GetMonitorCheckRequest
+    {
+        MonitorId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+        CheckId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    });
     // TODO: Handle 'response' of type MonitorCheckDetailResponse
 }
-catch (SdkException<GetMonitorCheckError> ex)
+catch (ApiException<GetMonitorCheckError> ex)
 {
     if (ex.Error.TryGetNoContent(out var error))
     {
@@ -1732,18 +1748,12 @@ catch (SdkException<GetMonitorCheckError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>monitorId</code> | <code>Guid</code> | The monitor ID |
-| <code>checkId</code> | <code>Guid</code> | The monitor check ID |
-| <code>status</code> | <code>[Status3?](Models/Enums/Status3.cs)</code> | - |
-| <code>limit</code> | <code>int?</code> | **Default**: 25 |
-| <code>skip</code> | <code>int?</code> | Number of page results to skip. Use the `next` URL from the previous response for pagination.<br>**Default**: 0 |
+<code>[GetMonitorCheckRequest](src/FirecrawlApi/Requests/Monitoring/GetMonitorCheckRequest.cs)</code>
 
 </dd>
 </dl>
@@ -1753,9 +1763,9 @@ catch (SdkException<GetMonitorCheckError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[MonitorCheckDetailResponse](Models/MonitorCheckDetailResponse.cs)</code>
+**OnSuccess**: <code>[MonitorCheckDetailResponse](src/FirecrawlApi/Models/MonitorCheckDetailResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[GetMonitorCheckError](Errors/GetMonitorCheckError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[GetMonitorCheckError](src/FirecrawlApi/Errors/GetMonitorCheckError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -1766,7 +1776,7 @@ catch (SdkException<GetMonitorCheckError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;MonitorCheckListResponse&gt; ListMonitorChecks(Guid monitorId, Status2? status, int? limit = 25, int? offset = 0, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;MonitorCheckListResponse&gt; ListMonitorChecks(ListMonitorChecksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1779,10 +1789,13 @@ catch (SdkException<GetMonitorCheckError> ex)
 ```csharp
 try
 {
-    var response = await client.Monitoring.ListMonitorChecks(monitorId, status);
+    var response = await client.Monitoring.ListMonitorChecks(new ListMonitorChecksRequest
+    {
+        MonitorId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    });
     // TODO: Handle 'response' of type MonitorCheckListResponse
 }
-catch (SdkException<RawError> ex)
+catch (ApiException<RawError> ex)
 {
     // TODO: Handle 'ex.Error' of type RawError
 }
@@ -1791,17 +1804,12 @@ catch (SdkException<RawError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>monitorId</code> | <code>Guid</code> | The monitor ID |
-| <code>status</code> | <code>[Status2?](Models/Enums/Status2.cs)</code> | Filter checks by status. |
-| <code>limit</code> | <code>int?</code> | **Default**: 25 |
-| <code>offset</code> | <code>int?</code> | **Default**: 0 |
+<code>[ListMonitorChecksRequest](src/FirecrawlApi/Requests/Monitoring/ListMonitorChecksRequest.cs)</code>
 
 </dd>
 </dl>
@@ -1811,9 +1819,9 @@ catch (SdkException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[MonitorCheckListResponse](Models/MonitorCheckListResponse.cs)</code>
+**OnSuccess**: <code>[MonitorCheckListResponse](src/FirecrawlApi/Models/MonitorCheckListResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[RawError](Core/ErrorResponse/RawError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[RawError](src/FirecrawlApi/Core/ErrorResponse/RawError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -1824,7 +1832,7 @@ catch (SdkException<RawError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;MonitorListResponse&gt; ListMonitors(int? limit = 25, int? offset = 0, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;MonitorListResponse&gt; ListMonitors(ListMonitorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1837,10 +1845,10 @@ catch (SdkException<RawError> ex)
 ```csharp
 try
 {
-    var response = await client.Monitoring.ListMonitors();
+    var response = await client.Monitoring.ListMonitors(new ListMonitorsRequest());
     // TODO: Handle 'response' of type MonitorListResponse
 }
-catch (SdkException<RawError> ex)
+catch (ApiException<RawError> ex)
 {
     // TODO: Handle 'ex.Error' of type RawError
 }
@@ -1849,15 +1857,12 @@ catch (SdkException<RawError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>limit</code> | <code>int?</code> | **Default**: 25 |
-| <code>offset</code> | <code>int?</code> | **Default**: 0 |
+<code>[ListMonitorsRequest](src/FirecrawlApi/Requests/Monitoring/ListMonitorsRequest.cs)</code>
 
 </dd>
 </dl>
@@ -1867,9 +1872,9 @@ catch (SdkException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[MonitorListResponse](Models/MonitorListResponse.cs)</code>
+**OnSuccess**: <code>[MonitorListResponse](src/FirecrawlApi/Models/MonitorListResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[RawError](Core/ErrorResponse/RawError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[RawError](src/FirecrawlApi/Core/ErrorResponse/RawError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -1880,7 +1885,7 @@ catch (SdkException<RawError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;MonitorRunResponse&gt; RunMonitor(Guid monitorId, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;MonitorRunResponse&gt; RunMonitor(RunMonitorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1893,10 +1898,13 @@ catch (SdkException<RawError> ex)
 ```csharp
 try
 {
-    var response = await client.Monitoring.RunMonitor(monitorId);
+    var response = await client.Monitoring.RunMonitor(new RunMonitorRequest
+    {
+        MonitorId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    });
     // TODO: Handle 'response' of type MonitorRunResponse
 }
-catch (SdkException<RunMonitorError> ex)
+catch (ApiException<RunMonitorError> ex)
 {
     if (ex.Error.TryGetNoContent(out var error))
     {
@@ -1908,14 +1916,12 @@ catch (SdkException<RunMonitorError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>monitorId</code> | <code>Guid</code> | The monitor ID |
+<code>[RunMonitorRequest](src/FirecrawlApi/Requests/Monitoring/RunMonitorRequest.cs)</code>
 
 </dd>
 </dl>
@@ -1925,9 +1931,9 @@ catch (SdkException<RunMonitorError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[MonitorRunResponse](Models/MonitorRunResponse.cs)</code>
+**OnSuccess**: <code>[MonitorRunResponse](src/FirecrawlApi/Models/MonitorRunResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[RunMonitorError](Errors/RunMonitorError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[RunMonitorError](src/FirecrawlApi/Errors/RunMonitorError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -1938,7 +1944,7 @@ catch (SdkException<RunMonitorError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;MonitorResponse&gt; UpdateMonitor(Guid monitorId, MonitorUpdateRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;MonitorResponse&gt; UpdateMonitor(UpdateMonitorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1951,10 +1957,18 @@ catch (SdkException<RunMonitorError> ex)
 ```csharp
 try
 {
-    var response = await client.Monitoring.UpdateMonitor(monitorId, body);
+    var response = await client.Monitoring.UpdateMonitor(new UpdateMonitorRequest
+    {
+        MonitorId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+        Body = new MonitorUpdateRequest
+        {
+            Schedule = new MonitorSchedule { Text = "every 15 minutes starting at :07" },
+            Status = Status.Active,
+        },
+    });
     // TODO: Handle 'response' of type MonitorResponse
 }
-catch (SdkException<UpdateMonitorError> ex)
+catch (ApiException<UpdateMonitorError> ex)
 {
     if (ex.Error.TryGetNoContent(out var error))
     {
@@ -1966,15 +1980,12 @@ catch (SdkException<UpdateMonitorError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>monitorId</code> | <code>Guid</code> | The monitor ID |
-| <code>body</code> | <code>[MonitorUpdateRequest](Models/MonitorUpdateRequest.cs)</code> | - |
+<code>[UpdateMonitorRequest](src/FirecrawlApi/Requests/Monitoring/UpdateMonitorRequest.cs)</code>
 
 </dd>
 </dl>
@@ -1984,9 +1995,9 @@ catch (SdkException<UpdateMonitorError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[MonitorResponse](Models/MonitorResponse.cs)</code>
+**OnSuccess**: <code>[MonitorResponse](src/FirecrawlApi/Models/MonitorResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[UpdateMonitorError](Errors/UpdateMonitorError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[UpdateMonitorError](src/FirecrawlApi/Errors/UpdateMonitorError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -1998,10 +2009,10 @@ catch (SdkException<UpdateMonitorError> ex)
 
 ## ResearchApi
 
-> Source: [ResearchApi](Api/ResearchApi.cs)
+> Source: [ResearchApi](src/FirecrawlApi/Api/ResearchApi.cs)
 
 <details>
-<summary><code>Task&lt;SearchResearchPapersResponse&gt; ResearchGetPaper(string id, string? query, int? k = 4, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;SearchResearchPapersResponse&gt; ResearchGetPaper(ResearchGetPaperRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2014,10 +2025,13 @@ catch (SdkException<UpdateMonitorError> ex)
 ```csharp
 try
 {
-    var response = await client.ResearchApi.ResearchGetPaper(id, query);
+    var response = await client.ResearchApi.ResearchGetPaper(new ResearchGetPaperRequest
+    {
+        Id = "2014215642691656232",
+    });
     // TODO: Handle 'response' of type SearchResearchPapersResponse
 }
-catch (SdkException<ResearchGetPaperError> ex)
+catch (ApiException<ResearchGetPaperError> ex)
 {
     if (ex.Error.TryGetNoContent(out var error))
     {
@@ -2029,16 +2043,12 @@ catch (SdkException<ResearchGetPaperError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Paper reference: a canonical paperId or source-specific primaryId. |
-| <code>query</code> | <code>string?</code> | When present, returns the top matching full-text passages for this question. Omit it to inspect metadata only. |
-| <code>k</code> | <code>int?</code> | Passage count for read mode. Only valid when query is present.<br>**Default**: 4 |
+<code>[ResearchGetPaperRequest](src/FirecrawlApi/Requests/ResearchApi/ResearchGetPaperRequest.cs)</code>
 
 </dd>
 </dl>
@@ -2048,9 +2058,9 @@ catch (SdkException<ResearchGetPaperError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[SearchResearchPapersResponse](Models/AnyOf/SearchResearchPapersResponse.cs)</code>
+**OnSuccess**: <code>[SearchResearchPapersResponse](src/FirecrawlApi/Models/AnyOf/SearchResearchPapersResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[ResearchGetPaperError](Errors/ResearchGetPaperError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[ResearchGetPaperError](src/FirecrawlApi/Errors/ResearchGetPaperError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -2061,7 +2071,7 @@ catch (SdkException<ResearchGetPaperError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;ResearchSimilarPapersResponse&gt; ResearchRelatedPapers(string id, string intent, Mode5? mode, bool? rerank, string? anchor, int? k = 40, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;ResearchSimilarPapersResponse&gt; ResearchRelatedPapers(ResearchRelatedPapersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2074,10 +2084,14 @@ catch (SdkException<ResearchGetPaperError> ex)
 ```csharp
 try
 {
-    var response = await client.ResearchApi.ResearchRelatedPapers(id, intent, mode, rerank, anchor);
+    var response = await client.ResearchApi.ResearchRelatedPapers(new ResearchRelatedPapersRequest
+    {
+        Id = "2014215642691656232",
+        Intent = "some example string",
+    });
     // TODO: Handle 'response' of type ResearchSimilarPapersResponse
 }
-catch (SdkException<ResearchRelatedPapersError> ex)
+catch (ApiException<ResearchRelatedPapersError> ex)
 {
     if (ex.Error.TryGetNoContent(out var error))
     {
@@ -2089,19 +2103,12 @@ catch (SdkException<ResearchRelatedPapersError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>string</code> | Primary seed paper reference. |
-| <code>intent</code> | <code>string</code> | Natural-language ranking/filtering intent used for semantic ranking. |
-| <code>mode</code> | <code>[Mode5?](Models/Enums/Mode5.cs)</code> | Structural expansion mode. |
-| <code>rerank</code> | <code>bool?</code> | Apply an additional rerank over fused candidates. |
-| <code>anchor</code> | <code>string?</code> | Additional seed paper reference. Repeat this parameter for multiple anchors. |
-| <code>k</code> | <code>int?</code> | Maximum number of related papers to return.<br>**Default**: 40 |
+<code>[ResearchRelatedPapersRequest](src/FirecrawlApi/Requests/ResearchApi/ResearchRelatedPapersRequest.cs)</code>
 
 </dd>
 </dl>
@@ -2111,9 +2118,9 @@ catch (SdkException<ResearchRelatedPapersError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ResearchSimilarPapersResponse](Models/ResearchSimilarPapersResponse.cs)</code>
+**OnSuccess**: <code>[ResearchSimilarPapersResponse](src/FirecrawlApi/Models/ResearchSimilarPapersResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[ResearchRelatedPapersError](Errors/ResearchRelatedPapersError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[ResearchRelatedPapersError](src/FirecrawlApi/Errors/ResearchRelatedPapersError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -2124,7 +2131,7 @@ catch (SdkException<ResearchRelatedPapersError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;ResearchSearchPapersResponse&gt; ResearchSearchPapers(string query, string? authors, string? categories, DateTimeOffset? from, DateTimeOffset? to, int? k = 40, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;ResearchSearchPapersResponse&gt; ResearchSearchPapers(ResearchSearchPapersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2137,10 +2144,13 @@ catch (SdkException<ResearchRelatedPapersError> ex)
 ```csharp
 try
 {
-    var response = await client.ResearchApi.ResearchSearchPapers(query, authors, categories, from, to);
+    var response = await client.ResearchApi.ResearchSearchPapers(new ResearchSearchPapersRequest
+    {
+        Query = "some example string",
+    });
     // TODO: Handle 'response' of type ResearchSearchPapersResponse
 }
-catch (SdkException<ResearchSearchPapersError> ex)
+catch (ApiException<ResearchSearchPapersError> ex)
 {
     if (ex.Error.TryGetNoContent(out var error))
     {
@@ -2152,19 +2162,12 @@ catch (SdkException<ResearchSearchPapersError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>query</code> | <code>string</code> | Natural-language paper search query. |
-| <code>authors</code> | <code>string?</code> | Author substring filter. Repeat or pass a comma-separated value; all filters must match. |
-| <code>categories</code> | <code>string?</code> | Paper category filter. Repeat or pass a comma-separated value; all filters must match. |
-| <code>from</code> | <code>DateTimeOffset?</code> | Inclusive lower bound on created/updated date. |
-| <code>to</code> | <code>DateTimeOffset?</code> | Inclusive upper bound on created/updated date. |
-| <code>k</code> | <code>int?</code> | Maximum number of ranked papers to return.<br>**Default**: 40 |
+<code>[ResearchSearchPapersRequest](src/FirecrawlApi/Requests/ResearchApi/ResearchSearchPapersRequest.cs)</code>
 
 </dd>
 </dl>
@@ -2174,9 +2177,9 @@ catch (SdkException<ResearchSearchPapersError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ResearchSearchPapersResponse](Models/ResearchSearchPapersResponse.cs)</code>
+**OnSuccess**: <code>[ResearchSearchPapersResponse](src/FirecrawlApi/Models/ResearchSearchPapersResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[ResearchSearchPapersError](Errors/ResearchSearchPapersError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[ResearchSearchPapersError](src/FirecrawlApi/Errors/ResearchSearchPapersError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -2188,10 +2191,10 @@ catch (SdkException<ResearchSearchPapersError> ex)
 
 ## Scraping
 
-> Source: [Scraping](Api/Scraping.cs)
+> Source: [Scraping](src/FirecrawlApi/Api/Scraping.cs)
 
 <details>
-<summary><code>Task&lt;BatchScrapeResponse&gt; CancelBatchScrape(Guid id, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;BatchScrapeResponse&gt; CancelBatchScrape(CancelBatchScrapeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2204,10 +2207,13 @@ catch (SdkException<ResearchSearchPapersError> ex)
 ```csharp
 try
 {
-    var response = await client.Scraping.CancelBatchScrape(id);
+    var response = await client.Scraping.CancelBatchScrape(new CancelBatchScrapeRequest
+    {
+        Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    });
     // TODO: Handle 'response' of type BatchScrapeResponse
 }
-catch (SdkException<CancelBatchScrapeError> ex)
+catch (ApiException<CancelBatchScrapeError> ex)
 {
     if (ex.Error.TryGetBatchScrape404Error1(out var error))
     {
@@ -2219,14 +2225,12 @@ catch (SdkException<CancelBatchScrapeError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>Guid</code> | The ID of the batch scrape job |
+<code>[CancelBatchScrapeRequest](src/FirecrawlApi/Requests/Scraping/CancelBatchScrapeRequest.cs)</code>
 
 </dd>
 </dl>
@@ -2236,9 +2240,9 @@ catch (SdkException<CancelBatchScrapeError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BatchScrapeResponse](Models/BatchScrapeResponse.cs)</code>
+**OnSuccess**: <code>[BatchScrapeResponse](src/FirecrawlApi/Models/BatchScrapeResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[CancelBatchScrapeError](Errors/CancelBatchScrapeError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[CancelBatchScrapeError](src/FirecrawlApi/Errors/CancelBatchScrapeError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -2249,7 +2253,7 @@ catch (SdkException<CancelBatchScrapeError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;CrawlErrorsResponseObj&gt; GetBatchScrapeErrors(Guid id, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;CrawlErrorsResponseObj&gt; GetBatchScrapeErrors(GetBatchScrapeErrorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2262,10 +2266,13 @@ catch (SdkException<CancelBatchScrapeError> ex)
 ```csharp
 try
 {
-    var response = await client.Scraping.GetBatchScrapeErrors(id);
+    var response = await client.Scraping.GetBatchScrapeErrors(new GetBatchScrapeErrorsRequest
+    {
+        Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    });
     // TODO: Handle 'response' of type CrawlErrorsResponseObj
 }
-catch (SdkException<GetBatchScrapeErrorsError> ex)
+catch (ApiException<GetBatchScrapeErrorsError> ex)
 {
     if (ex.Error.TryGetBatchScrapeErrors402Error1(out var error))
     {
@@ -2277,14 +2284,12 @@ catch (SdkException<GetBatchScrapeErrorsError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>Guid</code> | The ID of the batch scrape job |
+<code>[GetBatchScrapeErrorsRequest](src/FirecrawlApi/Requests/Scraping/GetBatchScrapeErrorsRequest.cs)</code>
 
 </dd>
 </dl>
@@ -2294,9 +2299,9 @@ catch (SdkException<GetBatchScrapeErrorsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[CrawlErrorsResponseObj](Models/CrawlErrorsResponseObj.cs)</code>
+**OnSuccess**: <code>[CrawlErrorsResponseObj](src/FirecrawlApi/Models/CrawlErrorsResponseObj.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[GetBatchScrapeErrorsError](Errors/GetBatchScrapeErrorsError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[GetBatchScrapeErrorsError](src/FirecrawlApi/Errors/GetBatchScrapeErrorsError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -2307,7 +2312,7 @@ catch (SdkException<GetBatchScrapeErrorsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BatchScrapeStatusResponseObj&gt; GetBatchScrapeStatus(Guid id, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;BatchScrapeStatusResponseObj&gt; GetBatchScrapeStatus(GetBatchScrapeStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2320,10 +2325,13 @@ catch (SdkException<GetBatchScrapeErrorsError> ex)
 ```csharp
 try
 {
-    var response = await client.Scraping.GetBatchScrapeStatus(id);
+    var response = await client.Scraping.GetBatchScrapeStatus(new GetBatchScrapeStatusRequest
+    {
+        Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    });
     // TODO: Handle 'response' of type BatchScrapeStatusResponseObj
 }
-catch (SdkException<GetBatchScrapeStatusError> ex)
+catch (ApiException<GetBatchScrapeStatusError> ex)
 {
     if (ex.Error.TryGetBatchScrape402Error1(out var error))
     {
@@ -2335,14 +2343,12 @@ catch (SdkException<GetBatchScrapeStatusError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>id</code> | <code>Guid</code> | The ID of the batch scrape job |
+<code>[GetBatchScrapeStatusRequest](src/FirecrawlApi/Requests/Scraping/GetBatchScrapeStatusRequest.cs)</code>
 
 </dd>
 </dl>
@@ -2352,9 +2358,9 @@ catch (SdkException<GetBatchScrapeStatusError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BatchScrapeStatusResponseObj](Models/BatchScrapeStatusResponseObj.cs)</code>
+**OnSuccess**: <code>[BatchScrapeStatusResponseObj](src/FirecrawlApi/Models/BatchScrapeStatusResponseObj.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[GetBatchScrapeStatusError](Errors/GetBatchScrapeStatusError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[GetBatchScrapeStatusError](src/FirecrawlApi/Errors/GetBatchScrapeStatusError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -2365,7 +2371,7 @@ catch (SdkException<GetBatchScrapeStatusError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;ScrapeResponse&gt; GetScrapeStatus(Guid jobId, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;ScrapeResponse&gt; GetScrapeStatus(GetScrapeStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2378,10 +2384,13 @@ catch (SdkException<GetBatchScrapeStatusError> ex)
 ```csharp
 try
 {
-    var response = await client.Scraping.GetScrapeStatus(jobId);
+    var response = await client.Scraping.GetScrapeStatus(new GetScrapeStatusRequest
+    {
+        JobId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    });
     // TODO: Handle 'response' of type ScrapeResponse
 }
-catch (SdkException<GetScrapeStatusError> ex)
+catch (ApiException<GetScrapeStatusError> ex)
 {
     if (ex.Error.TryGetScrape402Error21(out var error))
     {
@@ -2393,14 +2402,12 @@ catch (SdkException<GetScrapeStatusError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>jobId</code> | <code>Guid</code> | The ID of the job |
+<code>[GetScrapeStatusRequest](src/FirecrawlApi/Requests/Scraping/GetScrapeStatusRequest.cs)</code>
 
 </dd>
 </dl>
@@ -2410,9 +2417,9 @@ catch (SdkException<GetScrapeStatusError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ScrapeResponse](Models/ScrapeResponse.cs)</code>
+**OnSuccess**: <code>[ScrapeResponse](src/FirecrawlApi/Models/ScrapeResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[GetScrapeStatusError](Errors/GetScrapeStatusError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[GetScrapeStatusError](src/FirecrawlApi/Errors/GetScrapeStatusError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -2423,7 +2430,7 @@ catch (SdkException<GetScrapeStatusError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;ScrapeInteractResponse&gt; InteractWithScrapeBrowserSession(Guid jobId, ScrapeInteractRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;ScrapeInteractResponse&gt; InteractWithScrapeBrowserSession(InteractWithScrapeBrowserSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2436,10 +2443,14 @@ catch (SdkException<GetScrapeStatusError> ex)
 ```csharp
 try
 {
-    var response = await client.Scraping.InteractWithScrapeBrowserSession(jobId, body);
+    var response = await client.Scraping.InteractWithScrapeBrowserSession(new InteractWithScrapeBrowserSessionRequest
+    {
+        JobId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+        Body = new ScrapeInteractRequest { Code = "some example string" },
+    });
     // TODO: Handle 'response' of type ScrapeInteractResponse
 }
-catch (SdkException<InteractWithScrapeBrowserSessionError> ex)
+catch (ApiException<InteractWithScrapeBrowserSessionError> ex)
 {
     if (ex.Error.TryGetScrapeInteract400Error1(out var error))
     {
@@ -2451,15 +2462,12 @@ catch (SdkException<InteractWithScrapeBrowserSessionError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>jobId</code> | <code>Guid</code> | The scrape job ID |
-| <code>body</code> | <code>[ScrapeInteractRequest](Models/ScrapeInteractRequest.cs)</code> | - |
+<code>[InteractWithScrapeBrowserSessionRequest](src/FirecrawlApi/Requests/Scraping/InteractWithScrapeBrowserSessionRequest.cs)</code>
 
 </dd>
 </dl>
@@ -2469,9 +2477,9 @@ catch (SdkException<InteractWithScrapeBrowserSessionError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ScrapeInteractResponse](Models/ScrapeInteractResponse.cs)</code>
+**OnSuccess**: <code>[ScrapeInteractResponse](src/FirecrawlApi/Models/ScrapeInteractResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[InteractWithScrapeBrowserSessionError](Errors/InteractWithScrapeBrowserSessionError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[InteractWithScrapeBrowserSessionError](src/FirecrawlApi/Errors/InteractWithScrapeBrowserSessionError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -2482,7 +2490,7 @@ catch (SdkException<InteractWithScrapeBrowserSessionError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;ScrapeResponse&gt; ParseFile(BinaryContent file, ParseOptions? options, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;ScrapeResponse&gt; ParseFile(ParseFileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2495,10 +2503,10 @@ catch (SdkException<InteractWithScrapeBrowserSessionError> ex)
 ```csharp
 try
 {
-    var response = await client.Scraping.ParseFile(file, options);
+    var response = await client.Scraping.ParseFile(new ParseFileRequest { File = Array.Empty<byte>() });
     // TODO: Handle 'response' of type ScrapeResponse
 }
-catch (SdkException<ParseFileError> ex)
+catch (ApiException<ParseFileError> ex)
 {
     if (ex.Error.TryGetParse400Error1(out var error))
     {
@@ -2510,15 +2518,12 @@ catch (SdkException<ParseFileError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>file</code> | <code>BinaryContent</code> | - |
-| <code>options</code> | <code>[ParseOptions?](Models/ParseOptions.cs)</code> | - |
+<code>[ParseFileRequest](src/FirecrawlApi/Requests/Scraping/ParseFileRequest.cs)</code>
 
 </dd>
 </dl>
@@ -2528,9 +2533,9 @@ catch (SdkException<ParseFileError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ScrapeResponse](Models/ScrapeResponse.cs)</code>
+**OnSuccess**: <code>[ScrapeResponse](src/FirecrawlApi/Models/ScrapeResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[ParseFileError](Errors/ParseFileError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[ParseFileError](src/FirecrawlApi/Errors/ParseFileError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -2541,7 +2546,7 @@ catch (SdkException<ParseFileError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;ScrapeResponse&gt; ScrapeAndExtractFromUrl(ScrapeRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;ScrapeResponse&gt; ScrapeAndExtractFromUrl(ScrapeAndExtractFromUrlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2554,10 +2559,13 @@ catch (SdkException<ParseFileError> ex)
 ```csharp
 try
 {
-    var response = await client.Scraping.ScrapeAndExtractFromUrl(body);
+    var response = await client.Scraping.ScrapeAndExtractFromUrl(new ScrapeAndExtractFromUrlRequest
+    {
+        Body = new ScrapeRequest { Url = "https://example.com" },
+    });
     // TODO: Handle 'response' of type ScrapeResponse
 }
-catch (SdkException<ScrapeAndExtractFromUrlError> ex)
+catch (ApiException<ScrapeAndExtractFromUrlError> ex)
 {
     if (ex.Error.TryGetScrape402Error1(out var error))
     {
@@ -2569,14 +2577,12 @@ catch (SdkException<ScrapeAndExtractFromUrlError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>body</code> | <code>[ScrapeRequest](Models/ScrapeRequest.cs)</code> | - |
+<code>[ScrapeAndExtractFromUrlRequest](src/FirecrawlApi/Requests/Scraping/ScrapeAndExtractFromUrlRequest.cs)</code>
 
 </dd>
 </dl>
@@ -2586,9 +2592,9 @@ catch (SdkException<ScrapeAndExtractFromUrlError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ScrapeResponse](Models/ScrapeResponse.cs)</code>
+**OnSuccess**: <code>[ScrapeResponse](src/FirecrawlApi/Models/ScrapeResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[ScrapeAndExtractFromUrlError](Errors/ScrapeAndExtractFromUrlError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[ScrapeAndExtractFromUrlError](src/FirecrawlApi/Errors/ScrapeAndExtractFromUrlError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -2599,7 +2605,7 @@ catch (SdkException<ScrapeAndExtractFromUrlError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;BatchScrapeResponseObj&gt; ScrapeAndExtractFromUrls(BatchScrapeRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;BatchScrapeResponseObj&gt; ScrapeAndExtractFromUrls(ScrapeAndExtractFromUrlsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2612,10 +2618,13 @@ catch (SdkException<ScrapeAndExtractFromUrlError> ex)
 ```csharp
 try
 {
-    var response = await client.Scraping.ScrapeAndExtractFromUrls(body);
+    var response = await client.Scraping.ScrapeAndExtractFromUrls(new ScrapeAndExtractFromUrlsRequest
+    {
+        Body = new BatchScrapeRequest { Urls = ["https://example.com"] },
+    });
     // TODO: Handle 'response' of type BatchScrapeResponseObj
 }
-catch (SdkException<ScrapeAndExtractFromUrlsError> ex)
+catch (ApiException<ScrapeAndExtractFromUrlsError> ex)
 {
     if (ex.Error.TryGetBatchScrape402Error1(out var error))
     {
@@ -2627,14 +2636,12 @@ catch (SdkException<ScrapeAndExtractFromUrlsError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>body</code> | <code>[BatchScrapeRequest](Models/BatchScrapeRequest.cs)</code> | - |
+<code>[ScrapeAndExtractFromUrlsRequest](src/FirecrawlApi/Requests/Scraping/ScrapeAndExtractFromUrlsRequest.cs)</code>
 
 </dd>
 </dl>
@@ -2644,9 +2651,9 @@ catch (SdkException<ScrapeAndExtractFromUrlsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BatchScrapeResponseObj](Models/BatchScrapeResponseObj.cs)</code>
+**OnSuccess**: <code>[BatchScrapeResponseObj](src/FirecrawlApi/Models/BatchScrapeResponseObj.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[ScrapeAndExtractFromUrlsError](Errors/ScrapeAndExtractFromUrlsError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[ScrapeAndExtractFromUrlsError](src/FirecrawlApi/Errors/ScrapeAndExtractFromUrlsError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -2657,7 +2664,7 @@ catch (SdkException<ScrapeAndExtractFromUrlsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;SuccessResponse&gt; StopInteractiveScrapeBrowserSession(Guid jobId, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;SuccessResponse&gt; StopInteractiveScrapeBrowserSession(StopInteractiveScrapeBrowserSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2670,10 +2677,11 @@ catch (SdkException<ScrapeAndExtractFromUrlsError> ex)
 ```csharp
 try
 {
-    var response = await client.Scraping.StopInteractiveScrapeBrowserSession(jobId);
+    var response = await client.Scraping.StopInteractiveScrapeBrowserSession(
+        new StopInteractiveScrapeBrowserSessionRequest { JobId = Guid.Parse("00000000-0000-0000-0000-000000000000") });
     // TODO: Handle 'response' of type SuccessResponse
 }
-catch (SdkException<StopInteractiveScrapeBrowserSessionError> ex)
+catch (ApiException<StopInteractiveScrapeBrowserSessionError> ex)
 {
     if (ex.Error.TryGetScrapeInteract403Error1(out var error))
     {
@@ -2685,14 +2693,12 @@ catch (SdkException<StopInteractiveScrapeBrowserSessionError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>jobId</code> | <code>Guid</code> | The scrape job ID |
+<code>[StopInteractiveScrapeBrowserSessionRequest](src/FirecrawlApi/Requests/Scraping/StopInteractiveScrapeBrowserSessionRequest.cs)</code>
 
 </dd>
 </dl>
@@ -2702,9 +2708,9 @@ catch (SdkException<StopInteractiveScrapeBrowserSessionError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[SuccessResponse](Models/SuccessResponse.cs)</code>
+**OnSuccess**: <code>[SuccessResponse](src/FirecrawlApi/Models/SuccessResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[StopInteractiveScrapeBrowserSessionError](Errors/StopInteractiveScrapeBrowserSessionError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[StopInteractiveScrapeBrowserSessionError](src/FirecrawlApi/Errors/StopInteractiveScrapeBrowserSessionError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -2716,10 +2722,10 @@ catch (SdkException<StopInteractiveScrapeBrowserSessionError> ex)
 
 ## Search
 
-> Source: [Search](Api/Search.cs)
+> Source: [Search](src/FirecrawlApi/Api/Search.cs)
 
 <details>
-<summary><code>Task&lt;SearchResponse&gt; SearchAndScrape(SearchRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;SearchResponse&gt; SearchAndScrape(SearchAndScrapeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2732,10 +2738,13 @@ catch (SdkException<StopInteractiveScrapeBrowserSessionError> ex)
 ```csharp
 try
 {
-    var response = await client.Search.SearchAndScrape(body);
+    var response = await client.Search.SearchAndScrape(new SearchAndScrapeRequest
+    {
+        Body = new SearchRequest { Query = "some example string" },
+    });
     // TODO: Handle 'response' of type SearchResponse
 }
-catch (SdkException<SearchAndScrapeError> ex)
+catch (ApiException<SearchAndScrapeError> ex)
 {
     if (ex.Error.TryGetSearch408Error1(out var error))
     {
@@ -2747,14 +2756,12 @@ catch (SdkException<SearchAndScrapeError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>body</code> | <code>[SearchRequest](Models/SearchRequest.cs)</code> | - |
+<code>[SearchAndScrapeRequest](src/FirecrawlApi/Requests/Search/SearchAndScrapeRequest.cs)</code>
 
 </dd>
 </dl>
@@ -2764,9 +2771,9 @@ catch (SdkException<SearchAndScrapeError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[SearchResponse](Models/SearchResponse.cs)</code>
+**OnSuccess**: <code>[SearchResponse](src/FirecrawlApi/Models/SearchResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SearchAndScrapeError](Errors/SearchAndScrapeError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[SearchAndScrapeError](src/FirecrawlApi/Errors/SearchAndScrapeError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -2777,7 +2784,7 @@ catch (SdkException<SearchAndScrapeError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;FeedbackResponse&gt; SubmitSearchFeedback(Guid jobId, SearchFeedbackRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;FeedbackResponse&gt; SubmitSearchFeedback(SubmitSearchFeedbackRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2790,10 +2797,14 @@ catch (SdkException<SearchAndScrapeError> ex)
 ```csharp
 try
 {
-    var response = await client.Search.SubmitSearchFeedback(jobId, body);
+    var response = await client.Search.SubmitSearchFeedback(new SubmitSearchFeedbackRequest
+    {
+        JobId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+        Body = new SearchFeedbackRequest { Rating = Rating.Good },
+    });
     // TODO: Handle 'response' of type FeedbackResponse
 }
-catch (SdkException<SubmitSearchFeedbackError> ex)
+catch (ApiException<SubmitSearchFeedbackError> ex)
 {
     if (ex.Error.TryGetFeedbackErrorResponse(out var error))
     {
@@ -2805,15 +2816,12 @@ catch (SdkException<SubmitSearchFeedbackError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>jobId</code> | <code>Guid</code> | Search job id returned by /search. |
-| <code>body</code> | <code>[SearchFeedbackRequest](Models/SearchFeedbackRequest.cs)</code> | - |
+<code>[SubmitSearchFeedbackRequest](src/FirecrawlApi/Requests/Search/SubmitSearchFeedbackRequest.cs)</code>
 
 </dd>
 </dl>
@@ -2823,9 +2831,9 @@ catch (SdkException<SubmitSearchFeedbackError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[FeedbackResponse](Models/FeedbackResponse.cs)</code>
+**OnSuccess**: <code>[FeedbackResponse](src/FirecrawlApi/Models/FeedbackResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SubmitSearchFeedbackError](Errors/SubmitSearchFeedbackError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[SubmitSearchFeedbackError](src/FirecrawlApi/Errors/SubmitSearchFeedbackError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -2837,10 +2845,10 @@ catch (SdkException<SubmitSearchFeedbackError> ex)
 
 ## Support
 
-> Source: [Support](Api/Support.cs)
+> Source: [Support](src/FirecrawlApi/Api/Support.cs)
 
 <details>
-<summary><code>Task&lt;SupportAskResponse&gt; AskSupportAgent(SupportAskRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;SupportAskResponse&gt; AskSupportAgent(AskSupportAgentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2863,10 +2871,13 @@ Diagnose Firecrawl job, account, and API usage issues with an AI support agent.
 ```csharp
 try
 {
-    var response = await client.Support.AskSupportAgent(body);
+    var response = await client.Support.AskSupportAgent(new AskSupportAgentRequest
+    {
+        Body = new SupportAskRequest { Question = "some example string" },
+    });
     // TODO: Handle 'response' of type SupportAskResponse
 }
-catch (SdkException<AskSupportAgentError> ex)
+catch (ApiException<AskSupportAgentError> ex)
 {
     if (ex.Error.TryGetSupportProxyErrorResponse(out var error))
     {
@@ -2878,14 +2889,12 @@ catch (SdkException<AskSupportAgentError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>body</code> | <code>[SupportAskRequest](Models/SupportAskRequest.cs)</code> | - |
+<code>[AskSupportAgentRequest](src/FirecrawlApi/Requests/Support/AskSupportAgentRequest.cs)</code>
 
 </dd>
 </dl>
@@ -2895,9 +2904,9 @@ catch (SdkException<AskSupportAgentError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[SupportAskResponse](Models/SupportAskResponse.cs)</code>
+**OnSuccess**: <code>[SupportAskResponse](src/FirecrawlApi/Models/SupportAskResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[AskSupportAgentError](Errors/AskSupportAgentError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[AskSupportAgentError](src/FirecrawlApi/Errors/AskSupportAgentError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -2908,7 +2917,7 @@ catch (SdkException<AskSupportAgentError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;SupportDocsSearchResponse&gt; SearchSupportDocs(SupportDocsSearchRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;SupportDocsSearchResponse&gt; SearchSupportDocs(SearchSupportDocsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2931,10 +2940,13 @@ Answer Firecrawl documentation questions using the public docs corpus.
 ```csharp
 try
 {
-    var response = await client.Support.SearchSupportDocs(body);
+    var response = await client.Support.SearchSupportDocs(new SearchSupportDocsRequest
+    {
+        Body = new SupportDocsSearchRequest { Question = "some example string" },
+    });
     // TODO: Handle 'response' of type SupportDocsSearchResponse
 }
-catch (SdkException<SearchSupportDocsError> ex)
+catch (ApiException<SearchSupportDocsError> ex)
 {
     if (ex.Error.TryGetSupportProxyErrorResponse(out var error))
     {
@@ -2946,14 +2958,12 @@ catch (SdkException<SearchSupportDocsError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>body</code> | <code>[SupportDocsSearchRequest](Models/SupportDocsSearchRequest.cs)</code> | - |
+<code>[SearchSupportDocsRequest](src/FirecrawlApi/Requests/Support/SearchSupportDocsRequest.cs)</code>
 
 </dd>
 </dl>
@@ -2963,9 +2973,9 @@ catch (SdkException<SearchSupportDocsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[SupportDocsSearchResponse](Models/SupportDocsSearchResponse.cs)</code>
+**OnSuccess**: <code>[SupportDocsSearchResponse](src/FirecrawlApi/Models/SupportDocsSearchResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[SearchSupportDocsError](Errors/SearchSupportDocsError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[SearchSupportDocsError](src/FirecrawlApi/Errors/SearchSupportDocsError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -2977,10 +2987,10 @@ catch (SdkException<SearchSupportDocsError> ex)
 
 ## ThreatProtection
 
-> Source: [ThreatProtection](Api/ThreatProtection.cs)
+> Source: [ThreatProtection](src/FirecrawlApi/Api/ThreatProtection.cs)
 
 <details>
-<summary><code>Task&lt;TeamThreatProtectionResponse&gt; GetThreatProtection(RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;TeamThreatProtectionResponse&gt; GetThreatProtection(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2996,7 +3006,7 @@ try
     var response = await client.ThreatProtection.GetThreatProtection();
     // TODO: Handle 'response' of type TeamThreatProtectionResponse
 }
-catch (SdkException<GetThreatProtectionError> ex)
+catch (ApiException<GetThreatProtectionError> ex)
 {
     if (ex.Error.TryGetNoContent(out var error))
     {
@@ -3013,9 +3023,9 @@ catch (SdkException<GetThreatProtectionError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[TeamThreatProtectionResponse](Models/TeamThreatProtectionResponse.cs)</code>
+**OnSuccess**: <code>[TeamThreatProtectionResponse](src/FirecrawlApi/Models/TeamThreatProtectionResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[GetThreatProtectionError](Errors/GetThreatProtectionError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[GetThreatProtectionError](src/FirecrawlApi/Errors/GetThreatProtectionError.cs)&gt;</code>
 
 </dd>
 </dl>
@@ -3026,7 +3036,7 @@ catch (SdkException<GetThreatProtectionError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;TeamThreatProtectionResponse&gt; UpdateThreatProtection(TeamThreatProtectionRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>
+<summary><code>Task&lt;TeamThreatProtectionResponse&gt; UpdateThreatProtection(UpdateThreatProtectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -3049,10 +3059,13 @@ Full-document update. Unspecified fields reset to defaults. Enterprise feature, 
 ```csharp
 try
 {
-    var response = await client.ThreatProtection.UpdateThreatProtection(body);
+    var response = await client.ThreatProtection.UpdateThreatProtection(new UpdateThreatProtectionRequest
+    {
+        Body = new TeamThreatProtectionRequest { Mode = Mode6.Off },
+    });
     // TODO: Handle 'response' of type TeamThreatProtectionResponse
 }
-catch (SdkException<UpdateThreatProtectionError> ex)
+catch (ApiException<UpdateThreatProtectionError> ex)
 {
     if (ex.Error.TryGetNoContent(out var error))
     {
@@ -3064,14 +3077,12 @@ catch (SdkException<UpdateThreatProtectionError> ex)
 </dd>
 </dl>
 
-### Parameters
+### Request
 
 <dl>
 <dd>
 
-| Name | Type | Description |
-| --- | --- | --- |
-| <code>body</code> | <code>[TeamThreatProtectionRequest](Models/TeamThreatProtectionRequest.cs)</code> | - |
+<code>[UpdateThreatProtectionRequest](src/FirecrawlApi/Requests/ThreatProtection/UpdateThreatProtectionRequest.cs)</code>
 
 </dd>
 </dl>
@@ -3081,9 +3092,9 @@ catch (SdkException<UpdateThreatProtectionError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[TeamThreatProtectionResponse](Models/TeamThreatProtectionResponse.cs)</code>
+**OnSuccess**: <code>[TeamThreatProtectionResponse](src/FirecrawlApi/Models/TeamThreatProtectionResponse.cs)</code>
 
-**OnError**: <code>[SdkException](Core/Exceptions/SdkException.cs)&lt;[UpdateThreatProtectionError](Errors/UpdateThreatProtectionError.cs)&gt;</code>
+**OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[UpdateThreatProtectionError](src/FirecrawlApi/Errors/UpdateThreatProtectionError.cs)&gt;</code>
 
 </dd>
 </dl>

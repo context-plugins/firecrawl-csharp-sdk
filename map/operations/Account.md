@@ -2,23 +2,21 @@
 
 # Account — operations
 
-Accessor: `client.Account` · Source: `Api/Account.cs` · 1 operation
+Accessor: `client.Account` · Source: `src/FirecrawlApi/Api/Account.cs` · 1 operation
 
 **Type sources**: the file declaring each type an operation names (`RawError` excluded — see sdk-map.md).
 
 ### GetActivity
 
 - **Auth**: `options.BearerAuth`
-- **Signature**: `GetActivity(Endpoint1? endpoint, string? cursor, int? limit = 50, RequestOptions? requestOptions = null, CancellationToken ct = default)`
-  - `endpoint` — nullable, no default → **must pass explicitly**
-  - `cursor` — nullable, no default → **must pass explicitly**
-  - defaults: `limit` = `50`
-- **Query params (wire ← C#)**: `endpoint` ← `endpoint`, `limit` ← `limit`, `cursor` ← `cursor`
+- **Signature**: `GetActivity(GetActivityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+- **Query params (wire ← C#)**: `endpoint` ← `Endpoint`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `TeamActivityResponse`
-- **Error**: `SdkException<RawError>` — **Case B**
+- **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
 | --- | --- |
-| `Endpoint1` | `Models/Enums/Endpoint1.cs` |
-| `TeamActivityResponse` | `Models/TeamActivityResponse.cs` |
+| `GetActivityRequest` | `src/FirecrawlApi/Requests/Account/GetActivityRequest.cs` |
+| `Endpoint1` | `src/FirecrawlApi/Models/Enums/Endpoint1.cs` |
+| `TeamActivityResponse` | `src/FirecrawlApi/Models/TeamActivityResponse.cs` |
 

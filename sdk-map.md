@@ -14,7 +14,7 @@
 
 Staleness check: the API spec version above changes when the SDK is regenerated from a new spec. If a lookup here fails to compile, trust the compiler and re-read the source file named in the row.
 
-All `Source` paths on this map and its sub-pages are relative to the **SDK root** — the directory holding this file and `FirecrawlApi.csproj` — never to the page that carries them. Open them as-is from the SDK root, from any page; if the SDK sits under a subdirectory of a larger repo, prefix that subdirectory.
+All `Source` paths on this map and its sub-pages are relative to the **SDK root** — the directory holding this file — never to the page that carries them; the project file is `src/FirecrawlApi/FirecrawlApi.csproj`. Open them as-is from the SDK root, from any page; if the SDK sits under a subdirectory of a larger repo, prefix that subdirectory.
 
 ---
 
@@ -23,12 +23,11 @@ All `Source` paths on this map and its sub-pages are relative to the **SDK root*
 ```csharp
 var httpClient = new HttpClient();
 // TODO: configure more client options here
-var options =
-    new FirecrawlApiClientOptions
-    {
-        BearerAuth = "YOUR_BEARER_TOKEN",
-        Environment = ServerEnvironment.Production,
-    };
+var options = new FirecrawlApiClientOptions
+{
+    BearerAuth = "YOUR_BEARER_TOKEN",
+    Environment = ServerEnvironment.Production,
+};
 var client = new FirecrawlApiClient(httpClient, options);
 ```
 
@@ -36,27 +35,31 @@ DI alternative (`services.AddFirecrawlApiClient`):
 
 ```csharp
 services.AddFirecrawlApiClient(options =>
-    {
-        options.BearerAuth = "YOUR_BEARER_TOKEN";
-        options.Environment = ServerEnvironment.Production;
-        // TODO: configure more client options here
-    });
+{
+    options.BearerAuth = "YOUR_BEARER_TOKEN";
+    options.Environment = ServerEnvironment.Production;
+    // TODO: configure more client options here
+});
 ```
 
-Every API group is a property on the client (e.g. `client.Account`). Source: `FirecrawlApiClient.cs`. The only constructor is `FirecrawlApiClient(HttpClient httpClient, FirecrawlApiClientOptions options)`.
+Every API group is a property on the client (e.g. `client.Account`). Source: `src/FirecrawlApi/FirecrawlApiClient.cs`. The only constructor is `FirecrawlApiClient(HttpClient httpClient, FirecrawlApiClientOptions options)`.
 
-All `FirecrawlApiClientOptions` properties (source: `FirecrawlApiClientOptions.cs`):
+All `FirecrawlApiClientOptions` properties (source: `src/FirecrawlApi/FirecrawlApiClientOptions.cs`):
 
 | Property | Type |
 | --- | --- |
 | `Environment` | `ServerEnvironment` |
 | `Retry` | `RetryOptions` |
 | `Logging` | `LoggingOptions` |
+| `TimeProvider` | `TimeProvider` |
 | `Server` | `ServerOptions` |
+| `StreamReadTimeout` | `TimeSpan?` |
 | `Hooks` | `IReadOnlyList<SdkHook>` |
 | `BearerAuth` | `string?` |
 
-`RetryOptions` members (namespace `FirecrawlApi.Core.Configuration` — add `using FirecrawlApi.Core.Configuration;`; source: `Core/Configuration/RetryOptions.cs`; all members are `required`, so build a full instance or start from `RetryOptions.Default()`):
+`ServerEnvironment` (source: `src/FirecrawlApi/Servers/ServerEnvironment.cs`, namespace `FirecrawlApi.Servers`)
+
+`RetryOptions` members (namespace `FirecrawlApi.Core.Configuration` — add `using FirecrawlApi.Core.Configuration;`; source: `src/FirecrawlApi/Core/Configuration/RetryOptions.cs`; all members are `required`, so build a full instance or start from `RetryOptions.Default()`):
 
 | Member | Type |
 | --- | --- |
@@ -74,26 +77,33 @@ All `FirecrawlApiClientOptions` properties (source: `FirecrawlApiClientOptions.c
 
 ## Error-handling model (read once — applies to every operation)
 
-Operations are **throw-based**. On an error status the SDK throws `SdkException<TError>` (`Core/Exceptions/SdkException.cs`) exposing `.Error` of type `TError`. There are two cases:
+Operations are **throw-based**. On an error status the SDK throws `ApiException<TError>` (`src/FirecrawlApi/Core/Exceptions/ApiException.cs`, namespace `FirecrawlApi.Core.Exceptions`) exposing `.Error` of type `TError` beside the `StatusCode`, `Headers` and `ContentType` of the response. There are two cases:
 
-- **Case A — typed error.** `TError` is a generated `…Error : ApiError` class with status-specific `TryGet…(out …)` accessors (each returns `true` when that shape is present) plus the inherited `TryGetRawError(out RawError)` fallback. The operation blocks name the exact `TryGet…` methods and the HTTP status each maps to.
-- **Case B — raw error.** `TError` is `RawError` (`Core/ErrorResponse/RawError.cs`): `StatusCode: HttpStatusCode` · `ReadAsBytes(): ReadOnlyMemory<byte>` · `ReadAsString(): string` · `ReadAsJson<T>(): T?`.
+- **Case A — typed error.** `TError` is a generated `…Error : ApiError` class (namespace `FirecrawlApi.Errors`) with status-specific `TryGet…(out …)` accessors (each returns `true` when that shape is present) plus the inherited `TryGetRawError(out RawError)` fallback. The operation blocks name the exact `TryGet…` methods and the HTTP status each maps to.
+- **Case B — raw error.** `TError` is `RawError` (`src/FirecrawlApi/Core/ErrorResponse/RawError.cs`, namespace `FirecrawlApi.Core.ErrorResponse`): `StatusCode: HttpStatusCode` · `ReadAsBytes(): ReadOnlyMemory<byte>` · `ReadAsString(): string` · `ReadAsJson<T>(): T?`.
 
-Core error types (`Core/ErrorResponse/`) — public members with their **declared types**, verbatim from source:
+⚠ Each of the three lives in its own namespace. `src/FirecrawlApi/Core/` holds several namespaces, so a catch block naming `ApiException<T>`, a typed `{Operation}Error` and `RawError` together needs a `using` for each.
+
+`ApiException<TError>` is one leaf of the `SdkException` family (`src/FirecrawlApi/Core/Exceptions/SdkException.cs`): a request that produced no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match its declared type as `ResponseDeserializationException`, and a credential that could not be applied as `AuthSchemeException`. Every one of them names the failed call. The full table is in [README → Error Handling](README.md#error-handling).
+
+Core error types (`src/FirecrawlApi/Core/ErrorResponse/`) — public members with their **declared types**, verbatim from source:
 
 | Type | Public members | Source |
 | --- | --- | --- |
-| `ApiError` — abstract base of the 44 typed error classes in `Errors/` | `TryGetRawError(out RawError error): bool` | `Core/ErrorResponse/ApiError.cs` |
-| `RawError` | `StatusCode: HttpStatusCode` · `ReadAsBytes(): ReadOnlyMemory<byte>` · `ReadAsString(): string` · `ReadAsJson<T>(): T?` | `Core/ErrorResponse/RawError.cs` |
+| `ApiError` — abstract base of the 44 typed error classes in `src/FirecrawlApi/Errors/` | `TryGetRawError(out RawError error): bool` | `src/FirecrawlApi/Core/ErrorResponse/ApiError.cs` |
+| `RawError` | `StatusCode: HttpStatusCode` · `ReadAsBytes(): ReadOnlyMemory<byte>` · `ReadAsString(): string` · `ReadAsJson<T>(): T?` | `src/FirecrawlApi/Core/ErrorResponse/RawError.cs` |
 
 Typed-error payload shapes (the `out` types in each operation page's error-accessor cells) are ordinary records/unions — no special handling. The operation's **Type sources** table gives the file that declares each one; read field names, declared types, and JSON wire names there, as for any other model.
 
 ```csharp
 try
 {
-    var response = await client.Agent.StartAgent(body);
+    var response = await client.Agent.StartAgent(new StartAgentRequest
+    {
+        Body = new AgentRequest { Prompt = "some example string" },
+    });
 }
-catch (SdkException<StartAgentError> ex)
+catch (ApiException<StartAgentError> ex)
 {
     // Case A — typed error
     if (ex.Error.TryGetAgent402Error1(out var error))
@@ -105,7 +115,7 @@ catch (SdkException<StartAgentError> ex)
         // Any other error status
     }
 }
-catch (SdkException<RawError> ex)
+catch (ApiException<RawError> ex)
 {
     // Case B — raw error
     // ex.Error.StatusCode, ex.Error.ReadAsString(), ex.Error.ReadAsJson<T>()
@@ -118,7 +128,7 @@ catch (SdkException<RawError> ex)
 
 ## Operations — by controller (16 groups, 52 operations)
 
-Each links to a sub-page with one row per operation: signature with must-pass-explicitly params and defaults, query-param wire names, return type, error Case A/B, and Case A's typed accessors with their statuses. Each operation also carries a **Type sources** table — every type it names, with the file that declares it — so resolving a body, return, or error payload to its source is a lookup, never a search. `RawError` is excluded there (its members and path are above); an operation with no table names nothing but primitives and `RawError`.
+Each links to a sub-page with one row per operation: signature, the request record's required members, query-param wire names, return type, error Case A/B, and Case A's typed accessors with their statuses. Each operation also carries a **Type sources** table — every type it names, with the file that declares it — so resolving a body, return, or error payload to its source is a lookup, never a search. `RawError` is excluded there (its members and path are above); an operation with no table names nothing but primitives and `RawError`.
 
 **Each row states what is specific to its operation. Everything below holds for EVERY operation unless that operation's row says otherwise, so a row silent on one of these points is telling you the default here applies — take it and move on rather than opening the source to confirm it.**
 
@@ -128,7 +138,7 @@ Each links to a sub-page with one row per operation: signature with must-pass-ex
 | **No pagination** — the operation returns a single response, not a `Pageable` | here | pagination is offered — the block carries a **Pagination** bullet naming the posture (page-, offset-, cursor- or link-based, or the `page`-without-page-size case) |
 | **Case B error accessors are always these four** — `StatusCode: HttpStatusCode` · `ReadAsBytes(): ReadOnlyMemory<byte>` · `ReadAsString(): string` · `ReadAsJson<T>(): T?` | the `RawError` row above | never — a `Case B` label always implies exactly these four; Case A rows list their own typed accessors |
 | **Server group `Default`** — base URL per Servers & auth below | here | the operation is on another group — its block carries a **Server group** bullet |
-| **Parameter names are literal** — signatures are generated code verbatim; in named arguments use the exact parameter names shown (the cancellation-token parameter is named `ct`) | here | never — it always holds |
+| **Inputs are one request record** — an operation that takes input takes a single request record as its first parameter; build it with an object initializer, using the property names in the record's source (its file is in the operation's **Type sources**). A member the row does not list as required is optional or already carries the spec's default | here | never — it always holds |
 
 **The HTTP verb and route live on the operation itself**, in the source file named at the top of its operations page. This map is method-first: the C# method is the interface you call. When something wire-level needs the route — reproducing a raw request, pointing the client at a mock, reading a provider-side log — read it from that file; do not reconstruct it from memory or infer it from the method name.
 
@@ -157,27 +167,29 @@ Each links to a sub-page with one row per operation: signature with must-pass-ex
 
 ## Models — where they live, how to build them
 
-**Shapes live only in the source.** Every file under `Models/` and `Errors/` declares exactly one public type, named after the file, and no two share a name — so a type name *is* its path. Take it from the operation's **Type sources** table, or build it from the kind's directory below. Never grep for a type.
+**Shapes live only in the source.** Every file under `src/FirecrawlApi/Models/`, `src/FirecrawlApi/Errors/` and `src/FirecrawlApi/Requests/` declares exactly one public type, named after the file, and no two share a name — so a type name *is* its path. Take it from the operation's **Type sources** table, or build it from the kind's directory below. Never grep for a type.
 
 | Group | Count | Directory (file = `<TypeName>.cs`) |
 | --- | --- | --- |
-| Records (plain `record` data models) | 303 | `Models/` |
-| Unions (`AnyOf`) — variant factories + `TryGet…` | 16 | `Models/AnyOf/` |
-| Enums (`StringEnum<T>` / `IntEnum<T>`) — C# member names + wire values | 51 | `Models/Enums/` |
-| Typed error classes (`: ApiError`, one per Case A operation) | 44 | `Errors/` |
+| Records (plain `record` data models) | 303 | `src/FirecrawlApi/Models/` |
+| Unions (`AnyOf`) — variant factories + `TryGet…` | 16 | `src/FirecrawlApi/Models/AnyOf/` |
+| Enums (`OpenStringEnum<T>` / `OpenIntEnum<T>`) — C# member names + wire values | 85 | `src/FirecrawlApi/Models/Enums/` |
+| Typed error classes (`: ApiError`, one per Case A operation) | 44 | `src/FirecrawlApi/Errors/` |
+| Request records (one per operation that takes input; never serialized) | 46 | `src/FirecrawlApi/Requests/` — a controller's records sit in a folder named after it (an operation with several tags is filed under the first tag it declares) |
 
-Conventions: records are immutable, `init`-only; `required` properties must be set in the object initializer; `T?` is optional. A field's wire name is its `[JsonPropertyName]` and often differs from the C# name (`AmountInCents` ↔ `amount_in_cents`) — read it off the property, don't derive it. `OneOf`/`AnyOf` unions wrap `Optional<T>` variants — build via static factory or implicit conversion, read via `TryGet…(out …)`; `AllOf` compositions are not unions — every constituent is a `required` property, so set them all, and those constituent properties carry no `[JsonPropertyName]` and have no wire name of their own, because the generated converter flattens each constituent's own fields directly into the one parent JSON object. Enums are **not** C# enums — build with `Type.FromValue("wire")` or the static members, whose names are PascalCase even when the wire value isn't (`CollectionMethod.Invoice`, not `.invoice`).
+Conventions: records are immutable, `init`-only; `required` properties must be set in the object initializer; `T?` is optional. A field's wire name is its `[JsonPropertyName]` and often differs from the C# name (`AmountInCents` ↔ `amount_in_cents`) — read it off the property, don't derive it. `OneOf`/`AnyOf` unions wrap `Optional<T>` variants — build via static factory or implicit conversion, read via `TryGet…(out …)`; `AllOf` compositions are not unions — every constituent is a `required` property, so set them all, and those constituent properties carry no `[JsonPropertyName]` and have no wire name of their own, because the generated converter flattens each constituent's own fields directly into the one parent JSON object. Enums are **not** C# enums — use the static members, whose names are PascalCase even when the wire value isn't (`CollectionMethod.Invoice`, not `.invoice`); there is no public factory, so resolve a raw value with `TryGetKnownValue` and branch with the generated `Match`, whose `otherwise` arm receives any value the SDK does not declare.
 
 Namespaces by content type (add `using` accordingly):
 
 | Contents | Namespace |
 | --- | --- |
 | Client & options (root) | `FirecrawlApi` |
-| Operation controllers (`Api/`) | `FirecrawlApi.Api` |
-| Records (`Models/`) | `FirecrawlApi.Models` |
-| Enums (`Models/Enums/`) | `FirecrawlApi.Models.Enums` |
-| AnyOf unions (`Models/AnyOf/`) | `FirecrawlApi.Models.AnyOf` |
-| Error classes (`Errors/`) | `FirecrawlApi.Errors` |
+| Operation controllers (`src/FirecrawlApi/Api/`) | `FirecrawlApi.Api` |
+| Records (`src/FirecrawlApi/Models/`) | `FirecrawlApi.Models` |
+| Enums (`src/FirecrawlApi/Models/Enums/`) | `FirecrawlApi.Models.Enums` |
+| AnyOf unions (`src/FirecrawlApi/Models/AnyOf/`) | `FirecrawlApi.Models.AnyOf` |
+| Error classes (`src/FirecrawlApi/Errors/`) | `FirecrawlApi.Errors` |
+| Request records (`src/FirecrawlApi/Requests/`) | `FirecrawlApi.Requests` — plus `.<Controller>` for a controller's records (an operation with several tags is filed under the first tag it declares) |
 
 ---
 
@@ -192,7 +204,7 @@ Operation blocks name their credential in an **Auth** bullet; an operation whose
 
 A credential you never set is skipped rather than throwing, and the request is sent anyway — so an authentication failure can mean no credential was sent rather than a bad one. Under `OR`, if every credential you did set fails to apply, `AuthSchemeException` is thrown.
 
-**Environments.** `options.Environment` selects the target environment (`Servers/ServerEnvironment.cs`):
+**Environments.** `options.Environment` selects the target environment (`src/FirecrawlApi/Servers/ServerEnvironment.cs`):
 
 | Environment | Value | Hosting |
 | --- | --- | --- |

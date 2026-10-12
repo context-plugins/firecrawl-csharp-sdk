@@ -1,0 +1,124 @@
+using System;
+using System.Net.Http;
+using System.Threading;
+using System.Threading.Tasks;
+using FirecrawlApi.Core;
+using FirecrawlApi.Core.Exceptions;
+using FirecrawlApi.Core.Models;
+using FirecrawlApi.Core.Request;
+using FirecrawlApi.Core.Response;
+using FirecrawlApi.Errors;
+using FirecrawlApi.Models;
+using FirecrawlApi.Requests.Interact;
+
+namespace FirecrawlApi.Api;
+
+public sealed class Interact
+{
+    private readonly RawClient _rawClient;
+    private readonly Server _server;
+    private readonly AuthSchemes _auth;
+
+    internal Interact(RawClient rawClient, Server server, AuthSchemes auth)
+    {
+        _rawClient = rawClient;
+        _server = server;
+        _auth = auth;
+    }
+
+    /// <summary>
+    /// Create an interact session
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="InteractResponse"/> instance.</returns>
+    /// <exception cref="ApiException{TError}"> of <see cref="CreateBrowserSessionError"/> when the server returns an error response.</exception>
+    public Task<InteractResponse> CreateBrowserSession(CreateBrowserSessionRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.Execute(
+            _server.Default("/interact"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<InteractResponse>(),
+            CreateBrowserSessionError.Response,
+            [_auth.BearerAuth],
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Delete an interact session
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="InteractResponse2"/> instance.</returns>
+    /// <exception cref="ApiException{TError}"> of <see cref="DeleteBrowserSessionError"/> when the server returns an error response.</exception>
+    public Task<InteractResponse2> DeleteBrowserSession(DeleteBrowserSessionRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.Execute(
+            _server.Default("/interact/{sessionId}"),
+            [new TemplateParam("sessionId", request.SessionId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<InteractResponse2>(),
+            DeleteBrowserSessionError.Response,
+            [_auth.BearerAuth],
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Execute code in an interact session
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="InteractExecuteResponse"/> instance.</returns>
+    /// <exception cref="ApiException{TError}"> of <see cref="ExecuteBrowserCodeError"/> when the server returns an error response.</exception>
+    public Task<InteractExecuteResponse> ExecuteBrowserCode(ExecuteBrowserCodeRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.Execute(
+            _server.Default("/interact/{sessionId}/execute"),
+            [new TemplateParam("sessionId", request.SessionId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<InteractExecuteResponse>(),
+            ExecuteBrowserCodeError.Response,
+            [_auth.BearerAuth],
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// List interact sessions
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="InteractResponse1"/> instance.</returns>
+    /// <exception cref="ApiException{TError}"> of <see cref="ListBrowserSessionsError"/> when the server returns an error response.</exception>
+    public Task<InteractResponse1> ListBrowserSessions(ListBrowserSessionsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.Execute(
+            _server.Default("/interact"),
+            [],
+            [new Param("status", request.Status)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<InteractResponse1>(),
+            ListBrowserSessionsError.Response,
+            [_auth.BearerAuth],
+            requestOptions,
+            cancellationToken);
+}

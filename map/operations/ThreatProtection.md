@@ -2,34 +2,36 @@
 
 # ThreatProtection — operations
 
-Accessor: `client.ThreatProtection` · Source: `Api/ThreatProtection.cs` · 2 operations
+Accessor: `client.ThreatProtection` · Source: `src/FirecrawlApi/Api/ThreatProtection.cs` · 2 operations
 
 **Type sources**: the file declaring each type an operation names (`RawError` excluded — see sdk-map.md).
 
 ### GetThreatProtection
 
 - **Auth**: `options.BearerAuth`
-- **Signature**: `GetThreatProtection(RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `GetThreatProtection(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `TeamThreatProtectionResponse`
-- **Error**: `SdkException<GetThreatProtectionError>` — **Case A (typed)**
+- **Error**: `ApiException<GetThreatProtectionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent(out RawError)` [403] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `TeamThreatProtectionResponse` | `Models/TeamThreatProtectionResponse.cs` |
-| `GetThreatProtectionError` | `Errors/GetThreatProtectionError.cs` |
+| `TeamThreatProtectionResponse` | `src/FirecrawlApi/Models/TeamThreatProtectionResponse.cs` |
+| `GetThreatProtectionError` | `src/FirecrawlApi/Errors/GetThreatProtectionError.cs` |
 
 ### UpdateThreatProtection
 
 - **Auth**: `options.BearerAuth`
-- **Signature**: `UpdateThreatProtection(TeamThreatProtectionRequest body, RequestOptions? requestOptions = null, CancellationToken ct = default)`
+- **Signature**: `UpdateThreatProtection(UpdateThreatProtectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
+  - required: `Body`
 - **Returns**: `TeamThreatProtectionResponse`
-- **Error**: `SdkException<UpdateThreatProtectionError>` — **Case A (typed)**
+- **Error**: `ApiException<UpdateThreatProtectionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent(out RawError)` [400, 403] · `TryGetRawError(out RawError)` [fallback]
 
 | Type | Source |
 | --- | --- |
-| `TeamThreatProtectionRequest` | `Models/TeamThreatProtectionRequest.cs` |
-| `TeamThreatProtectionResponse` | `Models/TeamThreatProtectionResponse.cs` |
-| `UpdateThreatProtectionError` | `Errors/UpdateThreatProtectionError.cs` |
+| `UpdateThreatProtectionRequest` | `src/FirecrawlApi/Requests/ThreatProtection/UpdateThreatProtectionRequest.cs` |
+| `TeamThreatProtectionRequest` | `src/FirecrawlApi/Models/TeamThreatProtectionRequest.cs` |
+| `TeamThreatProtectionResponse` | `src/FirecrawlApi/Models/TeamThreatProtectionResponse.cs` |
+| `UpdateThreatProtectionError` | `src/FirecrawlApi/Errors/UpdateThreatProtectionError.cs` |
 
