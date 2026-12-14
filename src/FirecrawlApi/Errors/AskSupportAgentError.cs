@@ -1,3 +1,5 @@
+using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using FirecrawlApi.Core.ErrorResponse;
 using FirecrawlApi.Core.Models;
@@ -20,8 +22,26 @@ public sealed class AskSupportAgentError : ApiError
 
     private static AskSupportAgentError AsFallback(RawError value) => new(default, Optional<RawError>.Some(value));
 
-    public bool TryGetSupportProxyErrorResponse(out SupportProxyErrorResponse value) =>
+    public bool TryGetSupportProxyErrorResponse([NotNullWhen(true)] out SupportProxyErrorResponse? value) =>
         _supportProxyErrorResponseValue.TryGetValue(out value);
+
+    public TResult Match<TResult>(Func<SupportProxyErrorResponse, TResult> onSupportProxyErrorResponse,
+        Func<RawError, TResult> otherwise) =>
+        this switch
+        {
+            _ when TryGetSupportProxyErrorResponse(
+                out var supportProxyErrorResponseValue) => onSupportProxyErrorResponse(supportProxyErrorResponseValue),
+            _ when TryGetRawError(out var fallback) => otherwise(fallback),
+            _ => throw new InvalidOperationException($"{nameof(AskSupportAgentError)} holds no value.")
+        };
+
+    public void Match(Action<SupportProxyErrorResponse> onSupportProxyErrorResponse, Action<RawError> otherwise)
+    {
+        if (TryGetSupportProxyErrorResponse(out var supportProxyErrorResponseValue)) onSupportProxyErrorResponse(
+            supportProxyErrorResponseValue);
+        else if (TryGetRawError(out var fallback)) otherwise(fallback);
+        else throw new InvalidOperationException($"{nameof(AskSupportAgentError)} holds no value.");
+    }
 
     private static Task<AskSupportAgentError> Create(FailedResponse response) =>
         response.StatusCode switch

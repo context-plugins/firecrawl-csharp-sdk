@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Extensions;
 using FirecrawlApi.Core.Models;
 using FirecrawlApi.Models.Enums;
 
@@ -15,7 +17,7 @@ public record RedactPiiOptions
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("mode")]
-    public Mode2? Mode { get; init; } = Mode2.Accurate;
+    public ModeRedactPiiOptions? Mode { get; init; } = ModeRedactPiiOptions.Accurate;
 
     /// <summary>
     /// Restrict redaction to these entity buckets. If omitted, all supported entities are redacted.
@@ -33,4 +35,30 @@ public record RedactPiiOptions
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(RedactPiiOptions? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Mode.ValueEquals(other.Mode)
+            && Entities.ValueEquals(other.Entities)
+            && ReplaceStyle.ValueEquals(other.ReplaceStyle)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Mode);
+        hash.AddValue(Entities);
+        hash.AddValue(ReplaceStyle);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

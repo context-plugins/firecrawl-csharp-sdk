@@ -30,7 +30,7 @@ public sealed class Support
     /// Ask the Firecrawl support agent
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="SupportAskResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="AskSupportAgentError"/> when the server returns an error response.</exception>
@@ -49,7 +49,7 @@ public sealed class Support
             JsonRequest.Create(request.Body),
             JsonResponse.Create<SupportAskResponse>(),
             AskSupportAgentError.Response,
-            [_auth.BearerAuth],
+            _auth.BearerAuth,
             requestOptions,
             cancellationToken);
 
@@ -57,7 +57,7 @@ public sealed class Support
     /// Search Firecrawl docs with citations
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="SupportDocsSearchResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SearchSupportDocsError"/> when the server returns an error response.</exception>
@@ -76,7 +76,7 @@ public sealed class Support
             JsonRequest.Create(request.Body),
             JsonResponse.Create<SupportDocsSearchResponse>(),
             SearchSupportDocsError.Response,
-            [_auth.BearerAuth],
+            _auth.BearerAuth,
             requestOptions,
             cancellationToken);
 }

@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Extensions;
 using FirecrawlApi.Core.Models;
 using FirecrawlApi.Models.Enums;
 
@@ -31,4 +33,32 @@ public record MonitorPageJudgment
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(MonitorPageJudgment? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Meaningful.ValueEquals(other.Meaningful)
+            && Confidence.ValueEquals(other.Confidence)
+            && Reason.ValueEquals(other.Reason)
+            && MeaningfulChanges.ValueEquals(other.MeaningfulChanges)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Meaningful);
+        hash.AddValue(Confidence);
+        hash.AddValue(Reason);
+        hash.AddValue(MeaningfulChanges);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

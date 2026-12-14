@@ -1,5 +1,8 @@
+using System;
 using System.Collections.Generic;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Extensions;
 using FirecrawlApi.Core.Models;
 
 namespace FirecrawlApi.Models;
@@ -17,7 +20,11 @@ public record Item
     /// The item name.
     /// </summary>
     [JsonPropertyName("name")]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The item description.
@@ -31,21 +38,21 @@ public record Item
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("images")]
-    public IReadOnlyList<Images4>? Images { get; init; }
+    public IReadOnlyList<ImagesItem>? Images { get; init; }
 
     /// <summary>
     /// The price of the item.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("price")]
-    public Price1? Price { get; init; }
+    public PriceItem? Price { get; init; }
 
     /// <summary>
     /// The availability of the item.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("availability")]
-    public Availability1? Availability { get; init; }
+    public AvailabilityItem? Availability { get; init; }
 
     /// <summary>
     /// Dietary tags for the item (e.g. ['vegetarian']).
@@ -66,7 +73,11 @@ public record Item
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("optionGroups")]
-    public IReadOnlyList<object>? OptionGroups { get; init; }
+    public IReadOnlyList<IReadOnlyDictionary<string, JsonElement>>? OptionGroups
+    {
+        get;
+        init => field = value?.ToOrdinalDictionaries();
+    }
 
     /// <summary>
     /// Merchant-specific identifiers for the item.
@@ -91,4 +102,48 @@ public record Item
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(Item? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && Name.ValueEquals(other.Name)
+            && Description.ValueEquals(other.Description)
+            && Images.ValueEquals(other.Images)
+            && Price.ValueEquals(other.Price)
+            && Availability.ValueEquals(other.Availability)
+            && Dietary.ValueEquals(other.Dietary)
+            && Calories.ValueEquals(other.Calories)
+            && OptionGroups.ValueEquals(other.OptionGroups)
+            && Identifiers.ValueEquals(other.Identifiers)
+            && Url.ValueEquals(other.Url)
+            && SourceUrl.ValueEquals(other.SourceUrl)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(Name);
+        hash.AddValue(Description);
+        hash.AddValue(Images);
+        hash.AddValue(Price);
+        hash.AddValue(Availability);
+        hash.AddValue(Dietary);
+        hash.AddValue(Calories);
+        hash.AddValue(OptionGroups);
+        hash.AddValue(Identifiers);
+        hash.AddValue(Url);
+        hash.AddValue(SourceUrl);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

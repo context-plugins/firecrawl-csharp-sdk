@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Extensions;
 using FirecrawlApi.Core.Models;
 using FirecrawlApi.Core.Validation.Attributes;
 using FirecrawlApi.Models.AnyOf;
@@ -15,7 +17,11 @@ public record SearchRequest
     /// </summary>
     [JsonPropertyName("query")]
     [MaxLength(500)]
-    public required string Query { get; init; }
+    public required string Query
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Maximum number of results to return (per source type when using multiple sources)
@@ -31,7 +37,7 @@ public record SearchRequest
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("sources")]
-    public IReadOnlyList<Source1>? Sources { get; init; }
+    public IReadOnlyList<SourceSearchRequest>? Sources { get; init; }
 
     /// <summary>
     /// Categories to filter results by. Defaults to [], which means results will not be filtered by any categories.
@@ -126,4 +132,56 @@ public record SearchRequest
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(SearchRequest? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Query.ValueEquals(other.Query)
+            && Limit.ValueEquals(other.Limit)
+            && Sources.ValueEquals(other.Sources)
+            && Categories.ValueEquals(other.Categories)
+            && IncludeDomains.ValueEquals(other.IncludeDomains)
+            && ExcludeDomains.ValueEquals(other.ExcludeDomains)
+            && Tbs.ValueEquals(other.Tbs)
+            && Location.ValueEquals(other.Location)
+            && Country.ValueEquals(other.Country)
+            && Safe.ValueEquals(other.Safe)
+            && Timeout.ValueEquals(other.Timeout)
+            && IgnoreInvalidUrLs.ValueEquals(other.IgnoreInvalidUrLs)
+            && Highlights.ValueEquals(other.Highlights)
+            && Enterprise.ValueEquals(other.Enterprise)
+            && ScrapeOptions.ValueEquals(other.ScrapeOptions)
+            && ThreatProtection.ValueEquals(other.ThreatProtection)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Query);
+        hash.AddValue(Limit);
+        hash.AddValue(Sources);
+        hash.AddValue(Categories);
+        hash.AddValue(IncludeDomains);
+        hash.AddValue(ExcludeDomains);
+        hash.AddValue(Tbs);
+        hash.AddValue(Location);
+        hash.AddValue(Country);
+        hash.AddValue(Safe);
+        hash.AddValue(Timeout);
+        hash.AddValue(IgnoreInvalidUrLs);
+        hash.AddValue(Highlights);
+        hash.AddValue(Enterprise);
+        hash.AddValue(ScrapeOptions);
+        hash.AddValue(ThreatProtection);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

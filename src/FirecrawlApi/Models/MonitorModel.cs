@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Extensions;
 using FirecrawlApi.Core.Models;
 using FirecrawlApi.Models.AnyOf;
 using FirecrawlApi.Models.Enums;
@@ -19,7 +20,7 @@ public record MonitorModel
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("status")]
-    public Status1? Status { get; init; }
+    public StatusMonitor? Status { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("schedule")]
@@ -85,4 +86,58 @@ public record MonitorModel
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(MonitorModel? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && Name.ValueEquals(other.Name)
+            && Status.ValueEquals(other.Status)
+            && Schedule.ValueEquals(other.Schedule)
+            && NextRunAt.ValueEquals(other.NextRunAt)
+            && LastRunAt.ValueEquals(other.LastRunAt)
+            && CurrentCheckId.ValueEquals(other.CurrentCheckId)
+            && Targets.ValueEquals(other.Targets)
+            && Webhook.ValueEquals(other.Webhook)
+            && Notification.ValueEquals(other.Notification)
+            && RetentionDays.ValueEquals(other.RetentionDays)
+            && EstimatedCreditsPerMonth.ValueEquals(other.EstimatedCreditsPerMonth)
+            && LastCheckSummary.ValueEquals(other.LastCheckSummary)
+            && Goal.ValueEquals(other.Goal)
+            && JudgeEnabled.ValueEquals(other.JudgeEnabled)
+            && CreatedAt.ValueEquals(other.CreatedAt)
+            && UpdatedAt.ValueEquals(other.UpdatedAt)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(Name);
+        hash.AddValue(Status);
+        hash.AddValue(Schedule);
+        hash.AddValue(NextRunAt);
+        hash.AddValue(LastRunAt);
+        hash.AddValue(CurrentCheckId);
+        hash.AddValue(Targets);
+        hash.AddValue(Webhook);
+        hash.AddValue(Notification);
+        hash.AddValue(RetentionDays);
+        hash.AddValue(EstimatedCreditsPerMonth);
+        hash.AddValue(LastCheckSummary);
+        hash.AddValue(Goal);
+        hash.AddValue(JudgeEnabled);
+        hash.AddValue(CreatedAt);
+        hash.AddValue(UpdatedAt);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

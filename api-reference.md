@@ -1,6 +1,8 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a credential that cannot be applied as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+
+Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
 > Source: [FirecrawlApiClient](src/FirecrawlApi/FirecrawlApiClient.cs)
 
@@ -132,7 +134,7 @@ catch (ApiException<RawError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;AgentResponse1&gt; GetAgentStatus(GetAgentStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;AgentResponseGetAgentStatus&gt; GetAgentStatus(GetAgentStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -149,7 +151,7 @@ try
     {
         JobId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
     });
-    // TODO: Handle 'response' of type AgentResponse1
+    // TODO: Handle 'response' of type AgentResponseGetAgentStatus
 }
 catch (ApiException<RawError> ex)
 {
@@ -175,7 +177,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[AgentResponse1](src/FirecrawlApi/Models/AgentResponse1.cs)</code>
+**OnSuccess**: <code>[AgentResponseGetAgentStatus](src/FirecrawlApi/Models/AgentResponseGetAgentStatus.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[RawError](src/FirecrawlApi/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -209,9 +211,9 @@ try
 }
 catch (ApiException<StartAgentError> ex)
 {
-    if (ex.Error.TryGetAgent402Error1(out var error))
+    if (ex.Error.TryGetAgent402ErrorStartAgent(out var error))
     {
-        // TODO: Handle 'error' of type Agent402Error1
+        // TODO: Handle 'error' of type Agent402ErrorStartAgent
     }
 }
 ```
@@ -269,9 +271,9 @@ try
 }
 catch (ApiException<GetCreditUsageError> ex)
 {
-    if (ex.Error.TryGetTeamCreditUsage404Error1(out var error))
+    if (ex.Error.TryGetTeamCreditUsage404ErrorGetCreditUsage(out var error))
     {
-        // TODO: Handle 'error' of type TeamCreditUsage404Error1
+        // TODO: Handle 'error' of type TeamCreditUsage404ErrorGetCreditUsage
     }
 }
 ```
@@ -315,9 +317,9 @@ try
 }
 catch (ApiException<GetHistoricalCreditUsageError> ex)
 {
-    if (ex.Error.TryGetTeamCreditUsageHistorical500Error1(out var error))
+    if (ex.Error.TryGetTeamCreditUsageHistorical500ErrorGetHistoricalCreditUsage(out var error))
     {
-        // TODO: Handle 'error' of type TeamCreditUsageHistorical500Error1
+        // TODO: Handle 'error' of type TeamCreditUsageHistorical500ErrorGetHistoricalCreditUsage
     }
 }
 ```
@@ -371,9 +373,9 @@ try
 }
 catch (ApiException<GetHistoricalTokenUsageError> ex)
 {
-    if (ex.Error.TryGetTeamTokenUsageHistorical500Error1(out var error))
+    if (ex.Error.TryGetTeamTokenUsageHistorical500ErrorGetHistoricalTokenUsage(out var error))
     {
-        // TODO: Handle 'error' of type TeamTokenUsageHistorical500Error1
+        // TODO: Handle 'error' of type TeamTokenUsageHistorical500ErrorGetHistoricalTokenUsage
     }
 }
 ```
@@ -427,9 +429,9 @@ try
 }
 catch (ApiException<GetTokenUsageError> ex)
 {
-    if (ex.Error.TryGetTeamTokenUsage404Error1(out var error))
+    if (ex.Error.TryGetTeamTokenUsage404ErrorGetTokenUsage(out var error))
     {
-        // TODO: Handle 'error' of type TeamTokenUsage404Error1
+        // TODO: Handle 'error' of type TeamTokenUsage404ErrorGetTokenUsage
     }
 }
 ```
@@ -459,7 +461,7 @@ catch (ApiException<GetTokenUsageError> ex)
 > Source: [Crawling](src/FirecrawlApi/Api/Crawling.cs)
 
 <details>
-<summary><code>Task&lt;CrawlResponse1&gt; CancelCrawl(CancelCrawlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;CrawlResponseCancelCrawl&gt; CancelCrawl(CancelCrawlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -476,13 +478,13 @@ try
     {
         Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
     });
-    // TODO: Handle 'response' of type CrawlResponse1
+    // TODO: Handle 'response' of type CrawlResponseCancelCrawl
 }
 catch (ApiException<CancelCrawlError> ex)
 {
-    if (ex.Error.TryGetCrawl404Error1(out var error))
+    if (ex.Error.TryGetCrawl404ErrorCancelCrawl(out var error))
     {
-        // TODO: Handle 'error' of type Crawl404Error1
+        // TODO: Handle 'error' of type Crawl404ErrorCancelCrawl
     }
 }
 ```
@@ -505,7 +507,7 @@ catch (ApiException<CancelCrawlError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[CrawlResponse1](src/FirecrawlApi/Models/CrawlResponse1.cs)</code>
+**OnSuccess**: <code>[CrawlResponseCancelCrawl](src/FirecrawlApi/Models/CrawlResponseCancelCrawl.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[CancelCrawlError](src/FirecrawlApi/Errors/CancelCrawlError.cs)&gt;</code>
 
@@ -539,9 +541,9 @@ try
 }
 catch (ApiException<CrawlParamsPreviewError> ex)
 {
-    if (ex.Error.TryGetCrawlParamsPreview400Error1(out var error))
+    if (ex.Error.TryGetCrawlParamsPreview400ErrorCrawlParamsPreview(out var error))
     {
-        // TODO: Handle 'error' of type CrawlParamsPreview400Error1
+        // TODO: Handle 'error' of type CrawlParamsPreview400ErrorCrawlParamsPreview
     }
 }
 ```
@@ -598,9 +600,9 @@ try
 }
 catch (ApiException<CrawlUrlsError> ex)
 {
-    if (ex.Error.TryGetCrawl402Error1(out var error))
+    if (ex.Error.TryGetCrawl402ErrorModel(out var error))
     {
-        // TODO: Handle 'error' of type Crawl402Error1
+        // TODO: Handle 'error' of type Crawl402ErrorModel
     }
 }
 ```
@@ -654,9 +656,9 @@ try
 }
 catch (ApiException<GetActiveCrawlsError> ex)
 {
-    if (ex.Error.TryGetCrawlActive402Error1(out var error))
+    if (ex.Error.TryGetCrawlActive402ErrorGetActiveCrawls(out var error))
     {
-        // TODO: Handle 'error' of type CrawlActive402Error1
+        // TODO: Handle 'error' of type CrawlActive402ErrorGetActiveCrawls
     }
 }
 ```
@@ -703,9 +705,9 @@ try
 }
 catch (ApiException<GetCrawlErrorsError> ex)
 {
-    if (ex.Error.TryGetCrawlErrors402Error1(out var error))
+    if (ex.Error.TryGetCrawlErrors402ErrorGetCrawlErrors(out var error))
     {
-        // TODO: Handle 'error' of type CrawlErrors402Error1
+        // TODO: Handle 'error' of type CrawlErrors402ErrorGetCrawlErrors
     }
 }
 ```
@@ -762,9 +764,9 @@ try
 }
 catch (ApiException<GetCrawlStatusError> ex)
 {
-    if (ex.Error.TryGetCrawl402Error1(out var error))
+    if (ex.Error.TryGetCrawl402ErrorModel(out var error))
     {
-        // TODO: Handle 'error' of type Crawl402Error1
+        // TODO: Handle 'error' of type Crawl402ErrorModel
     }
 }
 ```
@@ -885,7 +887,7 @@ try
         {
             Query = "how do I configure retries",
             K = 10,
-            Types = [Types1.Issue, Types1.PullRequest],
+            Types = [TypesDoc.Issue, TypesDoc.PullRequest],
         },
     });
     // TODO: Handle 'response' of type DeveloperSearchResponse
@@ -955,9 +957,9 @@ try
 }
 catch (ApiException<ExtractDataError> ex)
 {
-    if (ex.Error.TryGetExtract400Error1(out var error))
+    if (ex.Error.TryGetExtract400ErrorExtractData(out var error))
     {
-        // TODO: Handle 'error' of type Extract400Error1
+        // TODO: Handle 'error' of type Extract400ErrorExtractData
     }
 }
 ```
@@ -1202,9 +1204,9 @@ try
 }
 catch (ApiException<CreateBrowserSessionError> ex)
 {
-    if (ex.Error.TryGetInteract402Error1(out var error))
+    if (ex.Error.TryGetInteract402ErrorModel(out var error))
     {
-        // TODO: Handle 'error' of type Interact402Error1
+        // TODO: Handle 'error' of type Interact402ErrorModel
     }
 }
 ```
@@ -1240,7 +1242,7 @@ catch (ApiException<CreateBrowserSessionError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;InteractResponse2&gt; DeleteBrowserSession(DeleteBrowserSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;InteractResponseDeleteBrowserSession&gt; DeleteBrowserSession(DeleteBrowserSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1257,13 +1259,13 @@ try
     {
         SessionId = "some example string",
     });
-    // TODO: Handle 'response' of type InteractResponse2
+    // TODO: Handle 'response' of type InteractResponseDeleteBrowserSession
 }
 catch (ApiException<DeleteBrowserSessionError> ex)
 {
-    if (ex.Error.TryGetInteract402Error1(out var error))
+    if (ex.Error.TryGetInteract402ErrorModel(out var error))
     {
-        // TODO: Handle 'error' of type Interact402Error1
+        // TODO: Handle 'error' of type Interact402ErrorModel
     }
 }
 ```
@@ -1286,7 +1288,7 @@ catch (ApiException<DeleteBrowserSessionError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[InteractResponse2](src/FirecrawlApi/Models/InteractResponse2.cs)</code>
+**OnSuccess**: <code>[InteractResponseDeleteBrowserSession](src/FirecrawlApi/Models/InteractResponseDeleteBrowserSession.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[DeleteBrowserSessionError](src/FirecrawlApi/Errors/DeleteBrowserSessionError.cs)&gt;</code>
 
@@ -1321,9 +1323,9 @@ try
 }
 catch (ApiException<ExecuteBrowserCodeError> ex)
 {
-    if (ex.Error.TryGetInteractExecute402Error1(out var error))
+    if (ex.Error.TryGetInteractExecute402ErrorExecuteBrowserCode(out var error))
     {
-        // TODO: Handle 'error' of type InteractExecute402Error1
+        // TODO: Handle 'error' of type InteractExecute402ErrorExecuteBrowserCode
     }
 }
 ```
@@ -1359,7 +1361,7 @@ catch (ApiException<ExecuteBrowserCodeError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;InteractResponse1&gt; ListBrowserSessions(ListBrowserSessionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;InteractResponseListBrowserSessions&gt; ListBrowserSessions(ListBrowserSessionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1373,13 +1375,13 @@ catch (ApiException<ExecuteBrowserCodeError> ex)
 try
 {
     var response = await client.Interact.ListBrowserSessions(new ListBrowserSessionsRequest());
-    // TODO: Handle 'response' of type InteractResponse1
+    // TODO: Handle 'response' of type InteractResponseListBrowserSessions
 }
 catch (ApiException<ListBrowserSessionsError> ex)
 {
-    if (ex.Error.TryGetInteract402Error1(out var error))
+    if (ex.Error.TryGetInteract402ErrorModel(out var error))
     {
-        // TODO: Handle 'error' of type Interact402Error1
+        // TODO: Handle 'error' of type Interact402ErrorModel
     }
 }
 ```
@@ -1402,7 +1404,7 @@ catch (ApiException<ListBrowserSessionsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[InteractResponse1](src/FirecrawlApi/Models/InteractResponse1.cs)</code>
+**OnSuccess**: <code>[InteractResponseListBrowserSessions](src/FirecrawlApi/Models/InteractResponseListBrowserSessions.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[ListBrowserSessionsError](src/FirecrawlApi/Errors/ListBrowserSessionsError.cs)&gt;</code>
 
@@ -1440,9 +1442,9 @@ try
 }
 catch (ApiException<MapUrlsError> ex)
 {
-    if (ex.Error.TryGetMap402Error1(out var error))
+    if (ex.Error.TryGetMap402ErrorMapUrls(out var error))
     {
-        // TODO: Handle 'error' of type Map402Error1
+        // TODO: Handle 'error' of type Map402ErrorMapUrls
     }
 }
 ```
@@ -2215,9 +2217,9 @@ try
 }
 catch (ApiException<CancelBatchScrapeError> ex)
 {
-    if (ex.Error.TryGetBatchScrape404Error1(out var error))
+    if (ex.Error.TryGetBatchScrape404ErrorCancelBatchScrape(out var error))
     {
-        // TODO: Handle 'error' of type BatchScrape404Error1
+        // TODO: Handle 'error' of type BatchScrape404ErrorCancelBatchScrape
     }
 }
 ```
@@ -2274,9 +2276,9 @@ try
 }
 catch (ApiException<GetBatchScrapeErrorsError> ex)
 {
-    if (ex.Error.TryGetBatchScrapeErrors402Error1(out var error))
+    if (ex.Error.TryGetBatchScrapeErrors402ErrorGetBatchScrapeErrors(out var error))
     {
-        // TODO: Handle 'error' of type BatchScrapeErrors402Error1
+        // TODO: Handle 'error' of type BatchScrapeErrors402ErrorGetBatchScrapeErrors
     }
 }
 ```
@@ -2333,9 +2335,9 @@ try
 }
 catch (ApiException<GetBatchScrapeStatusError> ex)
 {
-    if (ex.Error.TryGetBatchScrape402Error1(out var error))
+    if (ex.Error.TryGetBatchScrape402ErrorModel(out var error))
     {
-        // TODO: Handle 'error' of type BatchScrape402Error1
+        // TODO: Handle 'error' of type BatchScrape402ErrorModel
     }
 }
 ```
@@ -2392,9 +2394,9 @@ try
 }
 catch (ApiException<GetScrapeStatusError> ex)
 {
-    if (ex.Error.TryGetScrape402Error21(out var error))
+    if (ex.Error.TryGetScrape402ErrorGetScrapeStatusModel(out var error))
     {
-        // TODO: Handle 'error' of type Scrape402Error21
+        // TODO: Handle 'error' of type Scrape402ErrorGetScrapeStatusModel
     }
 }
 ```
@@ -2452,9 +2454,9 @@ try
 }
 catch (ApiException<InteractWithScrapeBrowserSessionError> ex)
 {
-    if (ex.Error.TryGetScrapeInteract400Error1(out var error))
+    if (ex.Error.TryGetScrapeInteract400ErrorInteractWithScrapeBrowserSession(out var error))
     {
-        // TODO: Handle 'error' of type ScrapeInteract400Error1
+        // TODO: Handle 'error' of type ScrapeInteract400ErrorInteractWithScrapeBrowserSession
     }
 }
 ```
@@ -2508,9 +2510,9 @@ try
 }
 catch (ApiException<ParseFileError> ex)
 {
-    if (ex.Error.TryGetParse400Error1(out var error))
+    if (ex.Error.TryGetParse400ErrorParseFile(out var error))
     {
-        // TODO: Handle 'error' of type Parse400Error1
+        // TODO: Handle 'error' of type Parse400ErrorParseFile
     }
 }
 ```
@@ -2567,9 +2569,9 @@ try
 }
 catch (ApiException<ScrapeAndExtractFromUrlError> ex)
 {
-    if (ex.Error.TryGetScrape402Error1(out var error))
+    if (ex.Error.TryGetScrape402ErrorScrapeAndExtractFromUrl(out var error))
     {
-        // TODO: Handle 'error' of type Scrape402Error1
+        // TODO: Handle 'error' of type Scrape402ErrorScrapeAndExtractFromUrl
     }
 }
 ```
@@ -2626,9 +2628,9 @@ try
 }
 catch (ApiException<ScrapeAndExtractFromUrlsError> ex)
 {
-    if (ex.Error.TryGetBatchScrape402Error1(out var error))
+    if (ex.Error.TryGetBatchScrape402ErrorModel(out var error))
     {
-        // TODO: Handle 'error' of type BatchScrape402Error1
+        // TODO: Handle 'error' of type BatchScrape402ErrorModel
     }
 }
 ```
@@ -2683,9 +2685,9 @@ try
 }
 catch (ApiException<StopInteractiveScrapeBrowserSessionError> ex)
 {
-    if (ex.Error.TryGetScrapeInteract403Error1(out var error))
+    if (ex.Error.TryGetScrapeInteract403ErrorModel(out var error))
     {
-        // TODO: Handle 'error' of type ScrapeInteract403Error1
+        // TODO: Handle 'error' of type ScrapeInteract403ErrorModel
     }
 }
 ```
@@ -2746,9 +2748,9 @@ try
 }
 catch (ApiException<SearchAndScrapeError> ex)
 {
-    if (ex.Error.TryGetSearch408Error1(out var error))
+    if (ex.Error.TryGetSearch408ErrorSearchAndScrape(out var error))
     {
-        // TODO: Handle 'error' of type Search408Error1
+        // TODO: Handle 'error' of type Search408ErrorSearchAndScrape
     }
 }
 ```
@@ -3061,7 +3063,7 @@ try
 {
     var response = await client.ThreatProtection.UpdateThreatProtection(new UpdateThreatProtectionRequest
     {
-        Body = new TeamThreatProtectionRequest { Mode = Mode6.Off },
+        Body = new TeamThreatProtectionRequest { Mode = ModeOff.Off },
     });
     // TODO: Handle 'response' of type TeamThreatProtectionResponse
 }

@@ -12,14 +12,14 @@ Accessor: `client.Billing` · Source: `src/FirecrawlApi/Api/Billing.cs` · 4 ope
 - **Signature**: `GetCreditUsage(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `TeamCreditUsageResponse`
 - **Error**: `ApiException<GetCreditUsageError>` — **Case A (typed)**
-- **Error accessors**: `TryGetTeamCreditUsage404Error1(out TeamCreditUsage404Error1)` [404] · `TryGetTeamCreditUsage500Error1(out TeamCreditUsage500Error1)` [500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetTeamCreditUsage404ErrorGetCreditUsage([NotNullWhen(true)] out TeamCreditUsage404ErrorGetCreditUsage? value)` [404] · `TryGetTeamCreditUsage500ErrorGetCreditUsage([NotNullWhen(true)] out TeamCreditUsage500ErrorGetCreditUsage? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `TeamCreditUsageResponse` | `src/FirecrawlApi/Models/TeamCreditUsageResponse.cs` |
 | `GetCreditUsageError` | `src/FirecrawlApi/Errors/GetCreditUsageError.cs` |
-| `TeamCreditUsage404Error1` | `src/FirecrawlApi/Models/TeamCreditUsage404Error1.cs` |
-| `TeamCreditUsage500Error1` | `src/FirecrawlApi/Models/TeamCreditUsage500Error1.cs` |
+| `TeamCreditUsage404ErrorGetCreditUsage` | `src/FirecrawlApi/Models/TeamCreditUsage404ErrorGetCreditUsage.cs` |
+| `TeamCreditUsage500ErrorGetCreditUsage` | `src/FirecrawlApi/Models/TeamCreditUsage500ErrorGetCreditUsage.cs` |
 
 ### GetHistoricalCreditUsage
 
@@ -28,14 +28,14 @@ Accessor: `client.Billing` · Source: `src/FirecrawlApi/Api/Billing.cs` · 4 ope
 - **Query params (wire ← C#)**: `byApiKey` ← `ByApiKey`
 - **Returns**: `TeamCreditUsageHistoricalResponse`
 - **Error**: `ApiException<GetHistoricalCreditUsageError>` — **Case A (typed)**
-- **Error accessors**: `TryGetTeamCreditUsageHistorical500Error1(out TeamCreditUsageHistorical500Error1)` [500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetTeamCreditUsageHistorical500ErrorGetHistoricalCreditUsage([NotNullWhen(true)] out TeamCreditUsageHistorical500ErrorGetHistoricalCreditUsage? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GetHistoricalCreditUsageRequest` | `src/FirecrawlApi/Requests/Billing/GetHistoricalCreditUsageRequest.cs` |
 | `TeamCreditUsageHistoricalResponse` | `src/FirecrawlApi/Models/TeamCreditUsageHistoricalResponse.cs` |
 | `GetHistoricalCreditUsageError` | `src/FirecrawlApi/Errors/GetHistoricalCreditUsageError.cs` |
-| `TeamCreditUsageHistorical500Error1` | `src/FirecrawlApi/Models/TeamCreditUsageHistorical500Error1.cs` |
+| `TeamCreditUsageHistorical500ErrorGetHistoricalCreditUsage` | `src/FirecrawlApi/Models/TeamCreditUsageHistorical500ErrorGetHistoricalCreditUsage.cs` |
 
 ### GetHistoricalTokenUsage
 
@@ -44,14 +44,14 @@ Accessor: `client.Billing` · Source: `src/FirecrawlApi/Api/Billing.cs` · 4 ope
 - **Query params (wire ← C#)**: `byApiKey` ← `ByApiKey`
 - **Returns**: `TeamTokenUsageHistoricalResponse`
 - **Error**: `ApiException<GetHistoricalTokenUsageError>` — **Case A (typed)**
-- **Error accessors**: `TryGetTeamTokenUsageHistorical500Error1(out TeamTokenUsageHistorical500Error1)` [500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetTeamTokenUsageHistorical500ErrorGetHistoricalTokenUsage([NotNullWhen(true)] out TeamTokenUsageHistorical500ErrorGetHistoricalTokenUsage? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GetHistoricalTokenUsageRequest` | `src/FirecrawlApi/Requests/Billing/GetHistoricalTokenUsageRequest.cs` |
 | `TeamTokenUsageHistoricalResponse` | `src/FirecrawlApi/Models/TeamTokenUsageHistoricalResponse.cs` |
 | `GetHistoricalTokenUsageError` | `src/FirecrawlApi/Errors/GetHistoricalTokenUsageError.cs` |
-| `TeamTokenUsageHistorical500Error1` | `src/FirecrawlApi/Models/TeamTokenUsageHistorical500Error1.cs` |
+| `TeamTokenUsageHistorical500ErrorGetHistoricalTokenUsage` | `src/FirecrawlApi/Models/TeamTokenUsageHistorical500ErrorGetHistoricalTokenUsage.cs` |
 
 ### GetTokenUsage
 
@@ -59,12 +59,12 @@ Accessor: `client.Billing` · Source: `src/FirecrawlApi/Api/Billing.cs` · 4 ope
 - **Signature**: `GetTokenUsage(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `TeamTokenUsageResponse`
 - **Error**: `ApiException<GetTokenUsageError>` — **Case A (typed)**
-- **Error accessors**: `TryGetTeamTokenUsage404Error1(out TeamTokenUsage404Error1)` [404] · `TryGetTeamTokenUsage500Error1(out TeamTokenUsage500Error1)` [500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetTeamTokenUsage404ErrorGetTokenUsage([NotNullWhen(true)] out TeamTokenUsage404ErrorGetTokenUsage? value)` [404] · `TryGetTeamTokenUsage500ErrorGetTokenUsage([NotNullWhen(true)] out TeamTokenUsage500ErrorGetTokenUsage? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `TeamTokenUsageResponse` | `src/FirecrawlApi/Models/TeamTokenUsageResponse.cs` |
 | `GetTokenUsageError` | `src/FirecrawlApi/Errors/GetTokenUsageError.cs` |
-| `TeamTokenUsage404Error1` | `src/FirecrawlApi/Models/TeamTokenUsage404Error1.cs` |
-| `TeamTokenUsage500Error1` | `src/FirecrawlApi/Models/TeamTokenUsage500Error1.cs` |
+| `TeamTokenUsage404ErrorGetTokenUsage` | `src/FirecrawlApi/Models/TeamTokenUsage404ErrorGetTokenUsage.cs` |
+| `TeamTokenUsage500ErrorGetTokenUsage` | `src/FirecrawlApi/Models/TeamTokenUsage500ErrorGetTokenUsage.cs` |
 

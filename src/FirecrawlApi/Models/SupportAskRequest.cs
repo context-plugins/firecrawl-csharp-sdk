@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using FirecrawlApi.Core.Models;
 
@@ -9,7 +10,11 @@ public record SupportAskRequest
     /// Question or issue for the support agent to diagnose.
     /// </summary>
     [JsonPropertyName("question")]
-    public required string Question { get; init; }
+    public required string Question
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Optional context about what the end user is trying to accomplish.

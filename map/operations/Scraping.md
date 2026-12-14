@@ -13,15 +13,15 @@ Accessor: `client.Scraping` · Source: `src/FirecrawlApi/Api/Scraping.cs` · 9 o
   - required: `Id`
 - **Returns**: `BatchScrapeResponse`
 - **Error**: `ApiException<CancelBatchScrapeError>` — **Case A (typed)**
-- **Error accessors**: `TryGetBatchScrape404Error1(out BatchScrape404Error1)` [404] · `TryGetBatchScrape500Error1(out BatchScrape500Error1)` [500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetBatchScrape404ErrorCancelBatchScrape([NotNullWhen(true)] out BatchScrape404ErrorCancelBatchScrape? value)` [404] · `TryGetBatchScrape500ErrorModel([NotNullWhen(true)] out BatchScrape500ErrorModel? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CancelBatchScrapeRequest` | `src/FirecrawlApi/Requests/Scraping/CancelBatchScrapeRequest.cs` |
 | `BatchScrapeResponse` | `src/FirecrawlApi/Models/BatchScrapeResponse.cs` |
 | `CancelBatchScrapeError` | `src/FirecrawlApi/Errors/CancelBatchScrapeError.cs` |
-| `BatchScrape404Error1` | `src/FirecrawlApi/Models/BatchScrape404Error1.cs` |
-| `BatchScrape500Error1` | `src/FirecrawlApi/Models/BatchScrape500Error1.cs` |
+| `BatchScrape404ErrorCancelBatchScrape` | `src/FirecrawlApi/Models/BatchScrape404ErrorCancelBatchScrape.cs` |
+| `BatchScrape500ErrorModel` | `src/FirecrawlApi/Models/BatchScrape500ErrorModel.cs` |
 
 ### GetBatchScrapeErrors
 
@@ -30,16 +30,16 @@ Accessor: `client.Scraping` · Source: `src/FirecrawlApi/Api/Scraping.cs` · 9 o
   - required: `Id`
 - **Returns**: `CrawlErrorsResponseObj`
 - **Error**: `ApiException<GetBatchScrapeErrorsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetBatchScrapeErrors402Error1(out BatchScrapeErrors402Error1)` [402] · `TryGetBatchScrapeErrors429Error1(out BatchScrapeErrors429Error1)` [429] · `TryGetBatchScrapeErrors500Error1(out BatchScrapeErrors500Error1)` [500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetBatchScrapeErrors402ErrorGetBatchScrapeErrors([NotNullWhen(true)] out BatchScrapeErrors402ErrorGetBatchScrapeErrors? value)` [402] · `TryGetBatchScrapeErrors429ErrorGetBatchScrapeErrors([NotNullWhen(true)] out BatchScrapeErrors429ErrorGetBatchScrapeErrors? value)` [429] · `TryGetBatchScrapeErrors500ErrorGetBatchScrapeErrors([NotNullWhen(true)] out BatchScrapeErrors500ErrorGetBatchScrapeErrors? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GetBatchScrapeErrorsRequest` | `src/FirecrawlApi/Requests/Scraping/GetBatchScrapeErrorsRequest.cs` |
 | `CrawlErrorsResponseObj` | `src/FirecrawlApi/Models/CrawlErrorsResponseObj.cs` |
 | `GetBatchScrapeErrorsError` | `src/FirecrawlApi/Errors/GetBatchScrapeErrorsError.cs` |
-| `BatchScrapeErrors402Error1` | `src/FirecrawlApi/Models/BatchScrapeErrors402Error1.cs` |
-| `BatchScrapeErrors429Error1` | `src/FirecrawlApi/Models/BatchScrapeErrors429Error1.cs` |
-| `BatchScrapeErrors500Error1` | `src/FirecrawlApi/Models/BatchScrapeErrors500Error1.cs` |
+| `BatchScrapeErrors402ErrorGetBatchScrapeErrors` | `src/FirecrawlApi/Models/BatchScrapeErrors402ErrorGetBatchScrapeErrors.cs` |
+| `BatchScrapeErrors429ErrorGetBatchScrapeErrors` | `src/FirecrawlApi/Models/BatchScrapeErrors429ErrorGetBatchScrapeErrors.cs` |
+| `BatchScrapeErrors500ErrorGetBatchScrapeErrors` | `src/FirecrawlApi/Models/BatchScrapeErrors500ErrorGetBatchScrapeErrors.cs` |
 
 ### GetBatchScrapeStatus
 
@@ -48,16 +48,16 @@ Accessor: `client.Scraping` · Source: `src/FirecrawlApi/Api/Scraping.cs` · 9 o
   - required: `Id`
 - **Returns**: `BatchScrapeStatusResponseObj`
 - **Error**: `ApiException<GetBatchScrapeStatusError>` — **Case A (typed)**
-- **Error accessors**: `TryGetBatchScrape402Error1(out BatchScrape402Error1)` [402] · `TryGetBatchScrape429Error1(out BatchScrape429Error1)` [429] · `TryGetBatchScrape500Error1(out BatchScrape500Error1)` [500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetBatchScrape402ErrorModel([NotNullWhen(true)] out BatchScrape402ErrorModel? value)` [402] · `TryGetBatchScrape429ErrorModel([NotNullWhen(true)] out BatchScrape429ErrorModel? value)` [429] · `TryGetBatchScrape500ErrorModel([NotNullWhen(true)] out BatchScrape500ErrorModel? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GetBatchScrapeStatusRequest` | `src/FirecrawlApi/Requests/Scraping/GetBatchScrapeStatusRequest.cs` |
 | `BatchScrapeStatusResponseObj` | `src/FirecrawlApi/Models/BatchScrapeStatusResponseObj.cs` |
 | `GetBatchScrapeStatusError` | `src/FirecrawlApi/Errors/GetBatchScrapeStatusError.cs` |
-| `BatchScrape402Error1` | `src/FirecrawlApi/Models/BatchScrape402Error1.cs` |
-| `BatchScrape429Error1` | `src/FirecrawlApi/Models/BatchScrape429Error1.cs` |
-| `BatchScrape500Error1` | `src/FirecrawlApi/Models/BatchScrape500Error1.cs` |
+| `BatchScrape402ErrorModel` | `src/FirecrawlApi/Models/BatchScrape402ErrorModel.cs` |
+| `BatchScrape429ErrorModel` | `src/FirecrawlApi/Models/BatchScrape429ErrorModel.cs` |
+| `BatchScrape500ErrorModel` | `src/FirecrawlApi/Models/BatchScrape500ErrorModel.cs` |
 
 ### GetScrapeStatus
 
@@ -66,16 +66,16 @@ Accessor: `client.Scraping` · Source: `src/FirecrawlApi/Api/Scraping.cs` · 9 o
   - required: `JobId`
 - **Returns**: `ScrapeResponse`
 - **Error**: `ApiException<GetScrapeStatusError>` — **Case A (typed)**
-- **Error accessors**: `TryGetScrape402Error21(out Scrape402Error21)` [402] · `TryGetScrape429Error21(out Scrape429Error21)` [429] · `TryGetScrape500Error21(out Scrape500Error21)` [500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetScrape402ErrorGetScrapeStatusModel([NotNullWhen(true)] out Scrape402ErrorGetScrapeStatusModel? value)` [402] · `TryGetScrape429ErrorGetScrapeStatusModel([NotNullWhen(true)] out Scrape429ErrorGetScrapeStatusModel? value)` [429] · `TryGetScrape500ErrorGetScrapeStatusModel([NotNullWhen(true)] out Scrape500ErrorGetScrapeStatusModel? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GetScrapeStatusRequest` | `src/FirecrawlApi/Requests/Scraping/GetScrapeStatusRequest.cs` |
 | `ScrapeResponse` | `src/FirecrawlApi/Models/ScrapeResponse.cs` |
 | `GetScrapeStatusError` | `src/FirecrawlApi/Errors/GetScrapeStatusError.cs` |
-| `Scrape402Error21` | `src/FirecrawlApi/Models/Scrape402Error21.cs` |
-| `Scrape429Error21` | `src/FirecrawlApi/Models/Scrape429Error21.cs` |
-| `Scrape500Error21` | `src/FirecrawlApi/Models/Scrape500Error21.cs` |
+| `Scrape402ErrorGetScrapeStatusModel` | `src/FirecrawlApi/Models/Scrape402ErrorGetScrapeStatusModel.cs` |
+| `Scrape429ErrorGetScrapeStatusModel` | `src/FirecrawlApi/Models/Scrape429ErrorGetScrapeStatusModel.cs` |
+| `Scrape500ErrorGetScrapeStatusModel` | `src/FirecrawlApi/Models/Scrape500ErrorGetScrapeStatusModel.cs` |
 
 ### InteractWithScrapeBrowserSession
 
@@ -84,7 +84,7 @@ Accessor: `client.Scraping` · Source: `src/FirecrawlApi/Api/Scraping.cs` · 9 o
   - required: `JobId`, `Body`
 - **Returns**: `ScrapeInteractResponse`
 - **Error**: `ApiException<InteractWithScrapeBrowserSessionError>` — **Case A (typed)**
-- **Error accessors**: `TryGetScrapeInteract400Error1(out ScrapeInteract400Error1)` [400] · `TryGetScrapeInteract402Error1(out ScrapeInteract402Error1)` [402] · `TryGetScrapeInteract403Error1(out ScrapeInteract403Error1)` [403] · `TryGetScrapeInteract404Error1(out ScrapeInteract404Error1)` [404] · `TryGetScrapeInteract409Error1(out ScrapeInteract409Error1)` [409] · `TryGetScrapeInteract410Error1(out ScrapeInteract410Error1)` [410] · `TryGetScrapeInteract429Error1(out ScrapeInteract429Error1)` [429] · `TryGetScrapeInteract502Error1(out ScrapeInteract502Error1)` [502] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetScrapeInteract400ErrorInteractWithScrapeBrowserSession([NotNullWhen(true)] out ScrapeInteract400ErrorInteractWithScrapeBrowserSession? value)` [400] · `TryGetScrapeInteract402ErrorInteractWithScrapeBrowserSession([NotNullWhen(true)] out ScrapeInteract402ErrorInteractWithScrapeBrowserSession? value)` [402] · `TryGetScrapeInteract403ErrorModel([NotNullWhen(true)] out ScrapeInteract403ErrorModel? value)` [403] · `TryGetScrapeInteract404ErrorModel([NotNullWhen(true)] out ScrapeInteract404ErrorModel? value)` [404] · `TryGetScrapeInteract409ErrorInteractWithScrapeBrowserSession([NotNullWhen(true)] out ScrapeInteract409ErrorInteractWithScrapeBrowserSession? value)` [409] · `TryGetScrapeInteract410ErrorInteractWithScrapeBrowserSession([NotNullWhen(true)] out ScrapeInteract410ErrorInteractWithScrapeBrowserSession? value)` [410] · `TryGetScrapeInteract429ErrorInteractWithScrapeBrowserSession([NotNullWhen(true)] out ScrapeInteract429ErrorInteractWithScrapeBrowserSession? value)` [429] · `TryGetScrapeInteract502ErrorInteractWithScrapeBrowserSession([NotNullWhen(true)] out ScrapeInteract502ErrorInteractWithScrapeBrowserSession? value)` [502] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -92,14 +92,14 @@ Accessor: `client.Scraping` · Source: `src/FirecrawlApi/Api/Scraping.cs` · 9 o
 | `ScrapeInteractRequest` | `src/FirecrawlApi/Models/ScrapeInteractRequest.cs` |
 | `ScrapeInteractResponse` | `src/FirecrawlApi/Models/ScrapeInteractResponse.cs` |
 | `InteractWithScrapeBrowserSessionError` | `src/FirecrawlApi/Errors/InteractWithScrapeBrowserSessionError.cs` |
-| `ScrapeInteract400Error1` | `src/FirecrawlApi/Models/ScrapeInteract400Error1.cs` |
-| `ScrapeInteract402Error1` | `src/FirecrawlApi/Models/ScrapeInteract402Error1.cs` |
-| `ScrapeInteract403Error1` | `src/FirecrawlApi/Models/ScrapeInteract403Error1.cs` |
-| `ScrapeInteract404Error1` | `src/FirecrawlApi/Models/ScrapeInteract404Error1.cs` |
-| `ScrapeInteract409Error1` | `src/FirecrawlApi/Models/ScrapeInteract409Error1.cs` |
-| `ScrapeInteract410Error1` | `src/FirecrawlApi/Models/ScrapeInteract410Error1.cs` |
-| `ScrapeInteract429Error1` | `src/FirecrawlApi/Models/ScrapeInteract429Error1.cs` |
-| `ScrapeInteract502Error1` | `src/FirecrawlApi/Models/ScrapeInteract502Error1.cs` |
+| `ScrapeInteract400ErrorInteractWithScrapeBrowserSession` | `src/FirecrawlApi/Models/ScrapeInteract400ErrorInteractWithScrapeBrowserSession.cs` |
+| `ScrapeInteract402ErrorInteractWithScrapeBrowserSession` | `src/FirecrawlApi/Models/ScrapeInteract402ErrorInteractWithScrapeBrowserSession.cs` |
+| `ScrapeInteract403ErrorModel` | `src/FirecrawlApi/Models/ScrapeInteract403ErrorModel.cs` |
+| `ScrapeInteract404ErrorModel` | `src/FirecrawlApi/Models/ScrapeInteract404ErrorModel.cs` |
+| `ScrapeInteract409ErrorInteractWithScrapeBrowserSession` | `src/FirecrawlApi/Models/ScrapeInteract409ErrorInteractWithScrapeBrowserSession.cs` |
+| `ScrapeInteract410ErrorInteractWithScrapeBrowserSession` | `src/FirecrawlApi/Models/ScrapeInteract410ErrorInteractWithScrapeBrowserSession.cs` |
+| `ScrapeInteract429ErrorInteractWithScrapeBrowserSession` | `src/FirecrawlApi/Models/ScrapeInteract429ErrorInteractWithScrapeBrowserSession.cs` |
+| `ScrapeInteract502ErrorInteractWithScrapeBrowserSession` | `src/FirecrawlApi/Models/ScrapeInteract502ErrorInteractWithScrapeBrowserSession.cs` |
 
 ### ParseFile
 
@@ -108,7 +108,7 @@ Accessor: `client.Scraping` · Source: `src/FirecrawlApi/Api/Scraping.cs` · 9 o
   - required: `File`
 - **Returns**: `ScrapeResponse`
 - **Error**: `ApiException<ParseFileError>` — **Case A (typed)**
-- **Error accessors**: `TryGetParse400Error1(out Parse400Error1)` [400] · `TryGetParse402Error1(out Parse402Error1)` [402] · `TryGetParse429Error1(out Parse429Error1)` [429] · `TryGetParse500Error1(out Parse500Error1)` [500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetParse400ErrorParseFile([NotNullWhen(true)] out Parse400ErrorParseFile? value)` [400] · `TryGetParse402ErrorParseFile([NotNullWhen(true)] out Parse402ErrorParseFile? value)` [402] · `TryGetParse429ErrorParseFile([NotNullWhen(true)] out Parse429ErrorParseFile? value)` [429] · `TryGetParse500ErrorParseFile([NotNullWhen(true)] out Parse500ErrorParseFile? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -116,10 +116,10 @@ Accessor: `client.Scraping` · Source: `src/FirecrawlApi/Api/Scraping.cs` · 9 o
 | `ParseOptions` | `src/FirecrawlApi/Models/ParseOptions.cs` |
 | `ScrapeResponse` | `src/FirecrawlApi/Models/ScrapeResponse.cs` |
 | `ParseFileError` | `src/FirecrawlApi/Errors/ParseFileError.cs` |
-| `Parse400Error1` | `src/FirecrawlApi/Models/Parse400Error1.cs` |
-| `Parse402Error1` | `src/FirecrawlApi/Models/Parse402Error1.cs` |
-| `Parse429Error1` | `src/FirecrawlApi/Models/Parse429Error1.cs` |
-| `Parse500Error1` | `src/FirecrawlApi/Models/Parse500Error1.cs` |
+| `Parse400ErrorParseFile` | `src/FirecrawlApi/Models/Parse400ErrorParseFile.cs` |
+| `Parse402ErrorParseFile` | `src/FirecrawlApi/Models/Parse402ErrorParseFile.cs` |
+| `Parse429ErrorParseFile` | `src/FirecrawlApi/Models/Parse429ErrorParseFile.cs` |
+| `Parse500ErrorParseFile` | `src/FirecrawlApi/Models/Parse500ErrorParseFile.cs` |
 
 ### ScrapeAndExtractFromUrl
 
@@ -128,7 +128,7 @@ Accessor: `client.Scraping` · Source: `src/FirecrawlApi/Api/Scraping.cs` · 9 o
   - required: `Body`
 - **Returns**: `ScrapeResponse`
 - **Error**: `ApiException<ScrapeAndExtractFromUrlError>` — **Case A (typed)**
-- **Error accessors**: `TryGetScrape402Error1(out Scrape402Error1)` [402] · `TryGetScrape429Error1(out Scrape429Error1)` [429] · `TryGetScrape500Error1(out Scrape500Error1)` [500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetScrape402ErrorScrapeAndExtractFromUrl([NotNullWhen(true)] out Scrape402ErrorScrapeAndExtractFromUrl? value)` [402] · `TryGetScrape429ErrorScrapeAndExtractFromUrl([NotNullWhen(true)] out Scrape429ErrorScrapeAndExtractFromUrl? value)` [429] · `TryGetScrape500ErrorScrapeAndExtractFromUrl([NotNullWhen(true)] out Scrape500ErrorScrapeAndExtractFromUrl? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -136,9 +136,9 @@ Accessor: `client.Scraping` · Source: `src/FirecrawlApi/Api/Scraping.cs` · 9 o
 | `ScrapeRequest` | `src/FirecrawlApi/Models/ScrapeRequest.cs` |
 | `ScrapeResponse` | `src/FirecrawlApi/Models/ScrapeResponse.cs` |
 | `ScrapeAndExtractFromUrlError` | `src/FirecrawlApi/Errors/ScrapeAndExtractFromUrlError.cs` |
-| `Scrape402Error1` | `src/FirecrawlApi/Models/Scrape402Error1.cs` |
-| `Scrape429Error1` | `src/FirecrawlApi/Models/Scrape429Error1.cs` |
-| `Scrape500Error1` | `src/FirecrawlApi/Models/Scrape500Error1.cs` |
+| `Scrape402ErrorScrapeAndExtractFromUrl` | `src/FirecrawlApi/Models/Scrape402ErrorScrapeAndExtractFromUrl.cs` |
+| `Scrape429ErrorScrapeAndExtractFromUrl` | `src/FirecrawlApi/Models/Scrape429ErrorScrapeAndExtractFromUrl.cs` |
+| `Scrape500ErrorScrapeAndExtractFromUrl` | `src/FirecrawlApi/Models/Scrape500ErrorScrapeAndExtractFromUrl.cs` |
 
 ### ScrapeAndExtractFromUrls
 
@@ -147,7 +147,7 @@ Accessor: `client.Scraping` · Source: `src/FirecrawlApi/Api/Scraping.cs` · 9 o
   - required: `Body`
 - **Returns**: `BatchScrapeResponseObj`
 - **Error**: `ApiException<ScrapeAndExtractFromUrlsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetBatchScrape402Error1(out BatchScrape402Error1)` [402] · `TryGetBatchScrape429Error1(out BatchScrape429Error1)` [429] · `TryGetBatchScrape500Error1(out BatchScrape500Error1)` [500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetBatchScrape402ErrorModel([NotNullWhen(true)] out BatchScrape402ErrorModel? value)` [402] · `TryGetBatchScrape429ErrorModel([NotNullWhen(true)] out BatchScrape429ErrorModel? value)` [429] · `TryGetBatchScrape500ErrorModel([NotNullWhen(true)] out BatchScrape500ErrorModel? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -155,9 +155,9 @@ Accessor: `client.Scraping` · Source: `src/FirecrawlApi/Api/Scraping.cs` · 9 o
 | `BatchScrapeRequest` | `src/FirecrawlApi/Models/BatchScrapeRequest.cs` |
 | `BatchScrapeResponseObj` | `src/FirecrawlApi/Models/BatchScrapeResponseObj.cs` |
 | `ScrapeAndExtractFromUrlsError` | `src/FirecrawlApi/Errors/ScrapeAndExtractFromUrlsError.cs` |
-| `BatchScrape402Error1` | `src/FirecrawlApi/Models/BatchScrape402Error1.cs` |
-| `BatchScrape429Error1` | `src/FirecrawlApi/Models/BatchScrape429Error1.cs` |
-| `BatchScrape500Error1` | `src/FirecrawlApi/Models/BatchScrape500Error1.cs` |
+| `BatchScrape402ErrorModel` | `src/FirecrawlApi/Models/BatchScrape402ErrorModel.cs` |
+| `BatchScrape429ErrorModel` | `src/FirecrawlApi/Models/BatchScrape429ErrorModel.cs` |
+| `BatchScrape500ErrorModel` | `src/FirecrawlApi/Models/BatchScrape500ErrorModel.cs` |
 
 ### StopInteractiveScrapeBrowserSession
 
@@ -166,13 +166,13 @@ Accessor: `client.Scraping` · Source: `src/FirecrawlApi/Api/Scraping.cs` · 9 o
   - required: `JobId`
 - **Returns**: `SuccessResponse`
 - **Error**: `ApiException<StopInteractiveScrapeBrowserSessionError>` — **Case A (typed)**
-- **Error accessors**: `TryGetScrapeInteract403Error1(out ScrapeInteract403Error1)` [403] · `TryGetScrapeInteract404Error1(out ScrapeInteract404Error1)` [404] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetScrapeInteract403ErrorModel([NotNullWhen(true)] out ScrapeInteract403ErrorModel? value)` [403] · `TryGetScrapeInteract404ErrorModel([NotNullWhen(true)] out ScrapeInteract404ErrorModel? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `StopInteractiveScrapeBrowserSessionRequest` | `src/FirecrawlApi/Requests/Scraping/StopInteractiveScrapeBrowserSessionRequest.cs` |
 | `SuccessResponse` | `src/FirecrawlApi/Models/SuccessResponse.cs` |
 | `StopInteractiveScrapeBrowserSessionError` | `src/FirecrawlApi/Errors/StopInteractiveScrapeBrowserSessionError.cs` |
-| `ScrapeInteract403Error1` | `src/FirecrawlApi/Models/ScrapeInteract403Error1.cs` |
-| `ScrapeInteract404Error1` | `src/FirecrawlApi/Models/ScrapeInteract404Error1.cs` |
+| `ScrapeInteract403ErrorModel` | `src/FirecrawlApi/Models/ScrapeInteract403ErrorModel.cs` |
+| `ScrapeInteract404ErrorModel` | `src/FirecrawlApi/Models/ScrapeInteract404ErrorModel.cs` |
 

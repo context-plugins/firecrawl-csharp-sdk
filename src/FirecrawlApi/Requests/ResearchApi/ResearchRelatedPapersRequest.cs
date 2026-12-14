@@ -23,7 +23,7 @@ public sealed record ResearchRelatedPapersRequest
     /// <summary>
     /// Structural expansion mode.
     /// </summary>
-    public Mode5 Mode { get; init; } = Mode5.Similar;
+    public ModeResearchRelatedPapers Mode { get; init; } = ModeResearchRelatedPapers.Similar;
 
     /// <summary>
     /// Maximum number of related papers to return.

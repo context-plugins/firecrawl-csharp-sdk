@@ -13,7 +13,7 @@ namespace FirecrawlApi.Models.Enums;
 /// </list>
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Proxy>))]
-public sealed record Proxy : OpenStringEnum<Proxy>
+public sealed class Proxy : OpenStringEnum<Proxy>
 {
     private Proxy(string value) : base(value)
     {

@@ -8,7 +8,7 @@ namespace FirecrawlApi.Models.Enums;
 /// <c>tag</c> replaces spans with placeholders like <c>&lt;EMAIL&gt;</c>, <c>mask</c> replaces characters with <c>*</c>, and <c>remove</c> deletes the span text.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<ReplaceStyle>))]
-public sealed record ReplaceStyle : OpenStringEnum<ReplaceStyle>
+public sealed class ReplaceStyle : OpenStringEnum<ReplaceStyle>
 {
     private ReplaceStyle(string value) : base(value)
     {

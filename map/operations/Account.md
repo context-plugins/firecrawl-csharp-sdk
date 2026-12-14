@@ -17,6 +17,6 @@ Accessor: `client.Account` · Source: `src/FirecrawlApi/Api/Account.cs` · 1 ope
 | Type | Source |
 | --- | --- |
 | `GetActivityRequest` | `src/FirecrawlApi/Requests/Account/GetActivityRequest.cs` |
-| `Endpoint1` | `src/FirecrawlApi/Models/Enums/Endpoint1.cs` |
+| `EndpointGetActivity` | `src/FirecrawlApi/Models/Enums/EndpointGetActivity.cs` |
 | `TeamActivityResponse` | `src/FirecrawlApi/Models/TeamActivityResponse.cs` |
 

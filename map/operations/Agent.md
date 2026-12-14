@@ -24,13 +24,13 @@ Accessor: `client.Agent` · Source: `src/FirecrawlApi/Api/Agent.cs` · 3 operati
 - **Auth**: `options.BearerAuth`
 - **Signature**: `GetAgentStatus(GetAgentStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `JobId`
-- **Returns**: `AgentResponse1`
+- **Returns**: `AgentResponseGetAgentStatus`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
 | --- | --- |
 | `GetAgentStatusRequest` | `src/FirecrawlApi/Requests/Agent/GetAgentStatusRequest.cs` |
-| `AgentResponse1` | `src/FirecrawlApi/Models/AgentResponse1.cs` |
+| `AgentResponseGetAgentStatus` | `src/FirecrawlApi/Models/AgentResponseGetAgentStatus.cs` |
 
 ### StartAgent
 
@@ -39,7 +39,7 @@ Accessor: `client.Agent` · Source: `src/FirecrawlApi/Api/Agent.cs` · 3 operati
   - required: `Body`
 - **Returns**: `AgentResponse`
 - **Error**: `ApiException<StartAgentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAgent402Error1(out Agent402Error1)` [402] · `TryGetAgent429Error1(out Agent429Error1)` [429] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetAgent402ErrorStartAgent([NotNullWhen(true)] out Agent402ErrorStartAgent? value)` [402] · `TryGetAgent429ErrorStartAgent([NotNullWhen(true)] out Agent429ErrorStartAgent? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -47,6 +47,6 @@ Accessor: `client.Agent` · Source: `src/FirecrawlApi/Api/Agent.cs` · 3 operati
 | `AgentRequest` | `src/FirecrawlApi/Models/AgentRequest.cs` |
 | `AgentResponse` | `src/FirecrawlApi/Models/AgentResponse.cs` |
 | `StartAgentError` | `src/FirecrawlApi/Errors/StartAgentError.cs` |
-| `Agent402Error1` | `src/FirecrawlApi/Models/Agent402Error1.cs` |
-| `Agent429Error1` | `src/FirecrawlApi/Models/Agent429Error1.cs` |
+| `Agent402ErrorStartAgent` | `src/FirecrawlApi/Models/Agent402ErrorStartAgent.cs` |
+| `Agent429ErrorStartAgent` | `src/FirecrawlApi/Models/Agent429ErrorStartAgent.cs` |
 

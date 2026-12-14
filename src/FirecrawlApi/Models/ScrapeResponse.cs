@@ -11,7 +11,7 @@ public record ScrapeResponse
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("data")]
-    public Data1? Data { get; init; }
+    public DataScrapeResponse? Data { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

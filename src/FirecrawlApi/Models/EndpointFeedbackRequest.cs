@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Extensions;
 using FirecrawlApi.Core.Models;
 using FirecrawlApi.Core.Validation;
 using FirecrawlApi.Core.Validation.Attributes;
@@ -12,7 +14,11 @@ namespace FirecrawlApi.Models;
 public record EndpointFeedbackRequest
 {
     [JsonPropertyName("rating")]
-    public required Rating Rating { get; init; }
+    public required Rating Rating
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("valuableSources")]
@@ -38,7 +44,11 @@ public record EndpointFeedbackRequest
     public string? Integration { get; init; }
 
     [JsonPropertyName("endpoint")]
-    public required Endpoint Endpoint { get; init; }
+    public required Endpoint Endpoint
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("jobId")]
     public required Guid JobId { get; init; }
@@ -73,8 +83,60 @@ public record EndpointFeedbackRequest
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("metadata")]
-    public object? Metadata { get; init; }
+    public IReadOnlyDictionary<string, JsonElement>? Metadata
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(EndpointFeedbackRequest? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Rating.ValueEquals(other.Rating)
+            && ValuableSources.ValueEquals(other.ValuableSources)
+            && MissingContent.ValueEquals(other.MissingContent)
+            && QuerySuggestions.ValueEquals(other.QuerySuggestions)
+            && Origin.ValueEquals(other.Origin)
+            && Integration.ValueEquals(other.Integration)
+            && Endpoint.ValueEquals(other.Endpoint)
+            && JobId.ValueEquals(other.JobId)
+            && Issues.ValueEquals(other.Issues)
+            && Tags.ValueEquals(other.Tags)
+            && Note.ValueEquals(other.Note)
+            && Url.ValueEquals(other.Url)
+            && PageNumbers.ValueEquals(other.PageNumbers)
+            && Metadata.ValueEquals(other.Metadata)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Rating);
+        hash.AddValue(ValuableSources);
+        hash.AddValue(MissingContent);
+        hash.AddValue(QuerySuggestions);
+        hash.AddValue(Origin);
+        hash.AddValue(Integration);
+        hash.AddValue(Endpoint);
+        hash.AddValue(JobId);
+        hash.AddValue(Issues);
+        hash.AddValue(Tags);
+        hash.AddValue(Note);
+        hash.AddValue(Url);
+        hash.AddValue(PageNumbers);
+        hash.AddValue(Metadata);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

@@ -24,5 +24,5 @@ public sealed record ListMonitorChecksRequest
     /// <summary>
     /// Filter checks by status.
     /// </summary>
-    public Status2? Status { get; init; }
+    public StatusQueued? Status { get; init; }
 }

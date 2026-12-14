@@ -14,7 +14,7 @@ Accessor: `client.ResearchApi` · Source: `src/FirecrawlApi/Api/ResearchApi.cs` 
 - **Query params (wire ← C#)**: `query` ← `Query`, `k` ← `K`
 - **Returns**: `SearchResearchPapersResponse`
 - **Error**: `ApiException<ResearchGetPaperError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent(out RawError)` [400, 401, 404, 429, 500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -30,12 +30,12 @@ Accessor: `client.ResearchApi` · Source: `src/FirecrawlApi/Api/ResearchApi.cs` 
 - **Query params (wire ← C#)**: `intent` ← `Intent`, `mode` ← `Mode`, `k` ← `K`, `rerank` ← `Rerank`, `anchor` ← `Anchor`
 - **Returns**: `ResearchSimilarPapersResponse`
 - **Error**: `ApiException<ResearchRelatedPapersError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent(out RawError)` [400, 401, 429, 500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `ResearchRelatedPapersRequest` | `src/FirecrawlApi/Requests/ResearchApi/ResearchRelatedPapersRequest.cs` |
-| `Mode5` | `src/FirecrawlApi/Models/Enums/Mode5.cs` |
+| `ModeResearchRelatedPapers` | `src/FirecrawlApi/Models/Enums/ModeResearchRelatedPapers.cs` |
 | `ResearchSimilarPapersResponse` | `src/FirecrawlApi/Models/ResearchSimilarPapersResponse.cs` |
 | `ResearchRelatedPapersError` | `src/FirecrawlApi/Errors/ResearchRelatedPapersError.cs` |
 
@@ -47,7 +47,7 @@ Accessor: `client.ResearchApi` · Source: `src/FirecrawlApi/Api/ResearchApi.cs` 
 - **Query params (wire ← C#)**: `query` ← `Query`, `k` ← `K`, `authors` ← `Authors`, `categories` ← `Categories`, `from` ← `From`, `to` ← `To`
 - **Returns**: `ResearchSearchPapersResponse`
 - **Error**: `ApiException<ResearchSearchPapersError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent(out RawError)` [400, 401, 429, 500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |

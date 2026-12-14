@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using FirecrawlApi.Core.Models;
 using FirecrawlApi.Models.Enums;
@@ -7,7 +8,11 @@ namespace FirecrawlApi.Models;
 public record Screenshot
 {
     [JsonPropertyName("type")]
-    public required Type7 Type { get; init; }
+    public required TypeScreenshot Type
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Whether to capture a full-page screenshot (ignores viewport.height) or limit to the current viewport.

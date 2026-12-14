@@ -14,12 +14,12 @@ Accessor: `client.Developer` · Source: `src/FirecrawlApi/Api/Developer.cs` · 2
 - **Query params (wire ← C#)**: `query` ← `Query`, `k` ← `K`, `types` ← `Types`, `repos` ← `Repos`, `sources` ← `Sources`, `skills` ← `Skills`, `passages` ← `Passages`, `language` ← `Language`, `topic` ← `Topic`, `license` ← `License`, `min_stars` ← `MinStars`, `max_stars` ← `MaxStars`, `archived` ← `Archived`, `fork` ← `Fork`
 - **Returns**: `DeveloperSearchResponse`
 - **Error**: `ApiException<DeveloperSearchError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent(out RawError)` [400, 401, 429, 500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `DeveloperSearchRequest` | `src/FirecrawlApi/Requests/Developer/DeveloperSearchRequest.cs` |
-| `Types1` | `src/FirecrawlApi/Models/Enums/Types1.cs` |
+| `TypesDoc` | `src/FirecrawlApi/Models/Enums/TypesDoc.cs` |
 | `Skills` | `src/FirecrawlApi/Models/Enums/Skills.cs` |
 | `DeveloperSearchResponse` | `src/FirecrawlApi/Models/DeveloperSearchResponse.cs` |
 | `DeveloperSearchError` | `src/FirecrawlApi/Errors/DeveloperSearchError.cs` |
@@ -31,7 +31,7 @@ Accessor: `client.Developer` · Source: `src/FirecrawlApi/Api/Developer.cs` · 2
   - required: `Body`
 - **Returns**: `DeveloperSearchResponse`
 - **Error**: `ApiException<DeveloperSearchPostError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent(out RawError)` [400, 401, 429, 500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |

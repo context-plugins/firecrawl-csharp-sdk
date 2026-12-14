@@ -8,7 +8,7 @@ namespace FirecrawlApi.Models.Enums;
 /// The model to use for the agent task. spark-1-mini (default) is 60% cheaper, spark-1-pro offers higher accuracy for complex tasks
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Model>))]
-public sealed record Model : OpenStringEnum<Model>
+public sealed class Model : OpenStringEnum<Model>
 {
     private Model(string value) : base(value)
     {

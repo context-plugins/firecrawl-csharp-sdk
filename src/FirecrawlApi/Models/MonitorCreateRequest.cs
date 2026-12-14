@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Extensions;
 using FirecrawlApi.Core.Models;
 using FirecrawlApi.Core.Validation.Attributes;
 using FirecrawlApi.Models.AnyOf;
@@ -11,13 +13,21 @@ public record MonitorCreateRequest
 {
     [JsonPropertyName("name")]
     [MaxLength(256)]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Schedule for monitor checks. Provide either <c>cron</c> or <c>text</c>.
     /// </summary>
     [JsonPropertyName("schedule")]
-    public required MonitorSchedule Schedule { get; init; }
+    public required MonitorSchedule Schedule
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Webhook destination for monitor page and check completion events.
@@ -33,7 +43,11 @@ public record MonitorCreateRequest
     [JsonPropertyName("targets")]
     [MinLength(1)]
     [MaxLength(50)]
-    public required IReadOnlyList<MonitorTarget> Targets { get; init; }
+    public required IReadOnlyList<MonitorTarget> Targets
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("retentionDays")]
@@ -58,4 +72,40 @@ public record MonitorCreateRequest
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(MonitorCreateRequest? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Name.ValueEquals(other.Name)
+            && Schedule.ValueEquals(other.Schedule)
+            && Webhook.ValueEquals(other.Webhook)
+            && Notification.ValueEquals(other.Notification)
+            && Targets.ValueEquals(other.Targets)
+            && RetentionDays.ValueEquals(other.RetentionDays)
+            && Goal.ValueEquals(other.Goal)
+            && JudgeEnabled.ValueEquals(other.JudgeEnabled)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Name);
+        hash.AddValue(Schedule);
+        hash.AddValue(Webhook);
+        hash.AddValue(Notification);
+        hash.AddValue(Targets);
+        hash.AddValue(RetentionDays);
+        hash.AddValue(Goal);
+        hash.AddValue(JudgeEnabled);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

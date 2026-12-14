@@ -8,7 +8,7 @@ namespace FirecrawlApi.Models.Enums;
 /// The result of the comparison between the two page versions. 'new' means this page did not exist before, 'same' means content has not changed, 'changed' means content has changed, 'removed' means the page was removed.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<ChangeStatus>))]
-public sealed record ChangeStatus : OpenStringEnum<ChangeStatus>
+public sealed class ChangeStatus : OpenStringEnum<ChangeStatus>
 {
     private ChangeStatus(string value) : base(value)
     {

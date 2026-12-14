@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using FirecrawlApi.Core.Models;
 using FirecrawlApi.Models.Enums;
@@ -10,13 +11,21 @@ public record Click
     /// Click on an element
     /// </summary>
     [JsonPropertyName("type")]
-    public required Type21 Type { get; init; }
+    public required TypeClick Type
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Query selector to find the element by
     /// </summary>
     [JsonPropertyName("selector")]
-    public required string Selector { get; init; }
+    public required string Selector
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Clicks all elements matched by the selector, not just the first one. Does not throw an error if no elements match the selector.

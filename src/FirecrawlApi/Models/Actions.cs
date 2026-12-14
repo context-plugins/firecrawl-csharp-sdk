@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Extensions;
 using FirecrawlApi.Core.Models;
 
 namespace FirecrawlApi.Models;
@@ -21,7 +23,7 @@ public record Actions
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("scrapes")]
-    public IReadOnlyList<Scrape1>? Scrapes { get; init; }
+    public IReadOnlyList<ScrapeActions>? Scrapes { get; init; }
 
     /// <summary>
     /// JavaScript return values, in the same order as the executeJavascript actions provided.
@@ -39,4 +41,32 @@ public record Actions
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(Actions? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Screenshots.ValueEquals(other.Screenshots)
+            && Scrapes.ValueEquals(other.Scrapes)
+            && JavascriptReturns.ValueEquals(other.JavascriptReturns)
+            && Pdfs.ValueEquals(other.Pdfs)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Screenshots);
+        hash.AddValue(Scrapes);
+        hash.AddValue(JavascriptReturns);
+        hash.AddValue(Pdfs);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

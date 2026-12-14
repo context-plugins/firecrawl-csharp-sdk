@@ -12,7 +12,7 @@ Accessor: `client.ThreatProtection` · Source: `src/FirecrawlApi/Api/ThreatProte
 - **Signature**: `GetThreatProtection(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `TeamThreatProtectionResponse`
 - **Error**: `ApiException<GetThreatProtectionError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent(out RawError)` [403] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [403] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -26,7 +26,7 @@ Accessor: `client.ThreatProtection` · Source: `src/FirecrawlApi/Api/ThreatProte
   - required: `Body`
 - **Returns**: `TeamThreatProtectionResponse`
 - **Error**: `ApiException<UpdateThreatProtectionError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent(out RawError)` [400, 403] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |

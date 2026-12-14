@@ -8,7 +8,7 @@ namespace FirecrawlApi.Models.Enums;
 /// Recency filter — only consider results published within this window.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<SearchWindow>))]
-public sealed record SearchWindow : OpenStringEnum<SearchWindow>
+public sealed class SearchWindow : OpenStringEnum<SearchWindow>
 {
     private SearchWindow(string value) : base(value)
     {

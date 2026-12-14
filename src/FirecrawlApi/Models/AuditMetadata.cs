@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 
@@ -13,5 +14,9 @@ public record AuditMetadata
     /// </summary>
     [JsonPropertyName("username")]
     [MaxLength(1024)]
-    public required string Username { get; init; }
+    public required string Username
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 }

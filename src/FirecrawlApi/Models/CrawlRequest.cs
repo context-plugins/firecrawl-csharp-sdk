@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Extensions;
 using FirecrawlApi.Core.Models;
 using FirecrawlApi.Core.Validation;
 using FirecrawlApi.Core.Validation.Attributes;
@@ -14,7 +16,11 @@ public record CrawlRequest
     /// </summary>
     [JsonPropertyName("url")]
     [Format(FormatKind.Uri)]
-    public required string Url { get; init; }
+    public required string Url
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// A prompt to use to generate the crawler options (all the parameters below) from natural language. Explicitly set parameters will override the generated equivalents.
@@ -138,7 +144,7 @@ public record CrawlRequest
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("webhook")]
-    public Webhook1? Webhook { get; init; }
+    public WebhookCrawlRequest? Webhook { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("scrapeOptions")]
@@ -153,4 +159,62 @@ public record CrawlRequest
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(CrawlRequest? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Url.ValueEquals(other.Url)
+            && Prompt.ValueEquals(other.Prompt)
+            && ExcludePaths.ValueEquals(other.ExcludePaths)
+            && IncludePaths.ValueEquals(other.IncludePaths)
+            && MaxDiscoveryDepth.ValueEquals(other.MaxDiscoveryDepth)
+            && Sitemap.ValueEquals(other.Sitemap)
+            && IgnoreQueryParameters.ValueEquals(other.IgnoreQueryParameters)
+            && RegexOnFullUrl.ValueEquals(other.RegexOnFullUrl)
+            && Limit.ValueEquals(other.Limit)
+            && CrawlEntireDomain.ValueEquals(other.CrawlEntireDomain)
+            && AllowExternalLinks.ValueEquals(other.AllowExternalLinks)
+            && AllowSubdomains.ValueEquals(other.AllowSubdomains)
+            && IgnoreRobotsTxt.ValueEquals(other.IgnoreRobotsTxt)
+            && RobotsUserAgent.ValueEquals(other.RobotsUserAgent)
+            && Delay.ValueEquals(other.Delay)
+            && MaxConcurrency.ValueEquals(other.MaxConcurrency)
+            && Webhook.ValueEquals(other.Webhook)
+            && ScrapeOptions.ValueEquals(other.ScrapeOptions)
+            && ZeroDataRetention.ValueEquals(other.ZeroDataRetention)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Url);
+        hash.AddValue(Prompt);
+        hash.AddValue(ExcludePaths);
+        hash.AddValue(IncludePaths);
+        hash.AddValue(MaxDiscoveryDepth);
+        hash.AddValue(Sitemap);
+        hash.AddValue(IgnoreQueryParameters);
+        hash.AddValue(RegexOnFullUrl);
+        hash.AddValue(Limit);
+        hash.AddValue(CrawlEntireDomain);
+        hash.AddValue(AllowExternalLinks);
+        hash.AddValue(AllowSubdomains);
+        hash.AddValue(IgnoreRobotsTxt);
+        hash.AddValue(RobotsUserAgent);
+        hash.AddValue(Delay);
+        hash.AddValue(MaxConcurrency);
+        hash.AddValue(Webhook);
+        hash.AddValue(ScrapeOptions);
+        hash.AddValue(ZeroDataRetention);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

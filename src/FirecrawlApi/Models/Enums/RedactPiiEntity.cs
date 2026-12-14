@@ -8,7 +8,7 @@ namespace FirecrawlApi.Models.Enums;
 /// Public PII entity buckets supported by Firecrawl redaction.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<RedactPiiEntity>))]
-public sealed record RedactPiiEntity : OpenStringEnum<RedactPiiEntity>
+public sealed class RedactPiiEntity : OpenStringEnum<RedactPiiEntity>
 {
     private RedactPiiEntity(string value) : base(value)
     {

@@ -30,7 +30,7 @@ public sealed class Mapping
     /// Map multiple URLs based on options
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="MapResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MapUrlsError"/> when the server returns an error response.</exception>
@@ -46,7 +46,7 @@ public sealed class Mapping
             JsonRequest.Create(request.Body),
             JsonResponse.Create<MapResponse>(),
             MapUrlsError.Response,
-            [_auth.BearerAuth],
+            _auth.BearerAuth,
             requestOptions,
             cancellationToken);
 }

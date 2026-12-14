@@ -26,7 +26,7 @@ public sealed record DeveloperSearchRequest
     /// <summary>
     /// Result kinds to search. Defaults to all four. Accepts a repeated parameter (<c>types=issue&amp;types=pull_request</c>) or one comma-separated value (<c>types=issue,pull_request</c>).
     /// </summary>
-    public IReadOnlyList<Types1>? Types { get; init; }
+    public IReadOnlyList<TypesDoc>? Types { get; init; }
 
     /// <summary>
     /// Repository slugs to scope the repository half of the index to, such as <c>firecrawl/firecrawl</c>. Applies to the <c>issue</c>, <c>pull_request</c>, and <c>readme</c> types only. Sent together with <c>sources</c>, the two halves are combined rather than intersected, so matching results come back from either. Returns 400 when no repository type is in <c>types</c>, reporting that <c>repos</c> cannot match any requested type and that you should add repository types or drop <c>repos</c>.

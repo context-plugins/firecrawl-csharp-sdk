@@ -8,7 +8,7 @@ public record MeaningfulChange
 {
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("type")]
-    public Type30? Type { get; init; }
+    public TypeMeaningfulChange? Type { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("before")]

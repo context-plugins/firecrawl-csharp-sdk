@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using FirecrawlApi.Core.Models;
@@ -13,7 +14,11 @@ public record InteractExecuteRequest
     /// </summary>
     [JsonPropertyName("code")]
     [StringLength(100000, MinimumLength = 1)]
-    public required string Code { get; init; }
+    public required string Code
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Language of the code to execute. Use <c>node</c> for JavaScript or <c>bash</c> for agent-browser CLI commands.

@@ -13,7 +13,7 @@ Accessor: `client.Extraction` · Source: `src/FirecrawlApi/Api/Extraction.cs` ·
   - required: `Body`
 - **Returns**: `ExtractResponse`
 - **Error**: `ApiException<ExtractDataError>` — **Case A (typed)**
-- **Error accessors**: `TryGetExtract400Error1(out Extract400Error1)` [400] · `TryGetExtract500Error1(out Extract500Error1)` [500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetExtract400ErrorExtractData([NotNullWhen(true)] out Extract400ErrorExtractData? value)` [400] · `TryGetExtract500ErrorExtractData([NotNullWhen(true)] out Extract500ErrorExtractData? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -21,8 +21,8 @@ Accessor: `client.Extraction` · Source: `src/FirecrawlApi/Api/Extraction.cs` ·
 | `ExtractRequest` | `src/FirecrawlApi/Models/ExtractRequest.cs` |
 | `ExtractResponse` | `src/FirecrawlApi/Models/ExtractResponse.cs` |
 | `ExtractDataError` | `src/FirecrawlApi/Errors/ExtractDataError.cs` |
-| `Extract400Error1` | `src/FirecrawlApi/Models/Extract400Error1.cs` |
-| `Extract500Error1` | `src/FirecrawlApi/Models/Extract500Error1.cs` |
+| `Extract400ErrorExtractData` | `src/FirecrawlApi/Models/Extract400ErrorExtractData.cs` |
+| `Extract500ErrorExtractData` | `src/FirecrawlApi/Models/Extract500ErrorExtractData.cs` |
 
 ### GetExtractStatus
 

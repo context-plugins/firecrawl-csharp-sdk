@@ -11,7 +11,7 @@ public record TeamTokenUsageResponse
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("data")]
-    public Data6? Data { get; init; }
+    public DataTeamTokenUsageResponse? Data { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Extensions;
 using FirecrawlApi.Core.Models;
 using FirecrawlApi.Core.Validation.Attributes;
 using FirecrawlApi.Models.Enums;
@@ -21,7 +22,11 @@ public record SearchTarget
     public Guid? Id { get; init; }
 
     [JsonPropertyName("type")]
-    public required Type29 Type { get; init; }
+    public required TypeSearchTarget Type
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Search queries to run on each check (1-12).
@@ -29,7 +34,11 @@ public record SearchTarget
     [JsonPropertyName("queries")]
     [MinLength(1)]
     [MaxLength(12)]
-    public required IReadOnlyList<string> Queries { get; init; }
+    public required IReadOnlyList<string> Queries
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Recency filter — only consider results published within this window.
@@ -65,4 +74,38 @@ public record SearchTarget
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(SearchTarget? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && Type.ValueEquals(other.Type)
+            && Queries.ValueEquals(other.Queries)
+            && SearchWindow.ValueEquals(other.SearchWindow)
+            && MaxResults.ValueEquals(other.MaxResults)
+            && IncludeDomains.ValueEquals(other.IncludeDomains)
+            && ExcludeDomains.ValueEquals(other.ExcludeDomains)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(Type);
+        hash.AddValue(Queries);
+        hash.AddValue(SearchWindow);
+        hash.AddValue(MaxResults);
+        hash.AddValue(IncludeDomains);
+        hash.AddValue(ExcludeDomains);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

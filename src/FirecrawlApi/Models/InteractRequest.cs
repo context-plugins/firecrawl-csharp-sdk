@@ -36,7 +36,7 @@ public record InteractRequest
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("profile")]
-    public Profile1? Profile { get; init; }
+    public ProfileInteractRequest? Profile { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

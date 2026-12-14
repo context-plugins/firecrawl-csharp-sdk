@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using FirecrawlApi.Core.Extensions;
@@ -17,22 +18,98 @@ public record AnyOtherMetadata
 
     private readonly Optional<IReadOnlyList<string>> _listOfStringValue;
 
-    private AnyOtherMetadata(Optional<string> stringValue, Optional<IReadOnlyList<string>> listOfStringValue)
+    private readonly Optional<UnknownArm> _unknownValue;
+
+    private AnyOtherMetadata(Optional<string> stringValue,
+        Optional<IReadOnlyList<string>> listOfStringValue,
+        Optional<UnknownArm> unknownValue)
     {
         _stringValue = stringValue;
         _listOfStringValue = listOfStringValue;
+        _unknownValue = unknownValue;
     }
 
-    public static AnyOtherMetadata String(string value) => new(Optional<string>.Some(value), default);
+    public static AnyOtherMetadata String(string value) => new(Optional<string>.Some(value), default, default);
 
     public static AnyOtherMetadata ListOfString(IReadOnlyList<string> value) =>
-        new(default, Optional<IReadOnlyList<string>>.Some(value));
+        new(default, Optional<IReadOnlyList<string>>.Some(value), default);
 
-    public bool TryGetString(out string value) => _stringValue.TryGetValue(out value);
+    internal static AnyOtherMetadata Unknown(JsonElement value) =>
+        new(default, default, Optional<UnknownArm>.Some(new UnknownArm(value)));
 
-    public bool TryGetListOfString(out IReadOnlyList<string> value) => _listOfStringValue.TryGetValue(out value);
+    public bool TryGetString([NotNullWhen(true)] out string? value) => _stringValue.TryGetValue(out value);
+
+    public bool TryGetListOfString([NotNullWhen(true)] out IReadOnlyList<string>? value) =>
+        _listOfStringValue.TryGetValue(out value);
+
+    public bool TryGetUnknown(out JsonElement value) => _unknownValue.TryGetValue(out value);
 
     public static implicit operator AnyOtherMetadata(string value) => String(value);
+
+    public TResult Match<TResult>(Func<string, TResult> onString,
+        Func<IReadOnlyList<string>, TResult> onListOfString,
+        Func<JsonElement, TResult> otherwise) =>
+        this switch
+        {
+            _ when TryGetString(out var stringValue) => onString(stringValue),
+            _ when TryGetListOfString(out var listOfStringValue) => onListOfString(listOfStringValue),
+            _ when TryGetUnknown(out var unknownValue) => otherwise(unknownValue),
+            _ => throw new InvalidOperationException($"{nameof(AnyOtherMetadata)} holds no value.")
+        };
+
+    public void Match(Action<string> onString,
+        Action<IReadOnlyList<string>> onListOfString,
+        Action<JsonElement> otherwise)
+    {
+        if (TryGetString(out var stringValue)) onString(stringValue);
+        else if (TryGetListOfString(out var listOfStringValue)) onListOfString(listOfStringValue);
+        else if (TryGetUnknown(out var unknownValue)) otherwise(unknownValue);
+        else throw new InvalidOperationException($"{nameof(AnyOtherMetadata)} holds no value.");
+    }
+
+    public virtual bool Equals(AnyOtherMetadata? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return this switch
+        {
+            _ when TryGetString(out var value) => other.TryGetString(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetListOfString(out var value) => other.TryGetListOfString(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetUnknown(out var value) => other.TryGetUnknown(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ => false
+        };
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+
+        if (TryGetString(out var stringValue))
+        {
+            hash.Add(0);
+            hash.AddValue(stringValue);
+        }
+        else if (TryGetListOfString(out var listOfStringValue))
+        {
+            hash.Add(1);
+            hash.AddValue(listOfStringValue);
+        }
+        else if (TryGetUnknown(out var unknownValue))
+        {
+            hash.Add(2);
+            hash.AddValue(unknownValue);
+        }
+
+        return hash.ToHashCode();
+    }
 }
 
 file sealed class AnyOtherMetadataConverter : JsonConverter<AnyOtherMetadata>
@@ -50,7 +127,7 @@ file sealed class AnyOtherMetadataConverter : JsonConverter<AnyOtherMetadata>
         {
             return AnyOtherMetadata.ListOfString(listOfStringValue);
         }
-        throw new JsonException($"JSON does not match string or IReadOnlyList<string> schemas: {root.ToString()}");
+        return AnyOtherMetadata.Unknown(root);
     }
 
     public override void Write(Utf8JsonWriter writer, AnyOtherMetadata value, JsonSerializerOptions options)
@@ -62,6 +139,10 @@ file sealed class AnyOtherMetadataConverter : JsonConverter<AnyOtherMetadata>
         else if (value.TryGetListOfString(out var listOfStringValue))
         {
             JsonSerializer.Serialize(writer, listOfStringValue, options);
+        }
+        else if (value.TryGetUnknown(out var unknownValue))
+        {
+            unknownValue.WriteTo(writer);
         }
         else
         {

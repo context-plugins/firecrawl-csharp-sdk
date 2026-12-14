@@ -8,7 +8,7 @@ namespace FirecrawlApi.Models.Enums;
 /// Direction to scroll
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Direction>))]
-public sealed record Direction : OpenStringEnum<Direction>
+public sealed class Direction : OpenStringEnum<Direction>
 {
     private Direction(string value) : base(value)
     {

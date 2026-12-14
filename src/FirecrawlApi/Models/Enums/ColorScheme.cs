@@ -8,7 +8,7 @@ namespace FirecrawlApi.Models.Enums;
 /// The detected color scheme of the page.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<ColorScheme>))]
-public sealed record ColorScheme : OpenStringEnum<ColorScheme>
+public sealed class ColorScheme : OpenStringEnum<ColorScheme>
 {
     private ColorScheme(string value) : base(value)
     {

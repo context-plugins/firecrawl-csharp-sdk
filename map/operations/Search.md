@@ -13,7 +13,7 @@ Accessor: `client.Search` · Source: `src/FirecrawlApi/Api/Search.cs` · 2 opera
   - required: `Body`
 - **Returns**: `SearchResponse`
 - **Error**: `ApiException<SearchAndScrapeError>` — **Case A (typed)**
-- **Error accessors**: `TryGetSearch408Error1(out Search408Error1)` [408] · `TryGetSearch500Error1(out Search500Error1)` [500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetSearch408ErrorSearchAndScrape([NotNullWhen(true)] out Search408ErrorSearchAndScrape? value)` [408] · `TryGetSearch500ErrorSearchAndScrape([NotNullWhen(true)] out Search500ErrorSearchAndScrape? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -21,8 +21,8 @@ Accessor: `client.Search` · Source: `src/FirecrawlApi/Api/Search.cs` · 2 opera
 | `SearchRequest` | `src/FirecrawlApi/Models/SearchRequest.cs` |
 | `SearchResponse` | `src/FirecrawlApi/Models/SearchResponse.cs` |
 | `SearchAndScrapeError` | `src/FirecrawlApi/Errors/SearchAndScrapeError.cs` |
-| `Search408Error1` | `src/FirecrawlApi/Models/Search408Error1.cs` |
-| `Search500Error1` | `src/FirecrawlApi/Models/Search500Error1.cs` |
+| `Search408ErrorSearchAndScrape` | `src/FirecrawlApi/Models/Search408ErrorSearchAndScrape.cs` |
+| `Search500ErrorSearchAndScrape` | `src/FirecrawlApi/Models/Search500ErrorSearchAndScrape.cs` |
 
 ### SubmitSearchFeedback
 
@@ -31,7 +31,7 @@ Accessor: `client.Search` · Source: `src/FirecrawlApi/Api/Search.cs` · 2 opera
   - required: `JobId`, `Body`
 - **Returns**: `FeedbackResponse`
 - **Error**: `ApiException<SubmitSearchFeedbackError>` — **Case A (typed)**
-- **Error accessors**: `TryGetFeedbackErrorResponse(out FeedbackErrorResponse)` [400, 403, 404, 409, 500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetFeedbackErrorResponse([NotNullWhen(true)] out FeedbackErrorResponse? value)` [400, 403, 404, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |

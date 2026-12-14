@@ -11,7 +11,7 @@ public sealed record GetActivityRequest
     /// <summary>
     /// Filter by endpoint
     /// </summary>
-    public Endpoint1? Endpoint { get; init; }
+    public EndpointGetActivity? Endpoint { get; init; }
 
     /// <summary>
     /// Maximum number of results per page

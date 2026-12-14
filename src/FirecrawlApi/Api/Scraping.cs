@@ -30,7 +30,7 @@ public sealed class Scraping
     /// Cancel a batch scrape job
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="BatchScrapeResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CancelBatchScrapeError"/> when the server returns an error response.</exception>
@@ -46,7 +46,7 @@ public sealed class Scraping
             EmptyBody.Instance,
             JsonResponse.Create<BatchScrapeResponse>(),
             CancelBatchScrapeError.Response,
-            [_auth.BearerAuth],
+            _auth.BearerAuth,
             requestOptions,
             cancellationToken);
 
@@ -54,7 +54,7 @@ public sealed class Scraping
     /// Get the errors of a batch scrape job
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CrawlErrorsResponseObj"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetBatchScrapeErrorsError"/> when the server returns an error response.</exception>
@@ -70,7 +70,7 @@ public sealed class Scraping
             EmptyBody.Instance,
             JsonResponse.Create<CrawlErrorsResponseObj>(),
             GetBatchScrapeErrorsError.Response,
-            [_auth.BearerAuth],
+            _auth.BearerAuth,
             requestOptions,
             cancellationToken);
 
@@ -78,7 +78,7 @@ public sealed class Scraping
     /// Get the status of a batch scrape job
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="BatchScrapeStatusResponseObj"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetBatchScrapeStatusError"/> when the server returns an error response.</exception>
@@ -94,7 +94,7 @@ public sealed class Scraping
             EmptyBody.Instance,
             JsonResponse.Create<BatchScrapeStatusResponseObj>(),
             GetBatchScrapeStatusError.Response,
-            [_auth.BearerAuth],
+            _auth.BearerAuth,
             requestOptions,
             cancellationToken);
 
@@ -102,7 +102,7 @@ public sealed class Scraping
     /// Get the status of a scrape job
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ScrapeResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetScrapeStatusError"/> when the server returns an error response.</exception>
@@ -118,7 +118,7 @@ public sealed class Scraping
             EmptyBody.Instance,
             JsonResponse.Create<ScrapeResponse>(),
             GetScrapeStatusError.Response,
-            [_auth.BearerAuth],
+            _auth.BearerAuth,
             requestOptions,
             cancellationToken);
 
@@ -126,7 +126,7 @@ public sealed class Scraping
     /// Interact with the browser session associated with a scrape job
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ScrapeInteractResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="InteractWithScrapeBrowserSessionError"/> when the server returns an error response.</exception>
@@ -142,7 +142,7 @@ public sealed class Scraping
             JsonRequest.Create(request.Body),
             JsonResponse.Create<ScrapeInteractResponse>(),
             InteractWithScrapeBrowserSessionError.Response,
-            [_auth.BearerAuth],
+            _auth.BearerAuth,
             requestOptions,
             cancellationToken);
 
@@ -150,7 +150,7 @@ public sealed class Scraping
     /// Upload and parse a file
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ScrapeResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ParseFileError"/> when the server returns an error response.</exception>
@@ -168,7 +168,7 @@ public sealed class Scraping
                 new MultipartParam("options", request.Options, "application/json")),
             JsonResponse.Create<ScrapeResponse>(),
             ParseFileError.Response,
-            [_auth.BearerAuth],
+            _auth.BearerAuth,
             requestOptions,
             cancellationToken);
 
@@ -176,7 +176,7 @@ public sealed class Scraping
     /// Scrape a single URL and optionally extract information using an LLM
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ScrapeResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ScrapeAndExtractFromUrlError"/> when the server returns an error response.</exception>
@@ -192,7 +192,7 @@ public sealed class Scraping
             JsonRequest.Create(request.Body),
             JsonResponse.Create<ScrapeResponse>(),
             ScrapeAndExtractFromUrlError.Response,
-            [_auth.BearerAuth],
+            _auth.BearerAuth,
             requestOptions,
             cancellationToken);
 
@@ -200,7 +200,7 @@ public sealed class Scraping
     /// Scrape multiple URLs and optionally extract information using an LLM
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="BatchScrapeResponseObj"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ScrapeAndExtractFromUrlsError"/> when the server returns an error response.</exception>
@@ -216,7 +216,7 @@ public sealed class Scraping
             JsonRequest.Create(request.Body),
             JsonResponse.Create<BatchScrapeResponseObj>(),
             ScrapeAndExtractFromUrlsError.Response,
-            [_auth.BearerAuth],
+            _auth.BearerAuth,
             requestOptions,
             cancellationToken);
 
@@ -224,7 +224,7 @@ public sealed class Scraping
     /// Stop the interactive browser session associated with a scrape job
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="SuccessResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="StopInteractiveScrapeBrowserSessionError"/> when the server returns an error response.</exception>
@@ -240,7 +240,7 @@ public sealed class Scraping
             EmptyBody.Instance,
             JsonResponse.Create<SuccessResponse>(),
             StopInteractiveScrapeBrowserSessionError.Response,
-            [_auth.BearerAuth],
+            _auth.BearerAuth,
             requestOptions,
             cancellationToken);
 }

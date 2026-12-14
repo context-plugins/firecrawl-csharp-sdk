@@ -11,7 +11,7 @@ public record TeamThreatProtectionResponse
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("data")]
-    public Data9? Data { get; init; }
+    public DataTeamThreatProtectionResponse? Data { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

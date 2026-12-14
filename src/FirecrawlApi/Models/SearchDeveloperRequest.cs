@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Extensions;
 using FirecrawlApi.Core.Models;
 using FirecrawlApi.Core.Validation.Attributes;
 using FirecrawlApi.Models.Enums;
@@ -11,7 +13,11 @@ public record SearchDeveloperRequest
 {
     [JsonPropertyName("query")]
     [MinLength(1)]
-    public required string Query { get; init; }
+    public required string Query
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("k")]
@@ -21,7 +27,7 @@ public record SearchDeveloperRequest
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("types")]
-    public IReadOnlyList<Types1>? Types { get; init; }
+    public IReadOnlyList<TypesDoc>? Types { get; init; }
 
     /// <summary>
     /// Repository slugs to scope the repository half of the index to. Applies to the <c>issue</c>, <c>pull_request</c>, and <c>readme</c> types only. Sent together with <c>sources</c>, the two halves are combined rather than intersected. Returns 400 when no repository type is in <c>types</c>, reporting that <c>repos</c> cannot match any requested type and that you should add repository types or drop <c>repos</c>.
@@ -43,7 +49,7 @@ public record SearchDeveloperRequest
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("skills")]
-    public Skills1? Skills { get; init; }
+    public SkillsSearchDeveloperRequest? Skills { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("passages")]
@@ -104,4 +110,52 @@ public record SearchDeveloperRequest
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(SearchDeveloperRequest? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Query.ValueEquals(other.Query)
+            && K.ValueEquals(other.K)
+            && Types.ValueEquals(other.Types)
+            && Repos.ValueEquals(other.Repos)
+            && Sources.ValueEquals(other.Sources)
+            && Skills.ValueEquals(other.Skills)
+            && Passages.ValueEquals(other.Passages)
+            && Language.ValueEquals(other.Language)
+            && Topic.ValueEquals(other.Topic)
+            && License.ValueEquals(other.License)
+            && MinStars.ValueEquals(other.MinStars)
+            && MaxStars.ValueEquals(other.MaxStars)
+            && Archived.ValueEquals(other.Archived)
+            && Fork.ValueEquals(other.Fork)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Query);
+        hash.AddValue(K);
+        hash.AddValue(Types);
+        hash.AddValue(Repos);
+        hash.AddValue(Sources);
+        hash.AddValue(Skills);
+        hash.AddValue(Passages);
+        hash.AddValue(Language);
+        hash.AddValue(Topic);
+        hash.AddValue(License);
+        hash.AddValue(MinStars);
+        hash.AddValue(MaxStars);
+        hash.AddValue(Archived);
+        hash.AddValue(Fork);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

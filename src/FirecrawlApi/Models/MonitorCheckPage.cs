@@ -1,5 +1,8 @@
 using System;
+using System.Collections.Generic;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Extensions;
 using FirecrawlApi.Core.Models;
 using FirecrawlApi.Core.Validation;
 using FirecrawlApi.Core.Validation.Attributes;
@@ -24,7 +27,7 @@ public record MonitorCheckPage
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("status")]
-    public Status3? Status { get; init; }
+    public StatusSame? Status { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("previousScrapeId")]
@@ -47,7 +50,11 @@ public record MonitorCheckPage
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("metadata")]
-    public object? Metadata { get; init; }
+    public IReadOnlyDictionary<string, JsonElement>? Metadata
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("judgment")]
@@ -73,4 +80,50 @@ public record MonitorCheckPage
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(MonitorCheckPage? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && TargetId.ValueEquals(other.TargetId)
+            && Url.ValueEquals(other.Url)
+            && Status.ValueEquals(other.Status)
+            && PreviousScrapeId.ValueEquals(other.PreviousScrapeId)
+            && CurrentScrapeId.ValueEquals(other.CurrentScrapeId)
+            && StatusCode.ValueEquals(other.StatusCode)
+            && Error.ValueEquals(other.Error)
+            && Metadata.ValueEquals(other.Metadata)
+            && Judgment.ValueEquals(other.Judgment)
+            && Diff.ValueEquals(other.Diff)
+            && Snapshot.ValueEquals(other.Snapshot)
+            && CreatedAt.ValueEquals(other.CreatedAt)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(TargetId);
+        hash.AddValue(Url);
+        hash.AddValue(Status);
+        hash.AddValue(PreviousScrapeId);
+        hash.AddValue(CurrentScrapeId);
+        hash.AddValue(StatusCode);
+        hash.AddValue(Error);
+        hash.AddValue(Metadata);
+        hash.AddValue(Judgment);
+        hash.AddValue(Diff);
+        hash.AddValue(Snapshot);
+        hash.AddValue(CreatedAt);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

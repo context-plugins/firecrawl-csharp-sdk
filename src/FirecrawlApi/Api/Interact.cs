@@ -30,7 +30,7 @@ public sealed class Interact
     /// Create an interact session
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="InteractResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CreateBrowserSessionError"/> when the server returns an error response.</exception>
@@ -46,7 +46,7 @@ public sealed class Interact
             JsonRequest.Create(request.Body),
             JsonResponse.Create<InteractResponse>(),
             CreateBrowserSessionError.Response,
-            [_auth.BearerAuth],
+            _auth.BearerAuth,
             requestOptions,
             cancellationToken);
 
@@ -54,11 +54,11 @@ public sealed class Interact
     /// Delete an interact session
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="InteractResponse2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="InteractResponseDeleteBrowserSession"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteBrowserSessionError"/> when the server returns an error response.</exception>
-    public Task<InteractResponse2> DeleteBrowserSession(DeleteBrowserSessionRequest request,
+    public Task<InteractResponseDeleteBrowserSession> DeleteBrowserSession(DeleteBrowserSessionRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -68,9 +68,9 @@ public sealed class Interact
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<InteractResponse2>(),
+            JsonResponse.Create<InteractResponseDeleteBrowserSession>(),
             DeleteBrowserSessionError.Response,
-            [_auth.BearerAuth],
+            _auth.BearerAuth,
             requestOptions,
             cancellationToken);
 
@@ -78,7 +78,7 @@ public sealed class Interact
     /// Execute code in an interact session
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="InteractExecuteResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ExecuteBrowserCodeError"/> when the server returns an error response.</exception>
@@ -94,7 +94,7 @@ public sealed class Interact
             JsonRequest.Create(request.Body),
             JsonResponse.Create<InteractExecuteResponse>(),
             ExecuteBrowserCodeError.Response,
-            [_auth.BearerAuth],
+            _auth.BearerAuth,
             requestOptions,
             cancellationToken);
 
@@ -102,11 +102,11 @@ public sealed class Interact
     /// List interact sessions
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="InteractResponse1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="InteractResponseListBrowserSessions"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListBrowserSessionsError"/> when the server returns an error response.</exception>
-    public Task<InteractResponse1> ListBrowserSessions(ListBrowserSessionsRequest request,
+    public Task<InteractResponseListBrowserSessions> ListBrowserSessions(ListBrowserSessionsRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -116,9 +116,9 @@ public sealed class Interact
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<InteractResponse1>(),
+            JsonResponse.Create<InteractResponseListBrowserSessions>(),
             ListBrowserSessionsError.Response,
-            [_auth.BearerAuth],
+            _auth.BearerAuth,
             requestOptions,
             cancellationToken);
 }

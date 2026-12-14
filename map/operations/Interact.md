@@ -13,7 +13,7 @@ Accessor: `client.Interact` · Source: `src/FirecrawlApi/Api/Interact.cs` · 4 o
   - required: `Body`
 - **Returns**: `InteractResponse`
 - **Error**: `ApiException<CreateBrowserSessionError>` — **Case A (typed)**
-- **Error accessors**: `TryGetInteract402Error1(out Interact402Error1)` [402] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetInteract402ErrorModel([NotNullWhen(true)] out Interact402ErrorModel? value)` [402] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -21,23 +21,23 @@ Accessor: `client.Interact` · Source: `src/FirecrawlApi/Api/Interact.cs` · 4 o
 | `InteractRequest` | `src/FirecrawlApi/Models/InteractRequest.cs` |
 | `InteractResponse` | `src/FirecrawlApi/Models/InteractResponse.cs` |
 | `CreateBrowserSessionError` | `src/FirecrawlApi/Errors/CreateBrowserSessionError.cs` |
-| `Interact402Error1` | `src/FirecrawlApi/Models/Interact402Error1.cs` |
+| `Interact402ErrorModel` | `src/FirecrawlApi/Models/Interact402ErrorModel.cs` |
 
 ### DeleteBrowserSession
 
 - **Auth**: `options.BearerAuth`
 - **Signature**: `DeleteBrowserSession(DeleteBrowserSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SessionId`
-- **Returns**: `InteractResponse2`
+- **Returns**: `InteractResponseDeleteBrowserSession`
 - **Error**: `ApiException<DeleteBrowserSessionError>` — **Case A (typed)**
-- **Error accessors**: `TryGetInteract402Error1(out Interact402Error1)` [402] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetInteract402ErrorModel([NotNullWhen(true)] out Interact402ErrorModel? value)` [402] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `DeleteBrowserSessionRequest` | `src/FirecrawlApi/Requests/Interact/DeleteBrowserSessionRequest.cs` |
-| `InteractResponse2` | `src/FirecrawlApi/Models/InteractResponse2.cs` |
+| `InteractResponseDeleteBrowserSession` | `src/FirecrawlApi/Models/InteractResponseDeleteBrowserSession.cs` |
 | `DeleteBrowserSessionError` | `src/FirecrawlApi/Errors/DeleteBrowserSessionError.cs` |
-| `Interact402Error1` | `src/FirecrawlApi/Models/Interact402Error1.cs` |
+| `Interact402ErrorModel` | `src/FirecrawlApi/Models/Interact402ErrorModel.cs` |
 
 ### ExecuteBrowserCode
 
@@ -46,7 +46,7 @@ Accessor: `client.Interact` · Source: `src/FirecrawlApi/Api/Interact.cs` · 4 o
   - required: `SessionId`, `Body`
 - **Returns**: `InteractExecuteResponse`
 - **Error**: `ApiException<ExecuteBrowserCodeError>` — **Case A (typed)**
-- **Error accessors**: `TryGetInteractExecute402Error1(out InteractExecute402Error1)` [402] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetInteractExecute402ErrorExecuteBrowserCode([NotNullWhen(true)] out InteractExecute402ErrorExecuteBrowserCode? value)` [402] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -54,22 +54,22 @@ Accessor: `client.Interact` · Source: `src/FirecrawlApi/Api/Interact.cs` · 4 o
 | `InteractExecuteRequest` | `src/FirecrawlApi/Models/InteractExecuteRequest.cs` |
 | `InteractExecuteResponse` | `src/FirecrawlApi/Models/InteractExecuteResponse.cs` |
 | `ExecuteBrowserCodeError` | `src/FirecrawlApi/Errors/ExecuteBrowserCodeError.cs` |
-| `InteractExecute402Error1` | `src/FirecrawlApi/Models/InteractExecute402Error1.cs` |
+| `InteractExecute402ErrorExecuteBrowserCode` | `src/FirecrawlApi/Models/InteractExecute402ErrorExecuteBrowserCode.cs` |
 
 ### ListBrowserSessions
 
 - **Auth**: `options.BearerAuth`
 - **Signature**: `ListBrowserSessions(ListBrowserSessionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `status` ← `Status`
-- **Returns**: `InteractResponse1`
+- **Returns**: `InteractResponseListBrowserSessions`
 - **Error**: `ApiException<ListBrowserSessionsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetInteract402Error1(out Interact402Error1)` [402] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetInteract402ErrorModel([NotNullWhen(true)] out Interact402ErrorModel? value)` [402] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `ListBrowserSessionsRequest` | `src/FirecrawlApi/Requests/Interact/ListBrowserSessionsRequest.cs` |
-| `Status10` | `src/FirecrawlApi/Models/Enums/Status10.cs` |
-| `InteractResponse1` | `src/FirecrawlApi/Models/InteractResponse1.cs` |
+| `StatusDestroyed` | `src/FirecrawlApi/Models/Enums/StatusDestroyed.cs` |
+| `InteractResponseListBrowserSessions` | `src/FirecrawlApi/Models/InteractResponseListBrowserSessions.cs` |
 | `ListBrowserSessionsError` | `src/FirecrawlApi/Errors/ListBrowserSessionsError.cs` |
-| `Interact402Error1` | `src/FirecrawlApi/Models/Interact402Error1.cs` |
+| `Interact402ErrorModel` | `src/FirecrawlApi/Models/Interact402ErrorModel.cs` |
 

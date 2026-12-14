@@ -11,17 +11,17 @@ Accessor: `client.Crawling` · Source: `src/FirecrawlApi/Api/Crawling.cs` · 6 o
 - **Auth**: `options.BearerAuth`
 - **Signature**: `CancelCrawl(CancelCrawlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `CrawlResponse1`
+- **Returns**: `CrawlResponseCancelCrawl`
 - **Error**: `ApiException<CancelCrawlError>` — **Case A (typed)**
-- **Error accessors**: `TryGetCrawl404Error1(out Crawl404Error1)` [404] · `TryGetCrawl500Error1(out Crawl500Error1)` [500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetCrawl404ErrorCancelCrawl([NotNullWhen(true)] out Crawl404ErrorCancelCrawl? value)` [404] · `TryGetCrawl500ErrorModel([NotNullWhen(true)] out Crawl500ErrorModel? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CancelCrawlRequest` | `src/FirecrawlApi/Requests/Crawling/CancelCrawlRequest.cs` |
-| `CrawlResponse1` | `src/FirecrawlApi/Models/CrawlResponse1.cs` |
+| `CrawlResponseCancelCrawl` | `src/FirecrawlApi/Models/CrawlResponseCancelCrawl.cs` |
 | `CancelCrawlError` | `src/FirecrawlApi/Errors/CancelCrawlError.cs` |
-| `Crawl404Error1` | `src/FirecrawlApi/Models/Crawl404Error1.cs` |
-| `Crawl500Error1` | `src/FirecrawlApi/Models/Crawl500Error1.cs` |
+| `Crawl404ErrorCancelCrawl` | `src/FirecrawlApi/Models/Crawl404ErrorCancelCrawl.cs` |
+| `Crawl500ErrorModel` | `src/FirecrawlApi/Models/Crawl500ErrorModel.cs` |
 
 ### CrawlParamsPreview
 
@@ -30,7 +30,7 @@ Accessor: `client.Crawling` · Source: `src/FirecrawlApi/Api/Crawling.cs` · 6 o
   - required: `Body`
 - **Returns**: `CrawlParamsPreviewResponse`
 - **Error**: `ApiException<CrawlParamsPreviewError>` — **Case A (typed)**
-- **Error accessors**: `TryGetCrawlParamsPreview400Error1(out CrawlParamsPreview400Error1)` [400] · `TryGetCrawlParamsPreview401Error1(out CrawlParamsPreview401Error1)` [401] · `TryGetCrawlParamsPreview500Error1(out CrawlParamsPreview500Error1)` [500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetCrawlParamsPreview400ErrorCrawlParamsPreview([NotNullWhen(true)] out CrawlParamsPreview400ErrorCrawlParamsPreview? value)` [400] · `TryGetCrawlParamsPreview401ErrorCrawlParamsPreview([NotNullWhen(true)] out CrawlParamsPreview401ErrorCrawlParamsPreview? value)` [401] · `TryGetCrawlParamsPreview500ErrorCrawlParamsPreview([NotNullWhen(true)] out CrawlParamsPreview500ErrorCrawlParamsPreview? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -38,9 +38,9 @@ Accessor: `client.Crawling` · Source: `src/FirecrawlApi/Api/Crawling.cs` · 6 o
 | `CrawlParamsPreviewRequest` | `src/FirecrawlApi/Models/CrawlParamsPreviewRequest.cs` |
 | `CrawlParamsPreviewResponse` | `src/FirecrawlApi/Models/CrawlParamsPreviewResponse.cs` |
 | `CrawlParamsPreviewError` | `src/FirecrawlApi/Errors/CrawlParamsPreviewError.cs` |
-| `CrawlParamsPreview400Error1` | `src/FirecrawlApi/Models/CrawlParamsPreview400Error1.cs` |
-| `CrawlParamsPreview401Error1` | `src/FirecrawlApi/Models/CrawlParamsPreview401Error1.cs` |
-| `CrawlParamsPreview500Error1` | `src/FirecrawlApi/Models/CrawlParamsPreview500Error1.cs` |
+| `CrawlParamsPreview400ErrorCrawlParamsPreview` | `src/FirecrawlApi/Models/CrawlParamsPreview400ErrorCrawlParamsPreview.cs` |
+| `CrawlParamsPreview401ErrorCrawlParamsPreview` | `src/FirecrawlApi/Models/CrawlParamsPreview401ErrorCrawlParamsPreview.cs` |
+| `CrawlParamsPreview500ErrorCrawlParamsPreview` | `src/FirecrawlApi/Models/CrawlParamsPreview500ErrorCrawlParamsPreview.cs` |
 
 ### CrawlUrls
 
@@ -49,7 +49,7 @@ Accessor: `client.Crawling` · Source: `src/FirecrawlApi/Api/Crawling.cs` · 6 o
   - required: `Body`
 - **Returns**: `CrawlResponse`
 - **Error**: `ApiException<CrawlUrlsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetCrawl402Error1(out Crawl402Error1)` [402] · `TryGetCrawl429Error1(out Crawl429Error1)` [429] · `TryGetCrawl500Error1(out Crawl500Error1)` [500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetCrawl402ErrorModel([NotNullWhen(true)] out Crawl402ErrorModel? value)` [402] · `TryGetCrawl429ErrorModel([NotNullWhen(true)] out Crawl429ErrorModel? value)` [429] · `TryGetCrawl500ErrorModel([NotNullWhen(true)] out Crawl500ErrorModel? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -57,9 +57,9 @@ Accessor: `client.Crawling` · Source: `src/FirecrawlApi/Api/Crawling.cs` · 6 o
 | `CrawlRequest` | `src/FirecrawlApi/Models/CrawlRequest.cs` |
 | `CrawlResponse` | `src/FirecrawlApi/Models/CrawlResponse.cs` |
 | `CrawlUrlsError` | `src/FirecrawlApi/Errors/CrawlUrlsError.cs` |
-| `Crawl402Error1` | `src/FirecrawlApi/Models/Crawl402Error1.cs` |
-| `Crawl429Error1` | `src/FirecrawlApi/Models/Crawl429Error1.cs` |
-| `Crawl500Error1` | `src/FirecrawlApi/Models/Crawl500Error1.cs` |
+| `Crawl402ErrorModel` | `src/FirecrawlApi/Models/Crawl402ErrorModel.cs` |
+| `Crawl429ErrorModel` | `src/FirecrawlApi/Models/Crawl429ErrorModel.cs` |
+| `Crawl500ErrorModel` | `src/FirecrawlApi/Models/Crawl500ErrorModel.cs` |
 
 ### GetActiveCrawls
 
@@ -67,15 +67,15 @@ Accessor: `client.Crawling` · Source: `src/FirecrawlApi/Api/Crawling.cs` · 6 o
 - **Signature**: `GetActiveCrawls(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CrawlActiveResponse`
 - **Error**: `ApiException<GetActiveCrawlsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetCrawlActive402Error1(out CrawlActive402Error1)` [402] · `TryGetCrawlActive429Error1(out CrawlActive429Error1)` [429] · `TryGetCrawlActive500Error1(out CrawlActive500Error1)` [500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetCrawlActive402ErrorGetActiveCrawls([NotNullWhen(true)] out CrawlActive402ErrorGetActiveCrawls? value)` [402] · `TryGetCrawlActive429ErrorGetActiveCrawls([NotNullWhen(true)] out CrawlActive429ErrorGetActiveCrawls? value)` [429] · `TryGetCrawlActive500ErrorGetActiveCrawls([NotNullWhen(true)] out CrawlActive500ErrorGetActiveCrawls? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `CrawlActiveResponse` | `src/FirecrawlApi/Models/CrawlActiveResponse.cs` |
 | `GetActiveCrawlsError` | `src/FirecrawlApi/Errors/GetActiveCrawlsError.cs` |
-| `CrawlActive402Error1` | `src/FirecrawlApi/Models/CrawlActive402Error1.cs` |
-| `CrawlActive429Error1` | `src/FirecrawlApi/Models/CrawlActive429Error1.cs` |
-| `CrawlActive500Error1` | `src/FirecrawlApi/Models/CrawlActive500Error1.cs` |
+| `CrawlActive402ErrorGetActiveCrawls` | `src/FirecrawlApi/Models/CrawlActive402ErrorGetActiveCrawls.cs` |
+| `CrawlActive429ErrorGetActiveCrawls` | `src/FirecrawlApi/Models/CrawlActive429ErrorGetActiveCrawls.cs` |
+| `CrawlActive500ErrorGetActiveCrawls` | `src/FirecrawlApi/Models/CrawlActive500ErrorGetActiveCrawls.cs` |
 
 ### GetCrawlErrors
 
@@ -84,16 +84,16 @@ Accessor: `client.Crawling` · Source: `src/FirecrawlApi/Api/Crawling.cs` · 6 o
   - required: `Id`
 - **Returns**: `CrawlErrorsResponseObj`
 - **Error**: `ApiException<GetCrawlErrorsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetCrawlErrors402Error1(out CrawlErrors402Error1)` [402] · `TryGetCrawlErrors429Error1(out CrawlErrors429Error1)` [429] · `TryGetCrawlErrors500Error1(out CrawlErrors500Error1)` [500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetCrawlErrors402ErrorGetCrawlErrors([NotNullWhen(true)] out CrawlErrors402ErrorGetCrawlErrors? value)` [402] · `TryGetCrawlErrors429ErrorGetCrawlErrors([NotNullWhen(true)] out CrawlErrors429ErrorGetCrawlErrors? value)` [429] · `TryGetCrawlErrors500ErrorGetCrawlErrors([NotNullWhen(true)] out CrawlErrors500ErrorGetCrawlErrors? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GetCrawlErrorsRequest` | `src/FirecrawlApi/Requests/Crawling/GetCrawlErrorsRequest.cs` |
 | `CrawlErrorsResponseObj` | `src/FirecrawlApi/Models/CrawlErrorsResponseObj.cs` |
 | `GetCrawlErrorsError` | `src/FirecrawlApi/Errors/GetCrawlErrorsError.cs` |
-| `CrawlErrors402Error1` | `src/FirecrawlApi/Models/CrawlErrors402Error1.cs` |
-| `CrawlErrors429Error1` | `src/FirecrawlApi/Models/CrawlErrors429Error1.cs` |
-| `CrawlErrors500Error1` | `src/FirecrawlApi/Models/CrawlErrors500Error1.cs` |
+| `CrawlErrors402ErrorGetCrawlErrors` | `src/FirecrawlApi/Models/CrawlErrors402ErrorGetCrawlErrors.cs` |
+| `CrawlErrors429ErrorGetCrawlErrors` | `src/FirecrawlApi/Models/CrawlErrors429ErrorGetCrawlErrors.cs` |
+| `CrawlErrors500ErrorGetCrawlErrors` | `src/FirecrawlApi/Models/CrawlErrors500ErrorGetCrawlErrors.cs` |
 
 ### GetCrawlStatus
 
@@ -102,14 +102,14 @@ Accessor: `client.Crawling` · Source: `src/FirecrawlApi/Api/Crawling.cs` · 6 o
   - required: `Id`
 - **Returns**: `CrawlStatusResponseObj`
 - **Error**: `ApiException<GetCrawlStatusError>` — **Case A (typed)**
-- **Error accessors**: `TryGetCrawl402Error1(out Crawl402Error1)` [402] · `TryGetCrawl429Error1(out Crawl429Error1)` [429] · `TryGetCrawl500Error1(out Crawl500Error1)` [500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetCrawl402ErrorModel([NotNullWhen(true)] out Crawl402ErrorModel? value)` [402] · `TryGetCrawl429ErrorModel([NotNullWhen(true)] out Crawl429ErrorModel? value)` [429] · `TryGetCrawl500ErrorModel([NotNullWhen(true)] out Crawl500ErrorModel? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GetCrawlStatusRequest` | `src/FirecrawlApi/Requests/Crawling/GetCrawlStatusRequest.cs` |
 | `CrawlStatusResponseObj` | `src/FirecrawlApi/Models/CrawlStatusResponseObj.cs` |
 | `GetCrawlStatusError` | `src/FirecrawlApi/Errors/GetCrawlStatusError.cs` |
-| `Crawl402Error1` | `src/FirecrawlApi/Models/Crawl402Error1.cs` |
-| `Crawl429Error1` | `src/FirecrawlApi/Models/Crawl429Error1.cs` |
-| `Crawl500Error1` | `src/FirecrawlApi/Models/Crawl500Error1.cs` |
+| `Crawl402ErrorModel` | `src/FirecrawlApi/Models/Crawl402ErrorModel.cs` |
+| `Crawl429ErrorModel` | `src/FirecrawlApi/Models/Crawl429ErrorModel.cs` |
+| `Crawl500ErrorModel` | `src/FirecrawlApi/Models/Crawl500ErrorModel.cs` |
 

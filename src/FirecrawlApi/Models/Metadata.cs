@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Extensions;
 using FirecrawlApi.Core.Models;
 using FirecrawlApi.Core.Validation;
 using FirecrawlApi.Core.Validation.Attributes;
@@ -28,7 +30,7 @@ public record Metadata
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("language")]
-    public Language1? Language { get; init; }
+    public LanguageMetadata? Language { get; init; }
 
     /// <summary>
     /// The original URL that was requested. May differ from the page's final URL if redirects occurred.
@@ -118,4 +120,54 @@ public record Metadata
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(Metadata? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Title.ValueEquals(other.Title)
+            && Description.ValueEquals(other.Description)
+            && Language.ValueEquals(other.Language)
+            && SourceUrl.ValueEquals(other.SourceUrl)
+            && Url.ValueEquals(other.Url)
+            && Keywords.ValueEquals(other.Keywords)
+            && OgLocaleAlternate.ValueEquals(other.OgLocaleAlternate)
+            && AnyOtherMetadata.ValueEquals(other.AnyOtherMetadata)
+            && StatusCode.ValueEquals(other.StatusCode)
+            && NumPages.ValueEquals(other.NumPages)
+            && TotalPages.ValueEquals(other.TotalPages)
+            && ContentType.ValueEquals(other.ContentType)
+            && Error.ValueEquals(other.Error)
+            && ConcurrencyLimited.ValueEquals(other.ConcurrencyLimited)
+            && ConcurrencyQueueDurationMs.ValueEquals(other.ConcurrencyQueueDurationMs)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Title);
+        hash.AddValue(Description);
+        hash.AddValue(Language);
+        hash.AddValue(SourceUrl);
+        hash.AddValue(Url);
+        hash.AddValue(Keywords);
+        hash.AddValue(OgLocaleAlternate);
+        hash.AddValue(AnyOtherMetadata);
+        hash.AddValue(StatusCode);
+        hash.AddValue(NumPages);
+        hash.AddValue(TotalPages);
+        hash.AddValue(ContentType);
+        hash.AddValue(Error);
+        hash.AddValue(ConcurrencyLimited);
+        hash.AddValue(ConcurrencyQueueDurationMs);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

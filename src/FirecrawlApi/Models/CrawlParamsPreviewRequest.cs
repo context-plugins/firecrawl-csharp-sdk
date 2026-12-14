@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using FirecrawlApi.Core.Models;
@@ -13,14 +14,22 @@ public record CrawlParamsPreviewRequest
     /// </summary>
     [JsonPropertyName("url")]
     [Format(FormatKind.Uri)]
-    public required string Url { get; init; }
+    public required string Url
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Natural language prompt describing what you want to crawl
     /// </summary>
     [JsonPropertyName("prompt")]
     [MaxLength(10000)]
-    public required string Prompt { get; init; }
+    public required string Prompt
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

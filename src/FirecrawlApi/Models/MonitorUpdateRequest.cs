@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Extensions;
 using FirecrawlApi.Core.Models;
 using FirecrawlApi.Core.Validation.Attributes;
 using FirecrawlApi.Models.AnyOf;
@@ -69,4 +71,42 @@ public record MonitorUpdateRequest
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(MonitorUpdateRequest? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Name.ValueEquals(other.Name)
+            && Schedule.ValueEquals(other.Schedule)
+            && Webhook.ValueEquals(other.Webhook)
+            && Notification.ValueEquals(other.Notification)
+            && Targets.ValueEquals(other.Targets)
+            && RetentionDays.ValueEquals(other.RetentionDays)
+            && Goal.ValueEquals(other.Goal)
+            && JudgeEnabled.ValueEquals(other.JudgeEnabled)
+            && Status.ValueEquals(other.Status)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Name);
+        hash.AddValue(Schedule);
+        hash.AddValue(Webhook);
+        hash.AddValue(Notification);
+        hash.AddValue(Targets);
+        hash.AddValue(RetentionDays);
+        hash.AddValue(Goal);
+        hash.AddValue(JudgeEnabled);
+        hash.AddValue(Status);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

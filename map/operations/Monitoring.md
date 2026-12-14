@@ -13,7 +13,7 @@ Accessor: `client.Monitoring` · Source: `src/FirecrawlApi/Api/Monitoring.cs` ·
   - required: `Body`
 - **Returns**: `MonitorResponse`
 - **Error**: `ApiException<CreateMonitorError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent(out RawError)` [400] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -29,7 +29,7 @@ Accessor: `client.Monitoring` · Source: `src/FirecrawlApi/Api/Monitoring.cs` ·
   - required: `MonitorId`
 - **Returns**: `SuccessResponse`
 - **Error**: `ApiException<DeleteMonitorError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent(out RawError)` [404] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -44,7 +44,7 @@ Accessor: `client.Monitoring` · Source: `src/FirecrawlApi/Api/Monitoring.cs` ·
   - required: `MonitorId`
 - **Returns**: `MonitorResponse`
 - **Error**: `ApiException<GetMonitorError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent(out RawError)` [404] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -60,12 +60,12 @@ Accessor: `client.Monitoring` · Source: `src/FirecrawlApi/Api/Monitoring.cs` ·
 - **Query params (wire ← C#)**: `limit` ← `Limit`, `skip` ← `Skip`, `status` ← `Status`
 - **Returns**: `MonitorCheckDetailResponse`
 - **Error**: `ApiException<GetMonitorCheckError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent(out RawError)` [404] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GetMonitorCheckRequest` | `src/FirecrawlApi/Requests/Monitoring/GetMonitorCheckRequest.cs` |
-| `Status3` | `src/FirecrawlApi/Models/Enums/Status3.cs` |
+| `StatusSame` | `src/FirecrawlApi/Models/Enums/StatusSame.cs` |
 | `MonitorCheckDetailResponse` | `src/FirecrawlApi/Models/MonitorCheckDetailResponse.cs` |
 | `GetMonitorCheckError` | `src/FirecrawlApi/Errors/GetMonitorCheckError.cs` |
 
@@ -81,7 +81,7 @@ Accessor: `client.Monitoring` · Source: `src/FirecrawlApi/Api/Monitoring.cs` ·
 | Type | Source |
 | --- | --- |
 | `ListMonitorChecksRequest` | `src/FirecrawlApi/Requests/Monitoring/ListMonitorChecksRequest.cs` |
-| `Status2` | `src/FirecrawlApi/Models/Enums/Status2.cs` |
+| `StatusQueued` | `src/FirecrawlApi/Models/Enums/StatusQueued.cs` |
 | `MonitorCheckListResponse` | `src/FirecrawlApi/Models/MonitorCheckListResponse.cs` |
 
 ### ListMonitors
@@ -104,7 +104,7 @@ Accessor: `client.Monitoring` · Source: `src/FirecrawlApi/Api/Monitoring.cs` ·
   - required: `MonitorId`
 - **Returns**: `MonitorRunResponse`
 - **Error**: `ApiException<RunMonitorError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent(out RawError)` [409] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -119,7 +119,7 @@ Accessor: `client.Monitoring` · Source: `src/FirecrawlApi/Api/Monitoring.cs` ·
   - required: `MonitorId`, `Body`
 - **Returns**: `MonitorResponse`
 - **Error**: `ApiException<UpdateMonitorError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNoContent(out RawError)` [404] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |

@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using FirecrawlApi.Core.Models;
 using FirecrawlApi.Core.Validation.Attributes;
@@ -11,7 +12,11 @@ public record WaitByDuration
     /// Wait for a specified amount of milliseconds
     /// </summary>
     [JsonPropertyName("type")]
-    public required Type18 Type { get; init; }
+    public required TypeWaitByDuration Type
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Number of milliseconds to wait

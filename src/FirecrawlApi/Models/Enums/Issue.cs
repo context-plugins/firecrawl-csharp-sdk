@@ -5,7 +5,7 @@ using FirecrawlApi.Core.Enum;
 namespace FirecrawlApi.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<Issue>))]
-public sealed record Issue : OpenStringEnum<Issue>
+public sealed class Issue : OpenStringEnum<Issue>
 {
     private Issue(string value) : base(value)
     {

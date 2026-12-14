@@ -30,7 +30,7 @@ public sealed class Search
     /// Search and optionally scrape search results
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="SearchResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SearchAndScrapeError"/> when the server returns an error response.</exception>
@@ -46,7 +46,7 @@ public sealed class Search
             JsonRequest.Create(request.Body),
             JsonResponse.Create<SearchResponse>(),
             SearchAndScrapeError.Response,
-            [_auth.BearerAuth],
+            _auth.BearerAuth,
             requestOptions,
             cancellationToken);
 
@@ -54,7 +54,7 @@ public sealed class Search
     /// Submit feedback for a search job
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FeedbackResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SubmitSearchFeedbackError"/> when the server returns an error response.</exception>
@@ -70,7 +70,7 @@ public sealed class Search
             JsonRequest.Create(request.Body),
             JsonResponse.Create<FeedbackResponse>(),
             SubmitSearchFeedbackError.Response,
-            [_auth.BearerAuth],
+            _auth.BearerAuth,
             requestOptions,
             cancellationToken);
 }

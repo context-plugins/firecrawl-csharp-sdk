@@ -8,7 +8,7 @@ namespace FirecrawlApi.Models.Enums;
 /// Language of the code to execute. Use <c>node</c> for JavaScript or <c>bash</c> for agent-browser CLI commands.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Language>))]
-public sealed record Language : OpenStringEnum<Language>
+public sealed class Language : OpenStringEnum<Language>
 {
     private Language(string value) : base(value)
     {

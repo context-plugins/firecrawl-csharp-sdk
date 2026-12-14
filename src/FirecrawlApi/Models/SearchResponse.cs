@@ -14,7 +14,7 @@ public record SearchResponse
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("data")]
-    public Data8? Data { get; init; }
+    public DataSearchResponse? Data { get; init; }
 
     /// <summary>
     /// Warning message if any issues occurred

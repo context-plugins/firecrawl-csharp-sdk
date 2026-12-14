@@ -31,7 +31,7 @@ public sealed class ResearchApi
     /// Inspect or read a paper
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="SearchResearchPapersResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ResearchGetPaperError"/> when the server returns an error response.</exception>
@@ -47,7 +47,7 @@ public sealed class ResearchApi
             EmptyBody.Instance,
             JsonResponse.Create<SearchResearchPapersResponse>(),
             ResearchGetPaperError.Response,
-            [_auth.BearerAuth],
+            _auth.BearerAuth,
             requestOptions,
             cancellationToken);
 
@@ -55,7 +55,7 @@ public sealed class ResearchApi
     /// Find related papers
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ResearchSimilarPapersResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ResearchRelatedPapersError"/> when the server returns an error response.</exception>
@@ -77,7 +77,7 @@ public sealed class ResearchApi
             EmptyBody.Instance,
             JsonResponse.Create<ResearchSimilarPapersResponse>(),
             ResearchRelatedPapersError.Response,
-            [_auth.BearerAuth],
+            _auth.BearerAuth,
             requestOptions,
             cancellationToken);
 
@@ -85,7 +85,7 @@ public sealed class ResearchApi
     /// Search papers
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ResearchSearchPapersResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ResearchSearchPapersError"/> when the server returns an error response.</exception>
@@ -108,7 +108,7 @@ public sealed class ResearchApi
             EmptyBody.Instance,
             JsonResponse.Create<ResearchSearchPapersResponse>(),
             ResearchSearchPapersError.Response,
-            [_auth.BearerAuth],
+            _auth.BearerAuth,
             requestOptions,
             cancellationToken);
 }

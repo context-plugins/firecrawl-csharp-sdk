@@ -31,7 +31,7 @@ public sealed class Extraction
     /// Extract structured data from pages using LLMs
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ExtractResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ExtractDataError"/> when the server returns an error response.</exception>
@@ -47,7 +47,7 @@ public sealed class Extraction
             JsonRequest.Create(request.Body),
             JsonResponse.Create<ExtractResponse>(),
             ExtractDataError.Response,
-            [_auth.BearerAuth],
+            _auth.BearerAuth,
             requestOptions,
             cancellationToken);
 
@@ -55,7 +55,7 @@ public sealed class Extraction
     /// Get the status of an extract job
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ExtractStatusResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -71,7 +71,7 @@ public sealed class Extraction
             EmptyBody.Instance,
             JsonResponse.Create<ExtractStatusResponse>(),
             RawErrorResponse.Instance,
-            [_auth.BearerAuth],
+            _auth.BearerAuth,
             requestOptions,
             cancellationToken);
 }

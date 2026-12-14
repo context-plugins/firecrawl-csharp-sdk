@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using FirecrawlApi.Core.Models;
 using FirecrawlApi.Core.Validation;
@@ -13,7 +14,11 @@ public record MapRequest
     /// </summary>
     [JsonPropertyName("url")]
     [Format(FormatKind.Uri)]
-    public required string Url { get; init; }
+    public required string Url
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Specify a search query to order the results by relevance. Example: 'blog' will return URLs that contain the word 'blog' in the URL ordered by relevance.
@@ -27,7 +32,7 @@ public record MapRequest
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("sitemap")]
-    public Sitemap2? Sitemap { get; init; } = Sitemap2.Include;
+    public SitemapMapRequest? Sitemap { get; init; } = SitemapMapRequest.Include;
 
     /// <summary>
     /// Include subdomains of the website

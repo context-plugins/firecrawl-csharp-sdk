@@ -5,7 +5,7 @@ using FirecrawlApi.Core.Enum;
 namespace FirecrawlApi.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<Trigger>))]
-public sealed record Trigger : OpenStringEnum<Trigger>
+public sealed class Trigger : OpenStringEnum<Trigger>
 {
     private Trigger(string value) : base(value)
     {

@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Extensions;
 using FirecrawlApi.Core.Models;
 
 namespace FirecrawlApi.Models;
@@ -32,7 +34,11 @@ public record Variant
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("values")]
-    public IReadOnlyDictionary<string, string>? Values { get; init; }
+    public IReadOnlyDictionary<string, string>? Values
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     /// <summary>
     /// The current price of the variant.
@@ -52,15 +58,55 @@ public record Variant
     /// The availability of the variant. Always present on a variant.
     /// </summary>
     [JsonPropertyName("availability")]
-    public required Availability Availability { get; init; }
+    public required Availability Availability
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Variant images.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("images")]
-    public IReadOnlyList<Images3>? Images { get; init; }
+    public IReadOnlyList<ImagesVariant>? Images { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(Variant? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && Sku.ValueEquals(other.Sku)
+            && Title.ValueEquals(other.Title)
+            && Values.ValueEquals(other.Values)
+            && Price.ValueEquals(other.Price)
+            && Sale.ValueEquals(other.Sale)
+            && Availability.ValueEquals(other.Availability)
+            && Images.ValueEquals(other.Images)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(Sku);
+        hash.AddValue(Title);
+        hash.AddValue(Values);
+        hash.AddValue(Price);
+        hash.AddValue(Sale);
+        hash.AddValue(Availability);
+        hash.AddValue(Images);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

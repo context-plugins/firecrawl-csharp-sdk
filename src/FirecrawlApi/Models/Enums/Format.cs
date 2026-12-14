@@ -8,7 +8,7 @@ namespace FirecrawlApi.Models.Enums;
 /// The page size of the resulting PDF
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Format>))]
-public sealed record Format : OpenStringEnum<Format>
+public sealed class Format : OpenStringEnum<Format>
 {
     private Format(string value) : base(value)
     {

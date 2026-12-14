@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Extensions;
 using FirecrawlApi.Core.Models;
 
 namespace FirecrawlApi.Models;
@@ -75,8 +76,48 @@ public record CrawlStatusResponseObj
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("data")]
-    public IReadOnlyList<Data2>? Data { get; init; }
+    public IReadOnlyList<DataWithMarkdown>? Data { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(CrawlStatusResponseObj? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Status.ValueEquals(other.Status)
+            && Total.ValueEquals(other.Total)
+            && Completed.ValueEquals(other.Completed)
+            && CreditsUsed.ValueEquals(other.CreditsUsed)
+            && ExpiresAt.ValueEquals(other.ExpiresAt)
+            && CreatedAt.ValueEquals(other.CreatedAt)
+            && CompletedAt.ValueEquals(other.CompletedAt)
+            && Duration.ValueEquals(other.Duration)
+            && Next.ValueEquals(other.Next)
+            && Data.ValueEquals(other.Data)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Status);
+        hash.AddValue(Total);
+        hash.AddValue(Completed);
+        hash.AddValue(CreditsUsed);
+        hash.AddValue(ExpiresAt);
+        hash.AddValue(CreatedAt);
+        hash.AddValue(CompletedAt);
+        hash.AddValue(Duration);
+        hash.AddValue(Next);
+        hash.AddValue(Data);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

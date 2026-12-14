@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using FirecrawlApi.Core.Models;
 using FirecrawlApi.Models.Enums;
@@ -10,13 +11,21 @@ public record ExecuteJavaScript
     /// Execute JavaScript code on the page
     /// </summary>
     [JsonPropertyName("type")]
-    public required Type26 Type { get; init; }
+    public required TypeExecuteJavaScript Type
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// JavaScript code to execute
     /// </summary>
     [JsonPropertyName("script")]
-    public required string Script { get; init; }
+    public required string Script
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

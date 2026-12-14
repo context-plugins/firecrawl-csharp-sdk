@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Extensions;
 using FirecrawlApi.Core.Models;
 using FirecrawlApi.Core.Validation.Attributes;
 using FirecrawlApi.Models.Enums;
@@ -17,7 +19,7 @@ public record ThreatProtectionOverride
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("mode")]
-    public Mode3? Mode { get; init; }
+    public ModeThreatProtectionOverride? Mode { get; init; }
 
     /// <summary>
     /// Normalized risk score (0–100) at or above which a classifier verdict blocks the URL. Lower is stricter.
@@ -61,4 +63,36 @@ public record ThreatProtectionOverride
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(ThreatProtectionOverride? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Mode.ValueEquals(other.Mode)
+            && RiskScoreThreshold.ValueEquals(other.RiskScoreThreshold)
+            && Blacklist.ValueEquals(other.Blacklist)
+            && Whitelist.ValueEquals(other.Whitelist)
+            && BlockedTlds.ValueEquals(other.BlockedTlds)
+            && FailurePolicy.ValueEquals(other.FailurePolicy)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Mode);
+        hash.AddValue(RiskScoreThreshold);
+        hash.AddValue(Blacklist);
+        hash.AddValue(Whitelist);
+        hash.AddValue(BlockedTlds);
+        hash.AddValue(FailurePolicy);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

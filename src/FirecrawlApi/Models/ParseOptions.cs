@@ -1,5 +1,8 @@
+using System;
 using System.Collections.Generic;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Extensions;
 using FirecrawlApi.Core.Models;
 using FirecrawlApi.Core.Validation.Attributes;
 using FirecrawlApi.Models.AnyOf;
@@ -45,7 +48,11 @@ public record ParseOptions
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("headers")]
-    public object? Headers { get; init; }
+    public IReadOnlyDictionary<string, JsonElement>? Headers
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     /// <summary>
     /// Timeout in milliseconds for the request. Default is 30000 (30 seconds). Maximum is 300000 (300 seconds).
@@ -60,7 +67,7 @@ public record ParseOptions
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("parsers")]
-    public IReadOnlyList<Parser1>? Parsers { get; init; }
+    public IReadOnlyList<ParserParseOptions>? Parsers { get; init; }
 
     /// <summary>
     /// Skip TLS certificate verification when making requests.
@@ -95,7 +102,7 @@ public record ParseOptions
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("proxy")]
-    public Proxy1? Proxy { get; init; }
+    public ProxyParseOptions? Proxy { get; init; }
 
     /// <summary>
     /// Origin identifier for analytics and logging.
@@ -127,4 +134,56 @@ public record ParseOptions
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(ParseOptions? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Formats.ValueEquals(other.Formats)
+            && OnlyMainContent.ValueEquals(other.OnlyMainContent)
+            && IncludeTags.ValueEquals(other.IncludeTags)
+            && ExcludeTags.ValueEquals(other.ExcludeTags)
+            && Headers.ValueEquals(other.Headers)
+            && Timeout.ValueEquals(other.Timeout)
+            && Parsers.ValueEquals(other.Parsers)
+            && SkipTlsVerification.ValueEquals(other.SkipTlsVerification)
+            && RemoveBase64Images.ValueEquals(other.RemoveBase64Images)
+            && BlockAds.ValueEquals(other.BlockAds)
+            && RedactPii.ValueEquals(other.RedactPii)
+            && Proxy.ValueEquals(other.Proxy)
+            && Origin.ValueEquals(other.Origin)
+            && Integration.ValueEquals(other.Integration)
+            && AuditMetadata.ValueEquals(other.AuditMetadata)
+            && ZeroDataRetention.ValueEquals(other.ZeroDataRetention)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Formats);
+        hash.AddValue(OnlyMainContent);
+        hash.AddValue(IncludeTags);
+        hash.AddValue(ExcludeTags);
+        hash.AddValue(Headers);
+        hash.AddValue(Timeout);
+        hash.AddValue(Parsers);
+        hash.AddValue(SkipTlsVerification);
+        hash.AddValue(RemoveBase64Images);
+        hash.AddValue(BlockAds);
+        hash.AddValue(RedactPii);
+        hash.AddValue(Proxy);
+        hash.AddValue(Origin);
+        hash.AddValue(Integration);
+        hash.AddValue(AuditMetadata);
+        hash.AddValue(ZeroDataRetention);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

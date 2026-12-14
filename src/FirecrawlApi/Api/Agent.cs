@@ -31,7 +31,7 @@ public sealed class Agent
     /// Cancel an agent job
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="SuccessResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -47,7 +47,7 @@ public sealed class Agent
             EmptyBody.Instance,
             JsonResponse.Create<SuccessResponse>(),
             RawErrorResponse.Instance,
-            [_auth.BearerAuth],
+            _auth.BearerAuth,
             requestOptions,
             cancellationToken);
 
@@ -55,11 +55,11 @@ public sealed class Agent
     /// Get the status of an agent job
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="AgentResponse1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="AgentResponseGetAgentStatus"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
-    public Task<AgentResponse1> GetAgentStatus(GetAgentStatusRequest request,
+    public Task<AgentResponseGetAgentStatus> GetAgentStatus(GetAgentStatusRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -69,9 +69,9 @@ public sealed class Agent
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<AgentResponse1>(),
+            JsonResponse.Create<AgentResponseGetAgentStatus>(),
             RawErrorResponse.Instance,
-            [_auth.BearerAuth],
+            _auth.BearerAuth,
             requestOptions,
             cancellationToken);
 
@@ -79,7 +79,7 @@ public sealed class Agent
     /// Start an agent task for agentic data extraction
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="AgentResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="StartAgentError"/> when the server returns an error response.</exception>
@@ -95,7 +95,7 @@ public sealed class Agent
             JsonRequest.Create(request.Body),
             JsonResponse.Create<AgentResponse>(),
             StartAgentError.Response,
-            [_auth.BearerAuth],
+            _auth.BearerAuth,
             requestOptions,
             cancellationToken);
 }

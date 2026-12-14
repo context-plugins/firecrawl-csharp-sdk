@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using FirecrawlApi.Core.Models;
 using FirecrawlApi.Models.Enums;
@@ -13,13 +14,21 @@ public record PressAKey
     /// Press a key on the page
     /// </summary>
     [JsonPropertyName("type")]
-    public required Type23 Type { get; init; }
+    public required TypePressAKey Type
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Key to press
     /// </summary>
     [JsonPropertyName("key")]
-    public required string Key { get; init; }
+    public required string Key
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

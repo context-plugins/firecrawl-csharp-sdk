@@ -30,11 +30,11 @@ public sealed class Crawling
     /// Cancel a crawl job
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="CrawlResponse1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="CrawlResponseCancelCrawl"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CancelCrawlError"/> when the server returns an error response.</exception>
-    public Task<CrawlResponse1> CancelCrawl(CancelCrawlRequest request,
+    public Task<CrawlResponseCancelCrawl> CancelCrawl(CancelCrawlRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -44,9 +44,9 @@ public sealed class Crawling
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<CrawlResponse1>(),
+            JsonResponse.Create<CrawlResponseCancelCrawl>(),
             CancelCrawlError.Response,
-            [_auth.BearerAuth],
+            _auth.BearerAuth,
             requestOptions,
             cancellationToken);
 
@@ -54,7 +54,7 @@ public sealed class Crawling
     /// Preview crawl parameters generated from natural language prompt
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CrawlParamsPreviewResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CrawlParamsPreviewError"/> when the server returns an error response.</exception>
@@ -70,7 +70,7 @@ public sealed class Crawling
             JsonRequest.Create(request.Body),
             JsonResponse.Create<CrawlParamsPreviewResponse>(),
             CrawlParamsPreviewError.Response,
-            [_auth.BearerAuth],
+            _auth.BearerAuth,
             requestOptions,
             cancellationToken);
 
@@ -78,7 +78,7 @@ public sealed class Crawling
     /// Crawl multiple URLs based on options
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CrawlResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CrawlUrlsError"/> when the server returns an error response.</exception>
@@ -94,14 +94,14 @@ public sealed class Crawling
             JsonRequest.Create(request.Body),
             JsonResponse.Create<CrawlResponse>(),
             CrawlUrlsError.Response,
-            [_auth.BearerAuth],
+            _auth.BearerAuth,
             requestOptions,
             cancellationToken);
 
     /// <summary>
     /// Get all active crawls for the authenticated team
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CrawlActiveResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetActiveCrawlsError"/> when the server returns an error response.</exception>
@@ -116,7 +116,7 @@ public sealed class Crawling
             EmptyBody.Instance,
             JsonResponse.Create<CrawlActiveResponse>(),
             GetActiveCrawlsError.Response,
-            [_auth.BearerAuth],
+            _auth.BearerAuth,
             requestOptions,
             cancellationToken);
 
@@ -124,7 +124,7 @@ public sealed class Crawling
     /// Get the errors of a crawl job
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CrawlErrorsResponseObj"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetCrawlErrorsError"/> when the server returns an error response.</exception>
@@ -140,7 +140,7 @@ public sealed class Crawling
             EmptyBody.Instance,
             JsonResponse.Create<CrawlErrorsResponseObj>(),
             GetCrawlErrorsError.Response,
-            [_auth.BearerAuth],
+            _auth.BearerAuth,
             requestOptions,
             cancellationToken);
 
@@ -148,7 +148,7 @@ public sealed class Crawling
     /// Get the status of a crawl job
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CrawlStatusResponseObj"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetCrawlStatusError"/> when the server returns an error response.</exception>
@@ -164,7 +164,7 @@ public sealed class Crawling
             EmptyBody.Instance,
             JsonResponse.Create<CrawlStatusResponseObj>(),
             GetCrawlStatusError.Response,
-            [_auth.BearerAuth],
+            _auth.BearerAuth,
             requestOptions,
             cancellationToken);
 }

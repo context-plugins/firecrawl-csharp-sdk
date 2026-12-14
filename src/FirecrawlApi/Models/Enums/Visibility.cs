@@ -8,7 +8,7 @@ namespace FirecrawlApi.Models.Enums;
 /// The visibility of the current page/URL. 'visible' means the URL was discovered through an organic route (links or sitemap), 'hidden' means the URL was discovered through memory from previous crawls.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Visibility>))]
-public sealed record Visibility : OpenStringEnum<Visibility>
+public sealed class Visibility : OpenStringEnum<Visibility>
 {
     private Visibility(string value) : base(value)
     {

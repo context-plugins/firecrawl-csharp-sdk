@@ -1,3 +1,5 @@
+using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using FirecrawlApi.Core.ErrorResponse;
 using FirecrawlApi.Core.Models;
@@ -17,7 +19,22 @@ public sealed class UpdateMonitorError : ApiError
 
     private static UpdateMonitorError AsFallback(RawError value) => new(default, Optional<RawError>.Some(value));
 
-    public bool TryGetNoContent(out RawError value) => _noContentValue.TryGetValue(out value);
+    public bool TryGetNoContent([NotNullWhen(true)] out RawError? value) => _noContentValue.TryGetValue(out value);
+
+    public TResult Match<TResult>(Func<RawError, TResult> onNoContent, Func<RawError, TResult> otherwise) =>
+        this switch
+        {
+            _ when TryGetNoContent(out var noContentValue) => onNoContent(noContentValue),
+            _ when TryGetRawError(out var fallback) => otherwise(fallback),
+            _ => throw new InvalidOperationException($"{nameof(UpdateMonitorError)} holds no value.")
+        };
+
+    public void Match(Action<RawError> onNoContent, Action<RawError> otherwise)
+    {
+        if (TryGetNoContent(out var noContentValue)) onNoContent(noContentValue);
+        else if (TryGetRawError(out var fallback)) otherwise(fallback);
+        else throw new InvalidOperationException($"{nameof(UpdateMonitorError)} holds no value.");
+    }
 
     private static Task<UpdateMonitorError> Create(FailedResponse response) =>
         response.StatusCode switch

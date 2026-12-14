@@ -29,5 +29,5 @@ public sealed record GetMonitorCheckRequest
     [Minimum(0)]
     public int Skip { get; init; } = 0;
 
-    public Status3? Status { get; init; }
+    public StatusSame? Status { get; init; }
 }

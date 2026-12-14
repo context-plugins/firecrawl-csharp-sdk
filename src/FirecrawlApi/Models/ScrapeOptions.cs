@@ -1,5 +1,8 @@
+using System;
 using System.Collections.Generic;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Extensions;
 using FirecrawlApi.Core.Models;
 using FirecrawlApi.Core.Validation.Attributes;
 using FirecrawlApi.Models.AnyOf;
@@ -14,7 +17,7 @@ public record ScrapeOptions
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("formats")]
-    public IReadOnlyList<Format1>? Formats { get; init; }
+    public IReadOnlyList<FormatScrapeOptions>? Formats { get; init; }
 
     /// <summary>
     /// Only return the main content of the page excluding headers, navs, footers, etc. This is a deterministic HTML-level filter applied before markdown is generated; no LLM is involved.
@@ -63,7 +66,11 @@ public record ScrapeOptions
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("headers")]
-    public object? Headers { get; init; }
+    public IReadOnlyDictionary<string, JsonElement>? Headers
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     /// <summary>
     /// Specify a delay in milliseconds before fetching the content, allowing the page sufficient time to load. This waiting time is in addition to Firecrawl's smart wait feature.
@@ -186,4 +193,72 @@ public record ScrapeOptions
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(ScrapeOptions? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Formats.ValueEquals(other.Formats)
+            && OnlyMainContent.ValueEquals(other.OnlyMainContent)
+            && OnlyCleanContent.ValueEquals(other.OnlyCleanContent)
+            && IncludeTags.ValueEquals(other.IncludeTags)
+            && ExcludeTags.ValueEquals(other.ExcludeTags)
+            && MaxAge.ValueEquals(other.MaxAge)
+            && MinAge.ValueEquals(other.MinAge)
+            && Headers.ValueEquals(other.Headers)
+            && WaitFor.ValueEquals(other.WaitFor)
+            && Mobile.ValueEquals(other.Mobile)
+            && SkipTlsVerification.ValueEquals(other.SkipTlsVerification)
+            && Timeout.ValueEquals(other.Timeout)
+            && Parsers.ValueEquals(other.Parsers)
+            && Actions.ValueEquals(other.Actions)
+            && Location.ValueEquals(other.Location)
+            && RemoveBase64Images.ValueEquals(other.RemoveBase64Images)
+            && BlockAds.ValueEquals(other.BlockAds)
+            && Proxy.ValueEquals(other.Proxy)
+            && StoreInCache.ValueEquals(other.StoreInCache)
+            && Lockdown.ValueEquals(other.Lockdown)
+            && RedactPii.ValueEquals(other.RedactPii)
+            && Profile.ValueEquals(other.Profile)
+            && ThreatProtection.ValueEquals(other.ThreatProtection)
+            && AuditMetadata.ValueEquals(other.AuditMetadata)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Formats);
+        hash.AddValue(OnlyMainContent);
+        hash.AddValue(OnlyCleanContent);
+        hash.AddValue(IncludeTags);
+        hash.AddValue(ExcludeTags);
+        hash.AddValue(MaxAge);
+        hash.AddValue(MinAge);
+        hash.AddValue(Headers);
+        hash.AddValue(WaitFor);
+        hash.AddValue(Mobile);
+        hash.AddValue(SkipTlsVerification);
+        hash.AddValue(Timeout);
+        hash.AddValue(Parsers);
+        hash.AddValue(Actions);
+        hash.AddValue(Location);
+        hash.AddValue(RemoveBase64Images);
+        hash.AddValue(BlockAds);
+        hash.AddValue(Proxy);
+        hash.AddValue(StoreInCache);
+        hash.AddValue(Lockdown);
+        hash.AddValue(RedactPii);
+        hash.AddValue(Profile);
+        hash.AddValue(ThreatProtection);
+        hash.AddValue(AuditMetadata);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

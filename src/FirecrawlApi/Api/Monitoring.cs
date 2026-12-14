@@ -31,7 +31,7 @@ public sealed class Monitoring
     /// Create a monitor
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="MonitorResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CreateMonitorError"/> when the server returns an error response.</exception>
@@ -47,7 +47,7 @@ public sealed class Monitoring
             JsonRequest.Create(request.Body),
             JsonResponse.Create<MonitorResponse>(),
             CreateMonitorError.Response,
-            [_auth.BearerAuth],
+            _auth.BearerAuth,
             requestOptions,
             cancellationToken);
 
@@ -55,7 +55,7 @@ public sealed class Monitoring
     /// Delete a monitor
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="SuccessResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteMonitorError"/> when the server returns an error response.</exception>
@@ -71,7 +71,7 @@ public sealed class Monitoring
             EmptyBody.Instance,
             JsonResponse.Create<SuccessResponse>(),
             DeleteMonitorError.Response,
-            [_auth.BearerAuth],
+            _auth.BearerAuth,
             requestOptions,
             cancellationToken);
 
@@ -79,7 +79,7 @@ public sealed class Monitoring
     /// Get a monitor
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="MonitorResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetMonitorError"/> when the server returns an error response.</exception>
@@ -95,7 +95,7 @@ public sealed class Monitoring
             EmptyBody.Instance,
             JsonResponse.Create<MonitorResponse>(),
             GetMonitorError.Response,
-            [_auth.BearerAuth],
+            _auth.BearerAuth,
             requestOptions,
             cancellationToken);
 
@@ -103,7 +103,7 @@ public sealed class Monitoring
     /// Get a monitor check
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="MonitorCheckDetailResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetMonitorCheckError"/> when the server returns an error response.</exception>
@@ -119,7 +119,7 @@ public sealed class Monitoring
             EmptyBody.Instance,
             JsonResponse.Create<MonitorCheckDetailResponse>(),
             GetMonitorCheckError.Response,
-            [_auth.BearerAuth],
+            _auth.BearerAuth,
             requestOptions,
             cancellationToken);
 
@@ -127,7 +127,7 @@ public sealed class Monitoring
     /// List monitor checks
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="MonitorCheckListResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -147,7 +147,7 @@ public sealed class Monitoring
             EmptyBody.Instance,
             JsonResponse.Create<MonitorCheckListResponse>(),
             RawErrorResponse.Instance,
-            [_auth.BearerAuth],
+            _auth.BearerAuth,
             requestOptions,
             cancellationToken);
 
@@ -155,7 +155,7 @@ public sealed class Monitoring
     /// List monitors
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="MonitorListResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -171,7 +171,7 @@ public sealed class Monitoring
             EmptyBody.Instance,
             JsonResponse.Create<MonitorListResponse>(),
             RawErrorResponse.Instance,
-            [_auth.BearerAuth],
+            _auth.BearerAuth,
             requestOptions,
             cancellationToken);
 
@@ -179,7 +179,7 @@ public sealed class Monitoring
     /// Run a monitor
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="MonitorRunResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RunMonitorError"/> when the server returns an error response.</exception>
@@ -195,7 +195,7 @@ public sealed class Monitoring
             EmptyBody.Instance,
             JsonResponse.Create<MonitorRunResponse>(),
             RunMonitorError.Response,
-            [_auth.BearerAuth],
+            _auth.BearerAuth,
             requestOptions,
             cancellationToken);
 
@@ -203,7 +203,7 @@ public sealed class Monitoring
     /// Update a monitor
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="MonitorResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UpdateMonitorError"/> when the server returns an error response.</exception>
@@ -219,7 +219,7 @@ public sealed class Monitoring
             JsonRequest.Create(request.Body),
             JsonResponse.Create<MonitorResponse>(),
             UpdateMonitorError.Response,
-            [_auth.BearerAuth],
+            _auth.BearerAuth,
             requestOptions,
             cancellationToken);
 }

@@ -13,7 +13,7 @@ Accessor: `client.Support` · Source: `src/FirecrawlApi/Api/Support.cs` · 2 ope
   - required: `Body`
 - **Returns**: `SupportAskResponse`
 - **Error**: `ApiException<AskSupportAgentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetSupportProxyErrorResponse(out SupportProxyErrorResponse)` [400, 401, 503, 504] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetSupportProxyErrorResponse([NotNullWhen(true)] out SupportProxyErrorResponse? value)` [400, 401, 503, 504] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -30,7 +30,7 @@ Accessor: `client.Support` · Source: `src/FirecrawlApi/Api/Support.cs` · 2 ope
   - required: `Body`
 - **Returns**: `SupportDocsSearchResponse`
 - **Error**: `ApiException<SearchSupportDocsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetSupportProxyErrorResponse(out SupportProxyErrorResponse)` [400, 401, 503, 504] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetSupportProxyErrorResponse([NotNullWhen(true)] out SupportProxyErrorResponse? value)` [400, 401, 503, 504] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |

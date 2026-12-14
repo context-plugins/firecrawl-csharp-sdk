@@ -11,7 +11,7 @@ public record CrawlParamsPreviewResponse
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("data")]
-    public Data4? Data { get; init; }
+    public DataCrawlParamsPreviewResponse? Data { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

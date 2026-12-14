@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using FirecrawlApi.Core.Models;
 
@@ -12,7 +13,11 @@ public record Sale
     /// The original (pre-discount) price of the variant.
     /// </summary>
     [JsonPropertyName("originalPrice")]
-    public required OriginalPrice OriginalPrice { get; init; }
+    public required OriginalPrice OriginalPrice
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

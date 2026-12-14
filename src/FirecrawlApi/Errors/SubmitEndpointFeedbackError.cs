@@ -1,3 +1,5 @@
+using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using FirecrawlApi.Core.ErrorResponse;
 using FirecrawlApi.Core.Models;
@@ -21,8 +23,26 @@ public sealed class SubmitEndpointFeedbackError : ApiError
     private static SubmitEndpointFeedbackError AsFallback(RawError value) =>
         new(default, Optional<RawError>.Some(value));
 
-    public bool TryGetFeedbackErrorResponse(out FeedbackErrorResponse value) =>
+    public bool TryGetFeedbackErrorResponse([NotNullWhen(true)] out FeedbackErrorResponse? value) =>
         _feedbackErrorResponseValue.TryGetValue(out value);
+
+    public TResult Match<TResult>(Func<FeedbackErrorResponse, TResult> onFeedbackErrorResponse,
+        Func<RawError, TResult> otherwise) =>
+        this switch
+        {
+            _ when TryGetFeedbackErrorResponse(out var feedbackErrorResponseValue) => onFeedbackErrorResponse(
+                feedbackErrorResponseValue),
+            _ when TryGetRawError(out var fallback) => otherwise(fallback),
+            _ => throw new InvalidOperationException($"{nameof(SubmitEndpointFeedbackError)} holds no value.")
+        };
+
+    public void Match(Action<FeedbackErrorResponse> onFeedbackErrorResponse, Action<RawError> otherwise)
+    {
+        if (TryGetFeedbackErrorResponse(out var feedbackErrorResponseValue)) onFeedbackErrorResponse(
+            feedbackErrorResponseValue);
+        else if (TryGetRawError(out var fallback)) otherwise(fallback);
+        else throw new InvalidOperationException($"{nameof(SubmitEndpointFeedbackError)} holds no value.");
+    }
 
     private static Task<SubmitEndpointFeedbackError> Create(FailedResponse response) =>
         response.StatusCode switch

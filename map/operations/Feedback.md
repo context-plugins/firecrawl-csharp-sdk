@@ -13,7 +13,7 @@ Accessor: `client.Feedback` · Source: `src/FirecrawlApi/Api/Feedback.cs` · 2 o
   - required: `Body`
 - **Returns**: `FeedbackResponse`
 - **Error**: `ApiException<SubmitEndpointFeedbackError>` — **Case A (typed)**
-- **Error accessors**: `TryGetFeedbackErrorResponse(out FeedbackErrorResponse)` [400, 403, 404, 409, 500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetFeedbackErrorResponse([NotNullWhen(true)] out FeedbackErrorResponse? value)` [400, 403, 404, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -30,7 +30,7 @@ Accessor: `client.Feedback` · Source: `src/FirecrawlApi/Api/Feedback.cs` · 2 o
   - required: `JobId`, `Body`
 - **Returns**: `FeedbackResponse`
 - **Error**: `ApiException<SubmitSearchFeedbackError>` — **Case A (typed)**
-- **Error accessors**: `TryGetFeedbackErrorResponse(out FeedbackErrorResponse)` [400, 403, 404, 409, 500] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetFeedbackErrorResponse([NotNullWhen(true)] out FeedbackErrorResponse? value)` [400, 403, 404, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |

@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using FirecrawlApi.Core.Extensions;
 using FirecrawlApi.Core.Models;
 using FirecrawlApi.Models.Enums;
 
@@ -18,7 +20,7 @@ public record Data
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("status")]
-    public Status2? Status { get; init; }
+    public StatusQueued? Status { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("trigger")]
@@ -68,7 +70,11 @@ public record Data
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("notificationStatus")]
-    public object? NotificationStatus { get; init; }
+    public IReadOnlyDictionary<string, JsonElement>? NotificationStatus
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("error")]
@@ -95,4 +101,62 @@ public record Data
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(Data? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && MonitorId.ValueEquals(other.MonitorId)
+            && Status.ValueEquals(other.Status)
+            && Trigger.ValueEquals(other.Trigger)
+            && ScheduledFor.ValueEquals(other.ScheduledFor)
+            && StartedAt.ValueEquals(other.StartedAt)
+            && FinishedAt.ValueEquals(other.FinishedAt)
+            && EstimatedCredits.ValueEquals(other.EstimatedCredits)
+            && ReservedCredits.ValueEquals(other.ReservedCredits)
+            && ActualCredits.ValueEquals(other.ActualCredits)
+            && BillingStatus.ValueEquals(other.BillingStatus)
+            && Summary.ValueEquals(other.Summary)
+            && TargetResults.ValueEquals(other.TargetResults)
+            && NotificationStatus.ValueEquals(other.NotificationStatus)
+            && Error.ValueEquals(other.Error)
+            && CreatedAt.ValueEquals(other.CreatedAt)
+            && UpdatedAt.ValueEquals(other.UpdatedAt)
+            && Pages.ValueEquals(other.Pages)
+            && Next.ValueEquals(other.Next)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(MonitorId);
+        hash.AddValue(Status);
+        hash.AddValue(Trigger);
+        hash.AddValue(ScheduledFor);
+        hash.AddValue(StartedAt);
+        hash.AddValue(FinishedAt);
+        hash.AddValue(EstimatedCredits);
+        hash.AddValue(ReservedCredits);
+        hash.AddValue(ActualCredits);
+        hash.AddValue(BillingStatus);
+        hash.AddValue(Summary);
+        hash.AddValue(TargetResults);
+        hash.AddValue(NotificationStatus);
+        hash.AddValue(Error);
+        hash.AddValue(CreatedAt);
+        hash.AddValue(UpdatedAt);
+        hash.AddValue(Pages);
+        hash.AddValue(Next);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

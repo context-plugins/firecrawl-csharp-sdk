@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using FirecrawlApi.Core.Models;
 using FirecrawlApi.Models.Enums;
@@ -10,7 +11,11 @@ public record Scroll
     /// Scroll the page or a specific element
     /// </summary>
     [JsonPropertyName("type")]
-    public required Type24 Type { get; init; }
+    public required TypeScroll Type
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Direction to scroll
