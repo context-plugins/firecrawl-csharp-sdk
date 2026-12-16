@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -46,6 +46,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Account.GetActivityAsResult(new GetActivityRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TeamActivityResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -64,6 +85,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[TeamActivityResponse](src/FirecrawlApi/Models/TeamActivityResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[RawError](src/FirecrawlApi/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TeamActivityResponse, RawError&gt;&gt; GetActivityAsResult(GetActivityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -106,6 +129,30 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Agent.CancelAgentAsResult(new CancelAgentRequest
+{
+    JobId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SuccessResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -124,6 +171,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[SuccessResponse](src/FirecrawlApi/Models/SuccessResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[RawError](src/FirecrawlApi/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SuccessResponse, RawError&gt;&gt; CancelAgentAsResult(CancelAgentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -162,6 +211,30 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Agent.GetAgentStatusAsResult(new GetAgentStatusRequest
+{
+    JobId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AgentResponseGetAgentStatus
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -180,6 +253,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[AgentResponseGetAgentStatus](src/FirecrawlApi/Models/AgentResponseGetAgentStatus.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[RawError](src/FirecrawlApi/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AgentResponseGetAgentStatus, RawError&gt;&gt; GetAgentStatusAsResult(GetAgentStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -221,6 +296,33 @@ catch (ApiException<StartAgentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Agent.StartAgentAsResult(new StartAgentRequest
+{
+    Body = new AgentRequest { Prompt = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AgentResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAgent402ErrorStartAgent(out var payload))
+    {
+        // TODO: Handle 'payload' of type Agent402ErrorStartAgent
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -239,6 +341,8 @@ catch (ApiException<StartAgentError> ex)
 **OnSuccess**: <code>[AgentResponse](src/FirecrawlApi/Models/AgentResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[StartAgentError](src/FirecrawlApi/Errors/StartAgentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AgentResponse, StartAgentError&gt;&gt; StartAgentAsResult(StartAgentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -281,6 +385,30 @@ catch (ApiException<GetCreditUsageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Billing.GetCreditUsageAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TeamCreditUsageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetTeamCreditUsage404ErrorGetCreditUsage(out var payload))
+    {
+        // TODO: Handle 'payload' of type TeamCreditUsage404ErrorGetCreditUsage
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -289,6 +417,8 @@ catch (ApiException<GetCreditUsageError> ex)
 **OnSuccess**: <code>[TeamCreditUsageResponse](src/FirecrawlApi/Models/TeamCreditUsageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[GetCreditUsageError](src/FirecrawlApi/Errors/GetCreditUsageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TeamCreditUsageResponse, GetCreditUsageError&gt;&gt; GetCreditUsageAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -327,6 +457,30 @@ catch (ApiException<GetHistoricalCreditUsageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Billing.GetHistoricalCreditUsageAsResult(new GetHistoricalCreditUsageRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TeamCreditUsageHistoricalResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetTeamCreditUsageHistorical500ErrorGetHistoricalCreditUsage(out var payload))
+    {
+        // TODO: Handle 'payload' of type TeamCreditUsageHistorical500ErrorGetHistoricalCreditUsage
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -345,6 +499,8 @@ catch (ApiException<GetHistoricalCreditUsageError> ex)
 **OnSuccess**: <code>[TeamCreditUsageHistoricalResponse](src/FirecrawlApi/Models/TeamCreditUsageHistoricalResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[GetHistoricalCreditUsageError](src/FirecrawlApi/Errors/GetHistoricalCreditUsageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TeamCreditUsageHistoricalResponse, GetHistoricalCreditUsageError&gt;&gt; GetHistoricalCreditUsageAsResult(GetHistoricalCreditUsageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -383,6 +539,30 @@ catch (ApiException<GetHistoricalTokenUsageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Billing.GetHistoricalTokenUsageAsResult(new GetHistoricalTokenUsageRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TeamTokenUsageHistoricalResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetTeamTokenUsageHistorical500ErrorGetHistoricalTokenUsage(out var payload))
+    {
+        // TODO: Handle 'payload' of type TeamTokenUsageHistorical500ErrorGetHistoricalTokenUsage
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -401,6 +581,8 @@ catch (ApiException<GetHistoricalTokenUsageError> ex)
 **OnSuccess**: <code>[TeamTokenUsageHistoricalResponse](src/FirecrawlApi/Models/TeamTokenUsageHistoricalResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[GetHistoricalTokenUsageError](src/FirecrawlApi/Errors/GetHistoricalTokenUsageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TeamTokenUsageHistoricalResponse, GetHistoricalTokenUsageError&gt;&gt; GetHistoricalTokenUsageAsResult(GetHistoricalTokenUsageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -439,6 +621,30 @@ catch (ApiException<GetTokenUsageError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Billing.GetTokenUsageAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TeamTokenUsageResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetTeamTokenUsage404ErrorGetTokenUsage(out var payload))
+    {
+        // TODO: Handle 'payload' of type TeamTokenUsage404ErrorGetTokenUsage
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -447,6 +653,8 @@ catch (ApiException<GetTokenUsageError> ex)
 **OnSuccess**: <code>[TeamTokenUsageResponse](src/FirecrawlApi/Models/TeamTokenUsageResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[GetTokenUsageError](src/FirecrawlApi/Errors/GetTokenUsageError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TeamTokenUsageResponse, GetTokenUsageError&gt;&gt; GetTokenUsageAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -492,6 +700,33 @@ catch (ApiException<CancelCrawlError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Crawling.CancelCrawlAsResult(new CancelCrawlRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CrawlResponseCancelCrawl
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetCrawl404ErrorCancelCrawl(out var payload))
+    {
+        // TODO: Handle 'payload' of type Crawl404ErrorCancelCrawl
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -510,6 +745,8 @@ catch (ApiException<CancelCrawlError> ex)
 **OnSuccess**: <code>[CrawlResponseCancelCrawl](src/FirecrawlApi/Models/CrawlResponseCancelCrawl.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[CancelCrawlError](src/FirecrawlApi/Errors/CancelCrawlError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CrawlResponseCancelCrawl, CancelCrawlError&gt;&gt; CancelCrawlAsResult(CancelCrawlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -551,6 +788,33 @@ catch (ApiException<CrawlParamsPreviewError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Crawling.CrawlParamsPreviewAsResult(new CrawlParamsPreviewOperationRequest
+{
+    Body = new CrawlParamsPreviewRequest { Url = "https://example.com", Prompt = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CrawlParamsPreviewResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetCrawlParamsPreview400ErrorCrawlParamsPreview(out var payload))
+    {
+        // TODO: Handle 'payload' of type CrawlParamsPreview400ErrorCrawlParamsPreview
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -569,6 +833,8 @@ catch (ApiException<CrawlParamsPreviewError> ex)
 **OnSuccess**: <code>[CrawlParamsPreviewResponse](src/FirecrawlApi/Models/CrawlParamsPreviewResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[CrawlParamsPreviewError](src/FirecrawlApi/Errors/CrawlParamsPreviewError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CrawlParamsPreviewResponse, CrawlParamsPreviewError&gt;&gt; CrawlParamsPreviewAsResult(CrawlParamsPreviewOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -610,6 +876,33 @@ catch (ApiException<CrawlUrlsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Crawling.CrawlUrlsAsResult(new CrawlUrlsRequest
+{
+    Body = new CrawlRequest { Url = "https://example.com" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CrawlResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetCrawl402ErrorModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type Crawl402ErrorModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -628,6 +921,8 @@ catch (ApiException<CrawlUrlsError> ex)
 **OnSuccess**: <code>[CrawlResponse](src/FirecrawlApi/Models/CrawlResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[CrawlUrlsError](src/FirecrawlApi/Errors/CrawlUrlsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CrawlResponse, CrawlUrlsError&gt;&gt; CrawlUrlsAsResult(CrawlUrlsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -666,6 +961,30 @@ catch (ApiException<GetActiveCrawlsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Crawling.GetActiveCrawlsAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CrawlActiveResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetCrawlActive402ErrorGetActiveCrawls(out var payload))
+    {
+        // TODO: Handle 'payload' of type CrawlActive402ErrorGetActiveCrawls
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -674,6 +993,8 @@ catch (ApiException<GetActiveCrawlsError> ex)
 **OnSuccess**: <code>[CrawlActiveResponse](src/FirecrawlApi/Models/CrawlActiveResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[GetActiveCrawlsError](src/FirecrawlApi/Errors/GetActiveCrawlsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CrawlActiveResponse, GetActiveCrawlsError&gt;&gt; GetActiveCrawlsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -715,6 +1036,33 @@ catch (ApiException<GetCrawlErrorsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Crawling.GetCrawlErrorsAsResult(new GetCrawlErrorsRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CrawlErrorsResponseObj
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetCrawlErrors402ErrorGetCrawlErrors(out var payload))
+    {
+        // TODO: Handle 'payload' of type CrawlErrors402ErrorGetCrawlErrors
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -733,6 +1081,8 @@ catch (ApiException<GetCrawlErrorsError> ex)
 **OnSuccess**: <code>[CrawlErrorsResponseObj](src/FirecrawlApi/Models/CrawlErrorsResponseObj.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[GetCrawlErrorsError](src/FirecrawlApi/Errors/GetCrawlErrorsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CrawlErrorsResponseObj, GetCrawlErrorsError&gt;&gt; GetCrawlErrorsAsResult(GetCrawlErrorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -774,6 +1124,33 @@ catch (ApiException<GetCrawlStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Crawling.GetCrawlStatusAsResult(new GetCrawlStatusRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CrawlStatusResponseObj
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetCrawl402ErrorModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type Crawl402ErrorModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -792,6 +1169,8 @@ catch (ApiException<GetCrawlStatusError> ex)
 **OnSuccess**: <code>[CrawlStatusResponseObj](src/FirecrawlApi/Models/CrawlStatusResponseObj.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[GetCrawlStatusError](src/FirecrawlApi/Errors/GetCrawlStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CrawlStatusResponseObj, GetCrawlStatusError&gt;&gt; GetCrawlStatusAsResult(GetCrawlStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -840,6 +1219,36 @@ catch (ApiException<DeveloperSearchError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Developer.DeveloperSearchAsResult(new DeveloperSearchRequest
+{
+    Query = "some example string",
+    Language = "Rust",
+    Topic = "async",
+    License = "MIT",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeveloperSearchResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -858,6 +1267,8 @@ catch (ApiException<DeveloperSearchError> ex)
 **OnSuccess**: <code>[DeveloperSearchResponse](src/FirecrawlApi/Models/DeveloperSearchResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[DeveloperSearchError](src/FirecrawlApi/Errors/DeveloperSearchError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeveloperSearchResponse, DeveloperSearchError&gt;&gt; DeveloperSearchAsResult(DeveloperSearchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -904,6 +1315,38 @@ catch (ApiException<DeveloperSearchPostError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Developer.DeveloperSearchPostAsResult(new DeveloperSearchPostRequest
+{
+    Body = new SearchDeveloperRequest
+    {
+        Query = "how do I configure retries",
+        K = 10,
+        Types = [TypesDoc.Issue, TypesDoc.PullRequest],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeveloperSearchResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -922,6 +1365,8 @@ catch (ApiException<DeveloperSearchPostError> ex)
 **OnSuccess**: <code>[DeveloperSearchResponse](src/FirecrawlApi/Models/DeveloperSearchResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[DeveloperSearchPostError](src/FirecrawlApi/Errors/DeveloperSearchPostError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeveloperSearchResponse, DeveloperSearchPostError&gt;&gt; DeveloperSearchPostAsResult(DeveloperSearchPostRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -967,6 +1412,33 @@ catch (ApiException<ExtractDataError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Extraction.ExtractDataAsResult(new ExtractDataRequest
+{
+    Body = new ExtractRequest { Urls = ["https://example.com"] },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ExtractResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetExtract400ErrorExtractData(out var payload))
+    {
+        // TODO: Handle 'payload' of type Extract400ErrorExtractData
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -985,6 +1457,8 @@ catch (ApiException<ExtractDataError> ex)
 **OnSuccess**: <code>[ExtractResponse](src/FirecrawlApi/Models/ExtractResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[ExtractDataError](src/FirecrawlApi/Errors/ExtractDataError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ExtractResponse, ExtractDataError&gt;&gt; ExtractDataAsResult(ExtractDataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1023,6 +1497,30 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Extraction.GetExtractStatusAsResult(new GetExtractStatusRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ExtractStatusResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1041,6 +1539,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ExtractStatusResponse](src/FirecrawlApi/Models/ExtractStatusResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[RawError](src/FirecrawlApi/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ExtractStatusResponse, RawError&gt;&gt; GetExtractStatusAsResult(GetExtractStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1091,6 +1591,38 @@ catch (ApiException<SubmitEndpointFeedbackError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Feedback.SubmitEndpointFeedbackAsResult(new SubmitEndpointFeedbackRequest
+{
+    Body = new EndpointFeedbackRequest
+    {
+        Rating = Rating.Good,
+        Endpoint = Endpoint.Search,
+        JobId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FeedbackResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFeedbackErrorResponse(out var payload))
+    {
+        // TODO: Handle 'payload' of type FeedbackErrorResponse
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1109,6 +1641,8 @@ catch (ApiException<SubmitEndpointFeedbackError> ex)
 **OnSuccess**: <code>[FeedbackResponse](src/FirecrawlApi/Models/FeedbackResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[SubmitEndpointFeedbackError](src/FirecrawlApi/Errors/SubmitEndpointFeedbackError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FeedbackResponse, SubmitEndpointFeedbackError&gt;&gt; SubmitEndpointFeedbackAsResult(SubmitEndpointFeedbackRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1151,6 +1685,34 @@ catch (ApiException<SubmitSearchFeedbackError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Feedback.SubmitSearchFeedbackAsResult(new SubmitSearchFeedbackRequest
+{
+    JobId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    Body = new SearchFeedbackRequest { Rating = Rating.Good },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FeedbackResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFeedbackErrorResponse(out var payload))
+    {
+        // TODO: Handle 'payload' of type FeedbackErrorResponse
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1169,6 +1731,8 @@ catch (ApiException<SubmitSearchFeedbackError> ex)
 **OnSuccess**: <code>[FeedbackResponse](src/FirecrawlApi/Models/FeedbackResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[SubmitSearchFeedbackError](src/FirecrawlApi/Errors/SubmitSearchFeedbackError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FeedbackResponse, SubmitSearchFeedbackError&gt;&gt; SubmitSearchFeedbackAsResult(SubmitSearchFeedbackRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1214,6 +1778,33 @@ catch (ApiException<CreateBrowserSessionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Interact.CreateBrowserSessionAsResult(new CreateBrowserSessionRequest
+{
+    Body = new InteractRequest(),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type InteractResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInteract402ErrorModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type Interact402ErrorModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1232,6 +1823,8 @@ catch (ApiException<CreateBrowserSessionError> ex)
 **OnSuccess**: <code>[InteractResponse](src/FirecrawlApi/Models/InteractResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[CreateBrowserSessionError](src/FirecrawlApi/Errors/CreateBrowserSessionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;InteractResponse, CreateBrowserSessionError&gt;&gt; CreateBrowserSessionAsResult(CreateBrowserSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1273,6 +1866,33 @@ catch (ApiException<DeleteBrowserSessionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Interact.DeleteBrowserSessionAsResult(new DeleteBrowserSessionRequest
+{
+    SessionId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type InteractResponseDeleteBrowserSession
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInteract402ErrorModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type Interact402ErrorModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1291,6 +1911,8 @@ catch (ApiException<DeleteBrowserSessionError> ex)
 **OnSuccess**: <code>[InteractResponseDeleteBrowserSession](src/FirecrawlApi/Models/InteractResponseDeleteBrowserSession.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[DeleteBrowserSessionError](src/FirecrawlApi/Errors/DeleteBrowserSessionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;InteractResponseDeleteBrowserSession, DeleteBrowserSessionError&gt;&gt; DeleteBrowserSessionAsResult(DeleteBrowserSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1333,6 +1955,34 @@ catch (ApiException<ExecuteBrowserCodeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Interact.ExecuteBrowserCodeAsResult(new ExecuteBrowserCodeRequest
+{
+    SessionId = "some example string",
+    Body = new InteractExecuteRequest { Code = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type InteractExecuteResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInteractExecute402ErrorExecuteBrowserCode(out var payload))
+    {
+        // TODO: Handle 'payload' of type InteractExecute402ErrorExecuteBrowserCode
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1351,6 +2001,8 @@ catch (ApiException<ExecuteBrowserCodeError> ex)
 **OnSuccess**: <code>[InteractExecuteResponse](src/FirecrawlApi/Models/InteractExecuteResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[ExecuteBrowserCodeError](src/FirecrawlApi/Errors/ExecuteBrowserCodeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;InteractExecuteResponse, ExecuteBrowserCodeError&gt;&gt; ExecuteBrowserCodeAsResult(ExecuteBrowserCodeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1389,6 +2041,30 @@ catch (ApiException<ListBrowserSessionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Interact.ListBrowserSessionsAsResult(new ListBrowserSessionsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type InteractResponseListBrowserSessions
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInteract402ErrorModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type Interact402ErrorModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1407,6 +2083,8 @@ catch (ApiException<ListBrowserSessionsError> ex)
 **OnSuccess**: <code>[InteractResponseListBrowserSessions](src/FirecrawlApi/Models/InteractResponseListBrowserSessions.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[ListBrowserSessionsError](src/FirecrawlApi/Errors/ListBrowserSessionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;InteractResponseListBrowserSessions, ListBrowserSessionsError&gt;&gt; ListBrowserSessionsAsResult(ListBrowserSessionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1452,6 +2130,33 @@ catch (ApiException<MapUrlsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Mapping.MapUrlsAsResult(new MapUrlsRequest
+{
+    Body = new MapRequest { Url = "https://example.com" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type MapResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetMap402ErrorMapUrls(out var payload))
+    {
+        // TODO: Handle 'payload' of type Map402ErrorMapUrls
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1470,6 +2175,8 @@ catch (ApiException<MapUrlsError> ex)
 **OnSuccess**: <code>[MapResponse](src/FirecrawlApi/Models/MapResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[MapUrlsError](src/FirecrawlApi/Errors/MapUrlsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;MapResponse, MapUrlsError&gt;&gt; MapUrlsAsResult(MapUrlsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1509,6 +2216,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Miscellaneous.GetQueueStatusAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TeamQueueStatusResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -1517,6 +2245,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[TeamQueueStatusResponse](src/FirecrawlApi/Models/TeamQueueStatusResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[RawError](src/FirecrawlApi/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TeamQueueStatusResponse, RawError&gt;&gt; GetQueueStatusAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1572,6 +2302,43 @@ catch (ApiException<CreateMonitorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Monitoring.CreateMonitorAsResult(new CreateMonitorRequest
+{
+    Body = new MonitorCreateRequest
+    {
+        Name = "Blog monitor",
+        Schedule = new MonitorSchedule { Text = "every 30 minutes", Timezone = "UTC" },
+        Notification = new MonitorNotification
+        {
+            Email = new Email { Enabled = true, Recipients = ["alerts@example.com"], IncludeDiffs = true },
+        },
+        Targets = [new ScrapeTarget { Type = TypeEnum.Scrape, Urls = ["https://example.com/blog"] }],
+        Goal = "Notify me when a new blog post is published or the headline changes",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type MonitorResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1590,6 +2357,8 @@ catch (ApiException<CreateMonitorError> ex)
 **OnSuccess**: <code>[MonitorResponse](src/FirecrawlApi/Models/MonitorResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[CreateMonitorError](src/FirecrawlApi/Errors/CreateMonitorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;MonitorResponse, CreateMonitorError&gt;&gt; CreateMonitorAsResult(CreateMonitorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1631,6 +2400,33 @@ catch (ApiException<DeleteMonitorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Monitoring.DeleteMonitorAsResult(new DeleteMonitorRequest
+{
+    MonitorId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SuccessResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1649,6 +2445,8 @@ catch (ApiException<DeleteMonitorError> ex)
 **OnSuccess**: <code>[SuccessResponse](src/FirecrawlApi/Models/SuccessResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[DeleteMonitorError](src/FirecrawlApi/Errors/DeleteMonitorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SuccessResponse, DeleteMonitorError&gt;&gt; DeleteMonitorAsResult(DeleteMonitorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1690,6 +2488,33 @@ catch (ApiException<GetMonitorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Monitoring.GetMonitorAsResult(new GetMonitorRequest
+{
+    MonitorId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type MonitorResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1708,6 +2533,8 @@ catch (ApiException<GetMonitorError> ex)
 **OnSuccess**: <code>[MonitorResponse](src/FirecrawlApi/Models/MonitorResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[GetMonitorError](src/FirecrawlApi/Errors/GetMonitorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;MonitorResponse, GetMonitorError&gt;&gt; GetMonitorAsResult(GetMonitorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1750,6 +2577,34 @@ catch (ApiException<GetMonitorCheckError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Monitoring.GetMonitorCheckAsResult(new GetMonitorCheckRequest
+{
+    MonitorId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    CheckId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type MonitorCheckDetailResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1768,6 +2623,8 @@ catch (ApiException<GetMonitorCheckError> ex)
 **OnSuccess**: <code>[MonitorCheckDetailResponse](src/FirecrawlApi/Models/MonitorCheckDetailResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[GetMonitorCheckError](src/FirecrawlApi/Errors/GetMonitorCheckError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;MonitorCheckDetailResponse, GetMonitorCheckError&gt;&gt; GetMonitorCheckAsResult(GetMonitorCheckRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1806,6 +2663,30 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Monitoring.ListMonitorChecksAsResult(new ListMonitorChecksRequest
+{
+    MonitorId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type MonitorCheckListResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1824,6 +2705,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[MonitorCheckListResponse](src/FirecrawlApi/Models/MonitorCheckListResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[RawError](src/FirecrawlApi/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;MonitorCheckListResponse, RawError&gt;&gt; ListMonitorChecksAsResult(ListMonitorChecksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1859,6 +2742,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Monitoring.ListMonitorsAsResult(new ListMonitorsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type MonitorListResponse
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1877,6 +2781,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[MonitorListResponse](src/FirecrawlApi/Models/MonitorListResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[RawError](src/FirecrawlApi/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;MonitorListResponse, RawError&gt;&gt; ListMonitorsAsResult(ListMonitorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1918,6 +2824,33 @@ catch (ApiException<RunMonitorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Monitoring.RunMonitorAsResult(new RunMonitorRequest
+{
+    MonitorId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type MonitorRunResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1936,6 +2869,8 @@ catch (ApiException<RunMonitorError> ex)
 **OnSuccess**: <code>[MonitorRunResponse](src/FirecrawlApi/Models/MonitorRunResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[RunMonitorError](src/FirecrawlApi/Errors/RunMonitorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;MonitorRunResponse, RunMonitorError&gt;&gt; RunMonitorAsResult(RunMonitorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1982,6 +2917,38 @@ catch (ApiException<UpdateMonitorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Monitoring.UpdateMonitorAsResult(new UpdateMonitorRequest
+{
+    MonitorId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    Body = new MonitorUpdateRequest
+    {
+        Schedule = new MonitorSchedule { Text = "every 15 minutes starting at :07" },
+        Status = Status.Active,
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type MonitorResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2000,6 +2967,8 @@ catch (ApiException<UpdateMonitorError> ex)
 **OnSuccess**: <code>[MonitorResponse](src/FirecrawlApi/Models/MonitorResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[UpdateMonitorError](src/FirecrawlApi/Errors/UpdateMonitorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;MonitorResponse, UpdateMonitorError&gt;&gt; UpdateMonitorAsResult(UpdateMonitorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2045,6 +3014,33 @@ catch (ApiException<ResearchGetPaperError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ResearchApi.ResearchGetPaperAsResult(new ResearchGetPaperRequest
+{
+    Id = "2014215642691656232",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SearchResearchPapersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2063,6 +3059,8 @@ catch (ApiException<ResearchGetPaperError> ex)
 **OnSuccess**: <code>[SearchResearchPapersResponse](src/FirecrawlApi/Models/AnyOf/SearchResearchPapersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[ResearchGetPaperError](src/FirecrawlApi/Errors/ResearchGetPaperError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SearchResearchPapersResponse, ResearchGetPaperError&gt;&gt; ResearchGetPaperAsResult(ResearchGetPaperRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2105,6 +3103,34 @@ catch (ApiException<ResearchRelatedPapersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ResearchApi.ResearchRelatedPapersAsResult(new ResearchRelatedPapersRequest
+{
+    Id = "2014215642691656232",
+    Intent = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ResearchSimilarPapersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2123,6 +3149,8 @@ catch (ApiException<ResearchRelatedPapersError> ex)
 **OnSuccess**: <code>[ResearchSimilarPapersResponse](src/FirecrawlApi/Models/ResearchSimilarPapersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[ResearchRelatedPapersError](src/FirecrawlApi/Errors/ResearchRelatedPapersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ResearchSimilarPapersResponse, ResearchRelatedPapersError&gt;&gt; ResearchRelatedPapersAsResult(ResearchRelatedPapersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2164,6 +3192,33 @@ catch (ApiException<ResearchSearchPapersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ResearchApi.ResearchSearchPapersAsResult(new ResearchSearchPapersRequest
+{
+    Query = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ResearchSearchPapersResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2182,6 +3237,8 @@ catch (ApiException<ResearchSearchPapersError> ex)
 **OnSuccess**: <code>[ResearchSearchPapersResponse](src/FirecrawlApi/Models/ResearchSearchPapersResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[ResearchSearchPapersError](src/FirecrawlApi/Errors/ResearchSearchPapersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ResearchSearchPapersResponse, ResearchSearchPapersError&gt;&gt; ResearchSearchPapersAsResult(ResearchSearchPapersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2227,6 +3284,33 @@ catch (ApiException<CancelBatchScrapeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Scraping.CancelBatchScrapeAsResult(new CancelBatchScrapeRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchScrapeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBatchScrape404ErrorCancelBatchScrape(out var payload))
+    {
+        // TODO: Handle 'payload' of type BatchScrape404ErrorCancelBatchScrape
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2245,6 +3329,8 @@ catch (ApiException<CancelBatchScrapeError> ex)
 **OnSuccess**: <code>[BatchScrapeResponse](src/FirecrawlApi/Models/BatchScrapeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[CancelBatchScrapeError](src/FirecrawlApi/Errors/CancelBatchScrapeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchScrapeResponse, CancelBatchScrapeError&gt;&gt; CancelBatchScrapeAsResult(CancelBatchScrapeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2286,6 +3372,33 @@ catch (ApiException<GetBatchScrapeErrorsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Scraping.GetBatchScrapeErrorsAsResult(new GetBatchScrapeErrorsRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CrawlErrorsResponseObj
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBatchScrapeErrors402ErrorGetBatchScrapeErrors(out var payload))
+    {
+        // TODO: Handle 'payload' of type BatchScrapeErrors402ErrorGetBatchScrapeErrors
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2304,6 +3417,8 @@ catch (ApiException<GetBatchScrapeErrorsError> ex)
 **OnSuccess**: <code>[CrawlErrorsResponseObj](src/FirecrawlApi/Models/CrawlErrorsResponseObj.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[GetBatchScrapeErrorsError](src/FirecrawlApi/Errors/GetBatchScrapeErrorsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CrawlErrorsResponseObj, GetBatchScrapeErrorsError&gt;&gt; GetBatchScrapeErrorsAsResult(GetBatchScrapeErrorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2345,6 +3460,33 @@ catch (ApiException<GetBatchScrapeStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Scraping.GetBatchScrapeStatusAsResult(new GetBatchScrapeStatusRequest
+{
+    Id = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchScrapeStatusResponseObj
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBatchScrape402ErrorModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type BatchScrape402ErrorModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2363,6 +3505,8 @@ catch (ApiException<GetBatchScrapeStatusError> ex)
 **OnSuccess**: <code>[BatchScrapeStatusResponseObj](src/FirecrawlApi/Models/BatchScrapeStatusResponseObj.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[GetBatchScrapeStatusError](src/FirecrawlApi/Errors/GetBatchScrapeStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchScrapeStatusResponseObj, GetBatchScrapeStatusError&gt;&gt; GetBatchScrapeStatusAsResult(GetBatchScrapeStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2404,6 +3548,33 @@ catch (ApiException<GetScrapeStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Scraping.GetScrapeStatusAsResult(new GetScrapeStatusRequest
+{
+    JobId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ScrapeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetScrape402ErrorGetScrapeStatusModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type Scrape402ErrorGetScrapeStatusModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2422,6 +3593,8 @@ catch (ApiException<GetScrapeStatusError> ex)
 **OnSuccess**: <code>[ScrapeResponse](src/FirecrawlApi/Models/ScrapeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[GetScrapeStatusError](src/FirecrawlApi/Errors/GetScrapeStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ScrapeResponse, GetScrapeStatusError&gt;&gt; GetScrapeStatusAsResult(GetScrapeStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2464,6 +3637,34 @@ catch (ApiException<InteractWithScrapeBrowserSessionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Scraping.InteractWithScrapeBrowserSessionAsResult(new InteractWithScrapeBrowserSessionRequest
+{
+    JobId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    Body = new ScrapeInteractRequest { Code = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ScrapeInteractResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetScrapeInteract400ErrorInteractWithScrapeBrowserSession(out var payload))
+    {
+        // TODO: Handle 'payload' of type ScrapeInteract400ErrorInteractWithScrapeBrowserSession
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2482,6 +3683,8 @@ catch (ApiException<InteractWithScrapeBrowserSessionError> ex)
 **OnSuccess**: <code>[ScrapeInteractResponse](src/FirecrawlApi/Models/ScrapeInteractResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[InteractWithScrapeBrowserSessionError](src/FirecrawlApi/Errors/InteractWithScrapeBrowserSessionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ScrapeInteractResponse, InteractWithScrapeBrowserSessionError&gt;&gt; InteractWithScrapeBrowserSessionAsResult(InteractWithScrapeBrowserSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2520,6 +3723,30 @@ catch (ApiException<ParseFileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Scraping.ParseFileAsResult(new ParseFileRequest { File = Array.Empty<byte>() });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ScrapeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetParse400ErrorParseFile(out var payload))
+    {
+        // TODO: Handle 'payload' of type Parse400ErrorParseFile
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2538,6 +3765,8 @@ catch (ApiException<ParseFileError> ex)
 **OnSuccess**: <code>[ScrapeResponse](src/FirecrawlApi/Models/ScrapeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[ParseFileError](src/FirecrawlApi/Errors/ParseFileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ScrapeResponse, ParseFileError&gt;&gt; ParseFileAsResult(ParseFileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2579,6 +3808,33 @@ catch (ApiException<ScrapeAndExtractFromUrlError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Scraping.ScrapeAndExtractFromUrlAsResult(new ScrapeAndExtractFromUrlRequest
+{
+    Body = new ScrapeRequest { Url = "https://example.com" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ScrapeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetScrape402ErrorScrapeAndExtractFromUrl(out var payload))
+    {
+        // TODO: Handle 'payload' of type Scrape402ErrorScrapeAndExtractFromUrl
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2597,6 +3853,8 @@ catch (ApiException<ScrapeAndExtractFromUrlError> ex)
 **OnSuccess**: <code>[ScrapeResponse](src/FirecrawlApi/Models/ScrapeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[ScrapeAndExtractFromUrlError](src/FirecrawlApi/Errors/ScrapeAndExtractFromUrlError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ScrapeResponse, ScrapeAndExtractFromUrlError&gt;&gt; ScrapeAndExtractFromUrlAsResult(ScrapeAndExtractFromUrlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2638,6 +3896,33 @@ catch (ApiException<ScrapeAndExtractFromUrlsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Scraping.ScrapeAndExtractFromUrlsAsResult(new ScrapeAndExtractFromUrlsRequest
+{
+    Body = new BatchScrapeRequest { Urls = ["https://example.com"] },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchScrapeResponseObj
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBatchScrape402ErrorModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type BatchScrape402ErrorModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2656,6 +3941,8 @@ catch (ApiException<ScrapeAndExtractFromUrlsError> ex)
 **OnSuccess**: <code>[BatchScrapeResponseObj](src/FirecrawlApi/Models/BatchScrapeResponseObj.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[ScrapeAndExtractFromUrlsError](src/FirecrawlApi/Errors/ScrapeAndExtractFromUrlsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchScrapeResponseObj, ScrapeAndExtractFromUrlsError&gt;&gt; ScrapeAndExtractFromUrlsAsResult(ScrapeAndExtractFromUrlsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2695,6 +3982,31 @@ catch (ApiException<StopInteractiveScrapeBrowserSessionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Scraping.StopInteractiveScrapeBrowserSessionAsResult(
+    new StopInteractiveScrapeBrowserSessionRequest { JobId = Guid.Parse("00000000-0000-0000-0000-000000000000") });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SuccessResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetScrapeInteract403ErrorModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ScrapeInteract403ErrorModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2713,6 +4025,8 @@ catch (ApiException<StopInteractiveScrapeBrowserSessionError> ex)
 **OnSuccess**: <code>[SuccessResponse](src/FirecrawlApi/Models/SuccessResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[StopInteractiveScrapeBrowserSessionError](src/FirecrawlApi/Errors/StopInteractiveScrapeBrowserSessionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SuccessResponse, StopInteractiveScrapeBrowserSessionError&gt;&gt; StopInteractiveScrapeBrowserSessionAsResult(StopInteractiveScrapeBrowserSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2758,6 +4072,33 @@ catch (ApiException<SearchAndScrapeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Search.SearchAndScrapeAsResult(new SearchAndScrapeRequest
+{
+    Body = new SearchRequest { Query = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SearchResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSearch408ErrorSearchAndScrape(out var payload))
+    {
+        // TODO: Handle 'payload' of type Search408ErrorSearchAndScrape
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2776,6 +4117,8 @@ catch (ApiException<SearchAndScrapeError> ex)
 **OnSuccess**: <code>[SearchResponse](src/FirecrawlApi/Models/SearchResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[SearchAndScrapeError](src/FirecrawlApi/Errors/SearchAndScrapeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SearchResponse, SearchAndScrapeError&gt;&gt; SearchAndScrapeAsResult(SearchAndScrapeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2818,6 +4161,34 @@ catch (ApiException<SubmitSearchFeedbackError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Search.SubmitSearchFeedbackAsResult(new SubmitSearchFeedbackRequest
+{
+    JobId = Guid.Parse("00000000-0000-0000-0000-000000000000"),
+    Body = new SearchFeedbackRequest { Rating = Rating.Good },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type FeedbackResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetFeedbackErrorResponse(out var payload))
+    {
+        // TODO: Handle 'payload' of type FeedbackErrorResponse
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2836,6 +4207,8 @@ catch (ApiException<SubmitSearchFeedbackError> ex)
 **OnSuccess**: <code>[FeedbackResponse](src/FirecrawlApi/Models/FeedbackResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[SubmitSearchFeedbackError](src/FirecrawlApi/Errors/SubmitSearchFeedbackError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;FeedbackResponse, SubmitSearchFeedbackError&gt;&gt; SubmitSearchFeedbackAsResult(SubmitSearchFeedbackRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2891,6 +4264,33 @@ catch (ApiException<AskSupportAgentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Support.AskSupportAgentAsResult(new AskSupportAgentRequest
+{
+    Body = new SupportAskRequest { Question = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SupportAskResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSupportProxyErrorResponse(out var payload))
+    {
+        // TODO: Handle 'payload' of type SupportProxyErrorResponse
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2909,6 +4309,8 @@ catch (ApiException<AskSupportAgentError> ex)
 **OnSuccess**: <code>[SupportAskResponse](src/FirecrawlApi/Models/SupportAskResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[AskSupportAgentError](src/FirecrawlApi/Errors/AskSupportAgentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SupportAskResponse, AskSupportAgentError&gt;&gt; AskSupportAgentAsResult(AskSupportAgentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2960,6 +4362,33 @@ catch (ApiException<SearchSupportDocsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Support.SearchSupportDocsAsResult(new SearchSupportDocsRequest
+{
+    Body = new SupportDocsSearchRequest { Question = "some example string" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type SupportDocsSearchResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetSupportProxyErrorResponse(out var payload))
+    {
+        // TODO: Handle 'payload' of type SupportProxyErrorResponse
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2978,6 +4407,8 @@ catch (ApiException<SearchSupportDocsError> ex)
 **OnSuccess**: <code>[SupportDocsSearchResponse](src/FirecrawlApi/Models/SupportDocsSearchResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[SearchSupportDocsError](src/FirecrawlApi/Errors/SearchSupportDocsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;SupportDocsSearchResponse, SearchSupportDocsError&gt;&gt; SearchSupportDocsAsResult(SearchSupportDocsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3020,6 +4451,30 @@ catch (ApiException<GetThreatProtectionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ThreatProtection.GetThreatProtectionAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TeamThreatProtectionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -3028,6 +4483,8 @@ catch (ApiException<GetThreatProtectionError> ex)
 **OnSuccess**: <code>[TeamThreatProtectionResponse](src/FirecrawlApi/Models/TeamThreatProtectionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[GetThreatProtectionError](src/FirecrawlApi/Errors/GetThreatProtectionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TeamThreatProtectionResponse, GetThreatProtectionError&gt;&gt; GetThreatProtectionAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3079,6 +4536,33 @@ catch (ApiException<UpdateThreatProtectionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ThreatProtection.UpdateThreatProtectionAsResult(new UpdateThreatProtectionRequest
+{
+    Body = new TeamThreatProtectionRequest { Mode = ModeOff.Off },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TeamThreatProtectionResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3097,6 +4581,8 @@ catch (ApiException<UpdateThreatProtectionError> ex)
 **OnSuccess**: <code>[TeamThreatProtectionResponse](src/FirecrawlApi/Models/TeamThreatProtectionResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/FirecrawlApi/Core/Exceptions/ApiException.cs)&lt;[UpdateThreatProtectionError](src/FirecrawlApi/Errors/UpdateThreatProtectionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TeamThreatProtectionResponse, UpdateThreatProtectionError&gt;&gt; UpdateThreatProtectionAsResult(UpdateThreatProtectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

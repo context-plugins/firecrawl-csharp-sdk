@@ -13,6 +13,7 @@ Accessor: `client.ResearchApi` · Source: `src/FirecrawlApi/Api/ResearchApi.cs` 
   - required: `Id`
 - **Query params (wire ← C#)**: `query` ← `Query`, `k` ← `K`
 - **Returns**: `SearchResearchPapersResponse`
+- **Result**: `Task<ApiResult<SearchResearchPapersResponse, ResearchGetPaperError>> ResearchGetPaperAsResult(ResearchGetPaperRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ResearchGetPaperError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 404, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.ResearchApi` · Source: `src/FirecrawlApi/Api/ResearchApi.cs` 
   - required: `Id`, `Intent`
 - **Query params (wire ← C#)**: `intent` ← `Intent`, `mode` ← `Mode`, `k` ← `K`, `rerank` ← `Rerank`, `anchor` ← `Anchor`
 - **Returns**: `ResearchSimilarPapersResponse`
+- **Result**: `Task<ApiResult<ResearchSimilarPapersResponse, ResearchRelatedPapersError>> ResearchRelatedPapersAsResult(ResearchRelatedPapersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ResearchRelatedPapersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -46,6 +48,7 @@ Accessor: `client.ResearchApi` · Source: `src/FirecrawlApi/Api/ResearchApi.cs` 
   - required: `Query`
 - **Query params (wire ← C#)**: `query` ← `Query`, `k` ← `K`, `authors` ← `Authors`, `categories` ← `Categories`, `from` ← `From`, `to` ← `To`
 - **Returns**: `ResearchSearchPapersResponse`
+- **Result**: `Task<ApiResult<ResearchSearchPapersResponse, ResearchSearchPapersError>> ResearchSearchPapersAsResult(ResearchSearchPapersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ResearchSearchPapersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 401, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

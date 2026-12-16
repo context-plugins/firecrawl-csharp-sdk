@@ -12,6 +12,7 @@ Accessor: `client.Scraping` · Source: `src/FirecrawlApi/Api/Scraping.cs` · 9 o
 - **Signature**: `CancelBatchScrape(CancelBatchScrapeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `BatchScrapeResponse`
+- **Result**: `Task<ApiResult<BatchScrapeResponse, CancelBatchScrapeError>> CancelBatchScrapeAsResult(CancelBatchScrapeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CancelBatchScrapeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBatchScrape404ErrorCancelBatchScrape([NotNullWhen(true)] out BatchScrape404ErrorCancelBatchScrape? value)` [404] · `TryGetBatchScrape500ErrorModel([NotNullWhen(true)] out BatchScrape500ErrorModel? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Scraping` · Source: `src/FirecrawlApi/Api/Scraping.cs` · 9 o
 - **Signature**: `GetBatchScrapeErrors(GetBatchScrapeErrorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `CrawlErrorsResponseObj`
+- **Result**: `Task<ApiResult<CrawlErrorsResponseObj, GetBatchScrapeErrorsError>> GetBatchScrapeErrorsAsResult(GetBatchScrapeErrorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetBatchScrapeErrorsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBatchScrapeErrors402ErrorGetBatchScrapeErrors([NotNullWhen(true)] out BatchScrapeErrors402ErrorGetBatchScrapeErrors? value)` [402] · `TryGetBatchScrapeErrors429ErrorGetBatchScrapeErrors([NotNullWhen(true)] out BatchScrapeErrors429ErrorGetBatchScrapeErrors? value)` [429] · `TryGetBatchScrapeErrors500ErrorGetBatchScrapeErrors([NotNullWhen(true)] out BatchScrapeErrors500ErrorGetBatchScrapeErrors? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -47,6 +49,7 @@ Accessor: `client.Scraping` · Source: `src/FirecrawlApi/Api/Scraping.cs` · 9 o
 - **Signature**: `GetBatchScrapeStatus(GetBatchScrapeStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `BatchScrapeStatusResponseObj`
+- **Result**: `Task<ApiResult<BatchScrapeStatusResponseObj, GetBatchScrapeStatusError>> GetBatchScrapeStatusAsResult(GetBatchScrapeStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetBatchScrapeStatusError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBatchScrape402ErrorModel([NotNullWhen(true)] out BatchScrape402ErrorModel? value)` [402] · `TryGetBatchScrape429ErrorModel([NotNullWhen(true)] out BatchScrape429ErrorModel? value)` [429] · `TryGetBatchScrape500ErrorModel([NotNullWhen(true)] out BatchScrape500ErrorModel? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -65,6 +68,7 @@ Accessor: `client.Scraping` · Source: `src/FirecrawlApi/Api/Scraping.cs` · 9 o
 - **Signature**: `GetScrapeStatus(GetScrapeStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `JobId`
 - **Returns**: `ScrapeResponse`
+- **Result**: `Task<ApiResult<ScrapeResponse, GetScrapeStatusError>> GetScrapeStatusAsResult(GetScrapeStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetScrapeStatusError>` — **Case A (typed)**
 - **Error accessors**: `TryGetScrape402ErrorGetScrapeStatusModel([NotNullWhen(true)] out Scrape402ErrorGetScrapeStatusModel? value)` [402] · `TryGetScrape429ErrorGetScrapeStatusModel([NotNullWhen(true)] out Scrape429ErrorGetScrapeStatusModel? value)` [429] · `TryGetScrape500ErrorGetScrapeStatusModel([NotNullWhen(true)] out Scrape500ErrorGetScrapeStatusModel? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -83,6 +87,7 @@ Accessor: `client.Scraping` · Source: `src/FirecrawlApi/Api/Scraping.cs` · 9 o
 - **Signature**: `InteractWithScrapeBrowserSession(InteractWithScrapeBrowserSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `JobId`, `Body`
 - **Returns**: `ScrapeInteractResponse`
+- **Result**: `Task<ApiResult<ScrapeInteractResponse, InteractWithScrapeBrowserSessionError>> InteractWithScrapeBrowserSessionAsResult(InteractWithScrapeBrowserSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<InteractWithScrapeBrowserSessionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetScrapeInteract400ErrorInteractWithScrapeBrowserSession([NotNullWhen(true)] out ScrapeInteract400ErrorInteractWithScrapeBrowserSession? value)` [400] · `TryGetScrapeInteract402ErrorInteractWithScrapeBrowserSession([NotNullWhen(true)] out ScrapeInteract402ErrorInteractWithScrapeBrowserSession? value)` [402] · `TryGetScrapeInteract403ErrorModel([NotNullWhen(true)] out ScrapeInteract403ErrorModel? value)` [403] · `TryGetScrapeInteract404ErrorModel([NotNullWhen(true)] out ScrapeInteract404ErrorModel? value)` [404] · `TryGetScrapeInteract409ErrorInteractWithScrapeBrowserSession([NotNullWhen(true)] out ScrapeInteract409ErrorInteractWithScrapeBrowserSession? value)` [409] · `TryGetScrapeInteract410ErrorInteractWithScrapeBrowserSession([NotNullWhen(true)] out ScrapeInteract410ErrorInteractWithScrapeBrowserSession? value)` [410] · `TryGetScrapeInteract429ErrorInteractWithScrapeBrowserSession([NotNullWhen(true)] out ScrapeInteract429ErrorInteractWithScrapeBrowserSession? value)` [429] · `TryGetScrapeInteract502ErrorInteractWithScrapeBrowserSession([NotNullWhen(true)] out ScrapeInteract502ErrorInteractWithScrapeBrowserSession? value)` [502] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -107,6 +112,7 @@ Accessor: `client.Scraping` · Source: `src/FirecrawlApi/Api/Scraping.cs` · 9 o
 - **Signature**: `ParseFile(ParseFileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `File`
 - **Returns**: `ScrapeResponse`
+- **Result**: `Task<ApiResult<ScrapeResponse, ParseFileError>> ParseFileAsResult(ParseFileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ParseFileError>` — **Case A (typed)**
 - **Error accessors**: `TryGetParse400ErrorParseFile([NotNullWhen(true)] out Parse400ErrorParseFile? value)` [400] · `TryGetParse402ErrorParseFile([NotNullWhen(true)] out Parse402ErrorParseFile? value)` [402] · `TryGetParse429ErrorParseFile([NotNullWhen(true)] out Parse429ErrorParseFile? value)` [429] · `TryGetParse500ErrorParseFile([NotNullWhen(true)] out Parse500ErrorParseFile? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -127,6 +133,7 @@ Accessor: `client.Scraping` · Source: `src/FirecrawlApi/Api/Scraping.cs` · 9 o
 - **Signature**: `ScrapeAndExtractFromUrl(ScrapeAndExtractFromUrlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `ScrapeResponse`
+- **Result**: `Task<ApiResult<ScrapeResponse, ScrapeAndExtractFromUrlError>> ScrapeAndExtractFromUrlAsResult(ScrapeAndExtractFromUrlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ScrapeAndExtractFromUrlError>` — **Case A (typed)**
 - **Error accessors**: `TryGetScrape402ErrorScrapeAndExtractFromUrl([NotNullWhen(true)] out Scrape402ErrorScrapeAndExtractFromUrl? value)` [402] · `TryGetScrape429ErrorScrapeAndExtractFromUrl([NotNullWhen(true)] out Scrape429ErrorScrapeAndExtractFromUrl? value)` [429] · `TryGetScrape500ErrorScrapeAndExtractFromUrl([NotNullWhen(true)] out Scrape500ErrorScrapeAndExtractFromUrl? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -146,6 +153,7 @@ Accessor: `client.Scraping` · Source: `src/FirecrawlApi/Api/Scraping.cs` · 9 o
 - **Signature**: `ScrapeAndExtractFromUrls(ScrapeAndExtractFromUrlsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `BatchScrapeResponseObj`
+- **Result**: `Task<ApiResult<BatchScrapeResponseObj, ScrapeAndExtractFromUrlsError>> ScrapeAndExtractFromUrlsAsResult(ScrapeAndExtractFromUrlsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ScrapeAndExtractFromUrlsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBatchScrape402ErrorModel([NotNullWhen(true)] out BatchScrape402ErrorModel? value)` [402] · `TryGetBatchScrape429ErrorModel([NotNullWhen(true)] out BatchScrape429ErrorModel? value)` [429] · `TryGetBatchScrape500ErrorModel([NotNullWhen(true)] out BatchScrape500ErrorModel? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -165,6 +173,7 @@ Accessor: `client.Scraping` · Source: `src/FirecrawlApi/Api/Scraping.cs` · 9 o
 - **Signature**: `StopInteractiveScrapeBrowserSession(StopInteractiveScrapeBrowserSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `JobId`
 - **Returns**: `SuccessResponse`
+- **Result**: `Task<ApiResult<SuccessResponse, StopInteractiveScrapeBrowserSessionError>> StopInteractiveScrapeBrowserSessionAsResult(StopInteractiveScrapeBrowserSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StopInteractiveScrapeBrowserSessionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetScrapeInteract403ErrorModel([NotNullWhen(true)] out ScrapeInteract403ErrorModel? value)` [403] · `TryGetScrapeInteract404ErrorModel([NotNullWhen(true)] out ScrapeInteract404ErrorModel? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

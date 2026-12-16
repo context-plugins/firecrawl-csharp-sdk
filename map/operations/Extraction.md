@@ -12,6 +12,7 @@ Accessor: `client.Extraction` · Source: `src/FirecrawlApi/Api/Extraction.cs` ·
 - **Signature**: `ExtractData(ExtractDataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `ExtractResponse`
+- **Result**: `Task<ApiResult<ExtractResponse, ExtractDataError>> ExtractDataAsResult(ExtractDataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ExtractDataError>` — **Case A (typed)**
 - **Error accessors**: `TryGetExtract400ErrorExtractData([NotNullWhen(true)] out Extract400ErrorExtractData? value)` [400] · `TryGetExtract500ErrorExtractData([NotNullWhen(true)] out Extract500ErrorExtractData? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.Extraction` · Source: `src/FirecrawlApi/Api/Extraction.cs` ·
 - **Signature**: `GetExtractStatus(GetExtractStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `ExtractStatusResponse`
+- **Result**: `Task<ApiResult<ExtractStatusResponse, RawError>> GetExtractStatusAsResult(GetExtractStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

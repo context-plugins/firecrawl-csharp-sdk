@@ -52,6 +52,29 @@ public sealed class Extraction
             cancellationToken);
 
     /// <summary>
+    /// Extract structured data from pages using LLMs
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ExtractResponse"/> of <see cref="ExtractDataError"/> instance.</returns>
+    public Task<ApiResult<ExtractResponse, ExtractDataError>> ExtractDataAsResult(ExtractDataRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/extract"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ExtractResponse>(),
+            ExtractDataError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get the status of an extract job
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -63,6 +86,29 @@ public sealed class Extraction
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/extract/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ExtractStatusResponse>(),
+            RawErrorResponse.Instance,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get the status of an extract job
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ExtractStatusResponse"/> of <see cref="RawError"/> instance.</returns>
+    public Task<ApiResult<ExtractStatusResponse, RawError>> GetExtractStatusAsResult(GetExtractStatusRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/extract/{id}"),
             [new TemplateParam("id", request.Id)],
             [],

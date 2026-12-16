@@ -51,6 +51,29 @@ public sealed class Search
             cancellationToken);
 
     /// <summary>
+    /// Search and optionally scrape search results
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="SearchResponse"/> of <see cref="SearchAndScrapeError"/> instance.</returns>
+    public Task<ApiResult<SearchResponse, SearchAndScrapeError>> SearchAndScrapeAsResult(SearchAndScrapeRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/search"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<SearchResponse>(),
+            SearchAndScrapeError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Submit feedback for a search job
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -62,6 +85,29 @@ public sealed class Search
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/search/{jobId}/feedback"),
+            [new TemplateParam("jobId", request.JobId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<FeedbackResponse>(),
+            SubmitSearchFeedbackError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Submit feedback for a search job
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="FeedbackResponse"/> of <see cref="SubmitSearchFeedbackError"/> instance.</returns>
+    public Task<ApiResult<FeedbackResponse, SubmitSearchFeedbackError>> SubmitSearchFeedbackAsResult(SubmitSearchFeedbackRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/search/{jobId}/feedback"),
             [new TemplateParam("jobId", request.JobId)],
             [],

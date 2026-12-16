@@ -49,6 +49,27 @@ public sealed class ThreatProtection
             cancellationToken);
 
     /// <summary>
+    /// Get the team's threat protection policy
+    /// </summary>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="TeamThreatProtectionResponse"/> of <see cref="GetThreatProtectionError"/> instance.</returns>
+    public Task<ApiResult<TeamThreatProtectionResponse, GetThreatProtectionError>> GetThreatProtectionAsResult(RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/team/threat-protection"),
+            [],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<TeamThreatProtectionResponse>(),
+            GetThreatProtectionError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update the team's threat protection policy
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -63,6 +84,32 @@ public sealed class ThreatProtection
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/team/threat-protection"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<TeamThreatProtectionResponse>(),
+            UpdateThreatProtectionError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update the team's threat protection policy
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="TeamThreatProtectionResponse"/> of <see cref="UpdateThreatProtectionError"/> instance.</returns>
+    /// <remarks>
+    /// Full-document update. Unspecified fields reset to defaults. Enterprise feature, team admins only.
+    /// </remarks>
+    public Task<ApiResult<TeamThreatProtectionResponse, UpdateThreatProtectionError>> UpdateThreatProtectionAsResult(UpdateThreatProtectionRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/team/threat-protection"),
             [],
             [],

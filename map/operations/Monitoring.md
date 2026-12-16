@@ -12,6 +12,7 @@ Accessor: `client.Monitoring` · Source: `src/FirecrawlApi/Api/Monitoring.cs` ·
 - **Signature**: `CreateMonitor(CreateMonitorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `MonitorResponse`
+- **Result**: `Task<ApiResult<MonitorResponse, CreateMonitorError>> CreateMonitorAsResult(CreateMonitorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateMonitorError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -28,6 +29,7 @@ Accessor: `client.Monitoring` · Source: `src/FirecrawlApi/Api/Monitoring.cs` ·
 - **Signature**: `DeleteMonitor(DeleteMonitorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `MonitorId`
 - **Returns**: `SuccessResponse`
+- **Result**: `Task<ApiResult<SuccessResponse, DeleteMonitorError>> DeleteMonitorAsResult(DeleteMonitorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteMonitorError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -43,6 +45,7 @@ Accessor: `client.Monitoring` · Source: `src/FirecrawlApi/Api/Monitoring.cs` ·
 - **Signature**: `GetMonitor(GetMonitorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `MonitorId`
 - **Returns**: `MonitorResponse`
+- **Result**: `Task<ApiResult<MonitorResponse, GetMonitorError>> GetMonitorAsResult(GetMonitorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetMonitorError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -59,6 +62,7 @@ Accessor: `client.Monitoring` · Source: `src/FirecrawlApi/Api/Monitoring.cs` ·
   - required: `MonitorId`, `CheckId`
 - **Query params (wire ← C#)**: `limit` ← `Limit`, `skip` ← `Skip`, `status` ← `Status`
 - **Returns**: `MonitorCheckDetailResponse`
+- **Result**: `Task<ApiResult<MonitorCheckDetailResponse, GetMonitorCheckError>> GetMonitorCheckAsResult(GetMonitorCheckRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetMonitorCheckError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -76,6 +80,7 @@ Accessor: `client.Monitoring` · Source: `src/FirecrawlApi/Api/Monitoring.cs` ·
   - required: `MonitorId`
 - **Query params (wire ← C#)**: `limit` ← `Limit`, `offset` ← `Offset`, `status` ← `Status`
 - **Returns**: `MonitorCheckListResponse`
+- **Result**: `Task<ApiResult<MonitorCheckListResponse, RawError>> ListMonitorChecksAsResult(ListMonitorChecksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -90,6 +95,7 @@ Accessor: `client.Monitoring` · Source: `src/FirecrawlApi/Api/Monitoring.cs` ·
 - **Signature**: `ListMonitors(ListMonitorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `limit` ← `Limit`, `offset` ← `Offset`
 - **Returns**: `MonitorListResponse`
+- **Result**: `Task<ApiResult<MonitorListResponse, RawError>> ListMonitorsAsResult(ListMonitorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -103,6 +109,7 @@ Accessor: `client.Monitoring` · Source: `src/FirecrawlApi/Api/Monitoring.cs` ·
 - **Signature**: `RunMonitor(RunMonitorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `MonitorId`
 - **Returns**: `MonitorRunResponse`
+- **Result**: `Task<ApiResult<MonitorRunResponse, RunMonitorError>> RunMonitorAsResult(RunMonitorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RunMonitorError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -118,6 +125,7 @@ Accessor: `client.Monitoring` · Source: `src/FirecrawlApi/Api/Monitoring.cs` ·
 - **Signature**: `UpdateMonitor(UpdateMonitorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `MonitorId`, `Body`
 - **Returns**: `MonitorResponse`
+- **Result**: `Task<ApiResult<MonitorResponse, UpdateMonitorError>> UpdateMonitorAsResult(UpdateMonitorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateMonitorError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -52,6 +52,29 @@ public sealed class ResearchApi
             cancellationToken);
 
     /// <summary>
+    /// Inspect or read a paper
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="SearchResearchPapersResponse"/> of <see cref="ResearchGetPaperError"/> instance.</returns>
+    public Task<ApiResult<SearchResearchPapersResponse, ResearchGetPaperError>> ResearchGetPaperAsResult(ResearchGetPaperRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/search/research/papers/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [new Param("query", request.Query), new Param("k", request.K)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<SearchResearchPapersResponse>(),
+            ResearchGetPaperError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Find related papers
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -82,6 +105,35 @@ public sealed class ResearchApi
             cancellationToken);
 
     /// <summary>
+    /// Find related papers
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ResearchSimilarPapersResponse"/> of <see cref="ResearchRelatedPapersError"/> instance.</returns>
+    public Task<ApiResult<ResearchSimilarPapersResponse, ResearchRelatedPapersError>> ResearchRelatedPapersAsResult(ResearchRelatedPapersRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/search/research/papers/{id}/similar"),
+            [new TemplateParam("id", request.Id)],
+            [
+                new Param("intent", request.Intent),
+                new Param("mode", request.Mode),
+                new Param("k", request.K),
+                new Param("rerank", request.Rerank),
+                new Param("anchor", request.Anchor),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ResearchSimilarPapersResponse>(),
+            ResearchRelatedPapersError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Search papers
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -93,6 +145,36 @@ public sealed class ResearchApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/search/research/papers"),
+            [],
+            [
+                new Param("query", request.Query),
+                new Param("k", request.K),
+                new Param("authors", request.Authors),
+                new Param("categories", request.Categories),
+                new Param("from", request.From?.ToDate()),
+                new Param("to", request.To?.ToDate()),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ResearchSearchPapersResponse>(),
+            ResearchSearchPapersError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Search papers
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ResearchSearchPapersResponse"/> of <see cref="ResearchSearchPapersError"/> instance.</returns>
+    public Task<ApiResult<ResearchSearchPapersResponse, ResearchSearchPapersError>> ResearchSearchPapersAsResult(ResearchSearchPapersRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/search/research/papers"),
             [],
             [

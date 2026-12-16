@@ -52,6 +52,29 @@ public sealed class Monitoring
             cancellationToken);
 
     /// <summary>
+    /// Create a monitor
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="MonitorResponse"/> of <see cref="CreateMonitorError"/> instance.</returns>
+    public Task<ApiResult<MonitorResponse, CreateMonitorError>> CreateMonitorAsResult(CreateMonitorRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/monitor"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<MonitorResponse>(),
+            CreateMonitorError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Delete a monitor
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -63,6 +86,29 @@ public sealed class Monitoring
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/monitor/{monitorId}"),
+            [new TemplateParam("monitorId", request.MonitorId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<SuccessResponse>(),
+            DeleteMonitorError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Delete a monitor
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="SuccessResponse"/> of <see cref="DeleteMonitorError"/> instance.</returns>
+    public Task<ApiResult<SuccessResponse, DeleteMonitorError>> DeleteMonitorAsResult(DeleteMonitorRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/monitor/{monitorId}"),
             [new TemplateParam("monitorId", request.MonitorId)],
             [],
@@ -100,6 +146,29 @@ public sealed class Monitoring
             cancellationToken);
 
     /// <summary>
+    /// Get a monitor
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="MonitorResponse"/> of <see cref="GetMonitorError"/> instance.</returns>
+    public Task<ApiResult<MonitorResponse, GetMonitorError>> GetMonitorAsResult(GetMonitorRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/monitor/{monitorId}"),
+            [new TemplateParam("monitorId", request.MonitorId)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<MonitorResponse>(),
+            GetMonitorError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get a monitor check
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -111,6 +180,29 @@ public sealed class Monitoring
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/monitor/{monitorId}/checks/{checkId}"),
+            [new TemplateParam("monitorId", request.MonitorId), new TemplateParam("checkId", request.CheckId)],
+            [new Param("limit", request.Limit), new Param("skip", request.Skip), new Param("status", request.Status)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<MonitorCheckDetailResponse>(),
+            GetMonitorCheckError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get a monitor check
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="MonitorCheckDetailResponse"/> of <see cref="GetMonitorCheckError"/> instance.</returns>
+    public Task<ApiResult<MonitorCheckDetailResponse, GetMonitorCheckError>> GetMonitorCheckAsResult(GetMonitorCheckRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/monitor/{monitorId}/checks/{checkId}"),
             [new TemplateParam("monitorId", request.MonitorId), new TemplateParam("checkId", request.CheckId)],
             [new Param("limit", request.Limit), new Param("skip", request.Skip), new Param("status", request.Status)],
@@ -152,6 +244,33 @@ public sealed class Monitoring
             cancellationToken);
 
     /// <summary>
+    /// List monitor checks
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="MonitorCheckListResponse"/> of <see cref="RawError"/> instance.</returns>
+    public Task<ApiResult<MonitorCheckListResponse, RawError>> ListMonitorChecksAsResult(ListMonitorChecksRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/monitor/{monitorId}/checks"),
+            [new TemplateParam("monitorId", request.MonitorId)],
+            [
+                new Param("limit", request.Limit),
+                new Param("offset", request.Offset),
+                new Param("status", request.Status),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<MonitorCheckListResponse>(),
+            RawErrorResponse.Instance,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List monitors
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -163,6 +282,29 @@ public sealed class Monitoring
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/monitor"),
+            [],
+            [new Param("limit", request.Limit), new Param("offset", request.Offset)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<MonitorListResponse>(),
+            RawErrorResponse.Instance,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// List monitors
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="MonitorListResponse"/> of <see cref="RawError"/> instance.</returns>
+    public Task<ApiResult<MonitorListResponse, RawError>> ListMonitorsAsResult(ListMonitorsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/monitor"),
             [],
             [new Param("limit", request.Limit), new Param("offset", request.Offset)],
@@ -200,6 +342,29 @@ public sealed class Monitoring
             cancellationToken);
 
     /// <summary>
+    /// Run a monitor
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="MonitorRunResponse"/> of <see cref="RunMonitorError"/> instance.</returns>
+    public Task<ApiResult<MonitorRunResponse, RunMonitorError>> RunMonitorAsResult(RunMonitorRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/monitor/{monitorId}/run"),
+            [new TemplateParam("monitorId", request.MonitorId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            EmptyBody.Instance,
+            JsonResponse.Create<MonitorRunResponse>(),
+            RunMonitorError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update a monitor
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -211,6 +376,29 @@ public sealed class Monitoring
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/monitor/{monitorId}"),
+            [new TemplateParam("monitorId", request.MonitorId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            new HttpMethod("PATCH"),
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<MonitorResponse>(),
+            UpdateMonitorError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update a monitor
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="MonitorResponse"/> of <see cref="UpdateMonitorError"/> instance.</returns>
+    public Task<ApiResult<MonitorResponse, UpdateMonitorError>> UpdateMonitorAsResult(UpdateMonitorRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/monitor/{monitorId}"),
             [new TemplateParam("monitorId", request.MonitorId)],
             [],

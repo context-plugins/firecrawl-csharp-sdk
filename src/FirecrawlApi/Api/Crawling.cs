@@ -51,6 +51,29 @@ public sealed class Crawling
             cancellationToken);
 
     /// <summary>
+    /// Cancel a crawl job
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CrawlResponseCancelCrawl"/> of <see cref="CancelCrawlError"/> instance.</returns>
+    public Task<ApiResult<CrawlResponseCancelCrawl, CancelCrawlError>> CancelCrawlAsResult(CancelCrawlRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/crawl/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<CrawlResponseCancelCrawl>(),
+            CancelCrawlError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Preview crawl parameters generated from natural language prompt
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -62,6 +85,29 @@ public sealed class Crawling
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/crawl/params-preview"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<CrawlParamsPreviewResponse>(),
+            CrawlParamsPreviewError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Preview crawl parameters generated from natural language prompt
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CrawlParamsPreviewResponse"/> of <see cref="CrawlParamsPreviewError"/> instance.</returns>
+    public Task<ApiResult<CrawlParamsPreviewResponse, CrawlParamsPreviewError>> CrawlParamsPreviewAsResult(CrawlParamsPreviewOperationRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/crawl/params-preview"),
             [],
             [],
@@ -99,6 +145,29 @@ public sealed class Crawling
             cancellationToken);
 
     /// <summary>
+    /// Crawl multiple URLs based on options
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CrawlResponse"/> of <see cref="CrawlUrlsError"/> instance.</returns>
+    public Task<ApiResult<CrawlResponse, CrawlUrlsError>> CrawlUrlsAsResult(CrawlUrlsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/crawl"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<CrawlResponse>(),
+            CrawlUrlsError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get all active crawls for the authenticated team
     /// </summary>
     /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
@@ -108,6 +177,27 @@ public sealed class Crawling
     public Task<CrawlActiveResponse> GetActiveCrawls(RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/crawl/active"),
+            [],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<CrawlActiveResponse>(),
+            GetActiveCrawlsError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get all active crawls for the authenticated team
+    /// </summary>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CrawlActiveResponse"/> of <see cref="GetActiveCrawlsError"/> instance.</returns>
+    public Task<ApiResult<CrawlActiveResponse, GetActiveCrawlsError>> GetActiveCrawlsAsResult(RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/crawl/active"),
             [],
             [],
@@ -145,6 +235,29 @@ public sealed class Crawling
             cancellationToken);
 
     /// <summary>
+    /// Get the errors of a crawl job
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CrawlErrorsResponseObj"/> of <see cref="GetCrawlErrorsError"/> instance.</returns>
+    public Task<ApiResult<CrawlErrorsResponseObj, GetCrawlErrorsError>> GetCrawlErrorsAsResult(GetCrawlErrorsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/crawl/{id}/errors"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<CrawlErrorsResponseObj>(),
+            GetCrawlErrorsError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get the status of a crawl job
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -156,6 +269,29 @@ public sealed class Crawling
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/crawl/{id}"),
+            [new TemplateParam("id", request.Id)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<CrawlStatusResponseObj>(),
+            GetCrawlStatusError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get the status of a crawl job
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CrawlStatusResponseObj"/> of <see cref="GetCrawlStatusError"/> instance.</returns>
+    public Task<ApiResult<CrawlStatusResponseObj, GetCrawlStatusError>> GetCrawlStatusAsResult(GetCrawlStatusRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/crawl/{id}"),
             [new TemplateParam("id", request.Id)],
             [],

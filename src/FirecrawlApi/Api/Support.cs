@@ -54,6 +54,32 @@ public sealed class Support
             cancellationToken);
 
     /// <summary>
+    /// Ask the Firecrawl support agent
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="SupportAskResponse"/> of <see cref="AskSupportAgentError"/> instance.</returns>
+    /// <remarks>
+    /// Diagnose Firecrawl job, account, and API usage issues with an AI support agent.
+    /// </remarks>
+    public Task<ApiResult<SupportAskResponse, AskSupportAgentError>> AskSupportAgentAsResult(AskSupportAgentRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/support/ask"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<SupportAskResponse>(),
+            AskSupportAgentError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Search Firecrawl docs with citations
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -68,6 +94,32 @@ public sealed class Support
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/support/docs-search"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<SupportDocsSearchResponse>(),
+            SearchSupportDocsError.Response,
+            _auth.BearerAuth,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Search Firecrawl docs with citations
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="SupportDocsSearchResponse"/> of <see cref="SearchSupportDocsError"/> instance.</returns>
+    /// <remarks>
+    /// Answer Firecrawl documentation questions using the public docs corpus.
+    /// </remarks>
+    public Task<ApiResult<SupportDocsSearchResponse, SearchSupportDocsError>> SearchSupportDocsAsResult(SearchSupportDocsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/support/docs-search"),
             [],
             [],

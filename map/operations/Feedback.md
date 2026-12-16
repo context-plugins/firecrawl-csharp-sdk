@@ -12,6 +12,7 @@ Accessor: `client.Feedback` · Source: `src/FirecrawlApi/Api/Feedback.cs` · 2 o
 - **Signature**: `SubmitEndpointFeedback(SubmitEndpointFeedbackRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `FeedbackResponse`
+- **Result**: `Task<ApiResult<FeedbackResponse, SubmitEndpointFeedbackError>> SubmitEndpointFeedbackAsResult(SubmitEndpointFeedbackRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SubmitEndpointFeedbackError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFeedbackErrorResponse([NotNullWhen(true)] out FeedbackErrorResponse? value)` [400, 403, 404, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Feedback` · Source: `src/FirecrawlApi/Api/Feedback.cs` · 2 o
 - **Signature**: `SubmitSearchFeedback(SubmitSearchFeedbackRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `JobId`, `Body`
 - **Returns**: `FeedbackResponse`
+- **Result**: `Task<ApiResult<FeedbackResponse, SubmitSearchFeedbackError>> SubmitSearchFeedbackAsResult(SubmitSearchFeedbackRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SubmitSearchFeedbackError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFeedbackErrorResponse([NotNullWhen(true)] out FeedbackErrorResponse? value)` [400, 403, 404, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -12,6 +12,7 @@ Accessor: `client.Mapping` · Source: `src/FirecrawlApi/Api/Mapping.cs` · 1 ope
 - **Signature**: `MapUrls(MapUrlsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `MapResponse`
+- **Result**: `Task<ApiResult<MapResponse, MapUrlsError>> MapUrlsAsResult(MapUrlsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MapUrlsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetMap402ErrorMapUrls([NotNullWhen(true)] out Map402ErrorMapUrls? value)` [402] · `TryGetMap429ErrorMapUrls([NotNullWhen(true)] out Map429ErrorMapUrls? value)` [429] · `TryGetMap500ErrorMapUrls([NotNullWhen(true)] out Map500ErrorMapUrls? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

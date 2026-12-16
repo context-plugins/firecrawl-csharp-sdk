@@ -11,6 +11,7 @@ Accessor: `client.Miscellaneous` · Source: `src/FirecrawlApi/Api/Miscellaneous.
 - **Auth**: `options.BearerAuth`
 - **Signature**: `GetQueueStatus(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `TeamQueueStatusResponse`
+- **Result**: `Task<ApiResult<TeamQueueStatusResponse, RawError>> GetQueueStatusAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

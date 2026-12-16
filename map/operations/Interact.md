@@ -12,6 +12,7 @@ Accessor: `client.Interact` · Source: `src/FirecrawlApi/Api/Interact.cs` · 4 o
 - **Signature**: `CreateBrowserSession(CreateBrowserSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `InteractResponse`
+- **Result**: `Task<ApiResult<InteractResponse, CreateBrowserSessionError>> CreateBrowserSessionAsResult(CreateBrowserSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateBrowserSessionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInteract402ErrorModel([NotNullWhen(true)] out Interact402ErrorModel? value)` [402] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Interact` · Source: `src/FirecrawlApi/Api/Interact.cs` · 4 o
 - **Signature**: `DeleteBrowserSession(DeleteBrowserSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SessionId`
 - **Returns**: `InteractResponseDeleteBrowserSession`
+- **Result**: `Task<ApiResult<InteractResponseDeleteBrowserSession, DeleteBrowserSessionError>> DeleteBrowserSessionAsResult(DeleteBrowserSessionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteBrowserSessionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInteract402ErrorModel([NotNullWhen(true)] out Interact402ErrorModel? value)` [402] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -45,6 +47,7 @@ Accessor: `client.Interact` · Source: `src/FirecrawlApi/Api/Interact.cs` · 4 o
 - **Signature**: `ExecuteBrowserCode(ExecuteBrowserCodeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SessionId`, `Body`
 - **Returns**: `InteractExecuteResponse`
+- **Result**: `Task<ApiResult<InteractExecuteResponse, ExecuteBrowserCodeError>> ExecuteBrowserCodeAsResult(ExecuteBrowserCodeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ExecuteBrowserCodeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInteractExecute402ErrorExecuteBrowserCode([NotNullWhen(true)] out InteractExecute402ErrorExecuteBrowserCode? value)` [402] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -62,6 +65,7 @@ Accessor: `client.Interact` · Source: `src/FirecrawlApi/Api/Interact.cs` · 4 o
 - **Signature**: `ListBrowserSessions(ListBrowserSessionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `status` ← `Status`
 - **Returns**: `InteractResponseListBrowserSessions`
+- **Result**: `Task<ApiResult<InteractResponseListBrowserSessions, ListBrowserSessionsError>> ListBrowserSessionsAsResult(ListBrowserSessionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListBrowserSessionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInteract402ErrorModel([NotNullWhen(true)] out Interact402ErrorModel? value)` [402] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

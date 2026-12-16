@@ -12,6 +12,7 @@ Accessor: `client.Crawling` · Source: `src/FirecrawlApi/Api/Crawling.cs` · 6 o
 - **Signature**: `CancelCrawl(CancelCrawlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `CrawlResponseCancelCrawl`
+- **Result**: `Task<ApiResult<CrawlResponseCancelCrawl, CancelCrawlError>> CancelCrawlAsResult(CancelCrawlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CancelCrawlError>` — **Case A (typed)**
 - **Error accessors**: `TryGetCrawl404ErrorCancelCrawl([NotNullWhen(true)] out Crawl404ErrorCancelCrawl? value)` [404] · `TryGetCrawl500ErrorModel([NotNullWhen(true)] out Crawl500ErrorModel? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Crawling` · Source: `src/FirecrawlApi/Api/Crawling.cs` · 6 o
 - **Signature**: `CrawlParamsPreview(CrawlParamsPreviewOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `CrawlParamsPreviewResponse`
+- **Result**: `Task<ApiResult<CrawlParamsPreviewResponse, CrawlParamsPreviewError>> CrawlParamsPreviewAsResult(CrawlParamsPreviewOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CrawlParamsPreviewError>` — **Case A (typed)**
 - **Error accessors**: `TryGetCrawlParamsPreview400ErrorCrawlParamsPreview([NotNullWhen(true)] out CrawlParamsPreview400ErrorCrawlParamsPreview? value)` [400] · `TryGetCrawlParamsPreview401ErrorCrawlParamsPreview([NotNullWhen(true)] out CrawlParamsPreview401ErrorCrawlParamsPreview? value)` [401] · `TryGetCrawlParamsPreview500ErrorCrawlParamsPreview([NotNullWhen(true)] out CrawlParamsPreview500ErrorCrawlParamsPreview? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -48,6 +50,7 @@ Accessor: `client.Crawling` · Source: `src/FirecrawlApi/Api/Crawling.cs` · 6 o
 - **Signature**: `CrawlUrls(CrawlUrlsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `CrawlResponse`
+- **Result**: `Task<ApiResult<CrawlResponse, CrawlUrlsError>> CrawlUrlsAsResult(CrawlUrlsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CrawlUrlsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetCrawl402ErrorModel([NotNullWhen(true)] out Crawl402ErrorModel? value)` [402] · `TryGetCrawl429ErrorModel([NotNullWhen(true)] out Crawl429ErrorModel? value)` [429] · `TryGetCrawl500ErrorModel([NotNullWhen(true)] out Crawl500ErrorModel? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -66,6 +69,7 @@ Accessor: `client.Crawling` · Source: `src/FirecrawlApi/Api/Crawling.cs` · 6 o
 - **Auth**: `options.BearerAuth`
 - **Signature**: `GetActiveCrawls(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CrawlActiveResponse`
+- **Result**: `Task<ApiResult<CrawlActiveResponse, GetActiveCrawlsError>> GetActiveCrawlsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetActiveCrawlsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetCrawlActive402ErrorGetActiveCrawls([NotNullWhen(true)] out CrawlActive402ErrorGetActiveCrawls? value)` [402] · `TryGetCrawlActive429ErrorGetActiveCrawls([NotNullWhen(true)] out CrawlActive429ErrorGetActiveCrawls? value)` [429] · `TryGetCrawlActive500ErrorGetActiveCrawls([NotNullWhen(true)] out CrawlActive500ErrorGetActiveCrawls? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -83,6 +87,7 @@ Accessor: `client.Crawling` · Source: `src/FirecrawlApi/Api/Crawling.cs` · 6 o
 - **Signature**: `GetCrawlErrors(GetCrawlErrorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `CrawlErrorsResponseObj`
+- **Result**: `Task<ApiResult<CrawlErrorsResponseObj, GetCrawlErrorsError>> GetCrawlErrorsAsResult(GetCrawlErrorsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCrawlErrorsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetCrawlErrors402ErrorGetCrawlErrors([NotNullWhen(true)] out CrawlErrors402ErrorGetCrawlErrors? value)` [402] · `TryGetCrawlErrors429ErrorGetCrawlErrors([NotNullWhen(true)] out CrawlErrors429ErrorGetCrawlErrors? value)` [429] · `TryGetCrawlErrors500ErrorGetCrawlErrors([NotNullWhen(true)] out CrawlErrors500ErrorGetCrawlErrors? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -101,6 +106,7 @@ Accessor: `client.Crawling` · Source: `src/FirecrawlApi/Api/Crawling.cs` · 6 o
 - **Signature**: `GetCrawlStatus(GetCrawlStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
 - **Returns**: `CrawlStatusResponseObj`
+- **Result**: `Task<ApiResult<CrawlStatusResponseObj, GetCrawlStatusError>> GetCrawlStatusAsResult(GetCrawlStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCrawlStatusError>` — **Case A (typed)**
 - **Error accessors**: `TryGetCrawl402ErrorModel([NotNullWhen(true)] out Crawl402ErrorModel? value)` [402] · `TryGetCrawl429ErrorModel([NotNullWhen(true)] out Crawl429ErrorModel? value)` [429] · `TryGetCrawl500ErrorModel([NotNullWhen(true)] out Crawl500ErrorModel? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

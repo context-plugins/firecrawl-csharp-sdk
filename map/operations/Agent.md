@@ -12,6 +12,7 @@ Accessor: `client.Agent` · Source: `src/FirecrawlApi/Api/Agent.cs` · 3 operati
 - **Signature**: `CancelAgent(CancelAgentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `JobId`
 - **Returns**: `SuccessResponse`
+- **Result**: `Task<ApiResult<SuccessResponse, RawError>> CancelAgentAsResult(CancelAgentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -25,6 +26,7 @@ Accessor: `client.Agent` · Source: `src/FirecrawlApi/Api/Agent.cs` · 3 operati
 - **Signature**: `GetAgentStatus(GetAgentStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `JobId`
 - **Returns**: `AgentResponseGetAgentStatus`
+- **Result**: `Task<ApiResult<AgentResponseGetAgentStatus, RawError>> GetAgentStatusAsResult(GetAgentStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -38,6 +40,7 @@ Accessor: `client.Agent` · Source: `src/FirecrawlApi/Api/Agent.cs` · 3 operati
 - **Signature**: `StartAgent(StartAgentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `AgentResponse`
+- **Result**: `Task<ApiResult<AgentResponse, StartAgentError>> StartAgentAsResult(StartAgentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartAgentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetAgent402ErrorStartAgent([NotNullWhen(true)] out Agent402ErrorStartAgent? value)` [402] · `TryGetAgent429ErrorStartAgent([NotNullWhen(true)] out Agent429ErrorStartAgent? value)` [429] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

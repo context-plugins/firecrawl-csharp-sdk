@@ -12,6 +12,7 @@ Accessor: `client.Account` · Source: `src/FirecrawlApi/Api/Account.cs` · 1 ope
 - **Signature**: `GetActivity(GetActivityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `endpoint` ← `Endpoint`, `limit` ← `Limit`, `cursor` ← `Cursor`
 - **Returns**: `TeamActivityResponse`
+- **Result**: `Task<ApiResult<TeamActivityResponse, RawError>> GetActivityAsResult(GetActivityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

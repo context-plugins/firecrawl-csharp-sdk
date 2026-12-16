@@ -11,6 +11,7 @@ Accessor: `client.ThreatProtection` · Source: `src/FirecrawlApi/Api/ThreatProte
 - **Auth**: `options.BearerAuth`
 - **Signature**: `GetThreatProtection(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `TeamThreatProtectionResponse`
+- **Result**: `Task<ApiResult<TeamThreatProtectionResponse, GetThreatProtectionError>> GetThreatProtectionAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetThreatProtectionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [403] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -25,6 +26,7 @@ Accessor: `client.ThreatProtection` · Source: `src/FirecrawlApi/Api/ThreatProte
 - **Signature**: `UpdateThreatProtection(UpdateThreatProtectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `TeamThreatProtectionResponse`
+- **Result**: `Task<ApiResult<TeamThreatProtectionResponse, UpdateThreatProtectionError>> UpdateThreatProtectionAsResult(UpdateThreatProtectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateThreatProtectionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

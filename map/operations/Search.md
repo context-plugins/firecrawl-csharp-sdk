@@ -12,6 +12,7 @@ Accessor: `client.Search` · Source: `src/FirecrawlApi/Api/Search.cs` · 2 opera
 - **Signature**: `SearchAndScrape(SearchAndScrapeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `SearchResponse`
+- **Result**: `Task<ApiResult<SearchResponse, SearchAndScrapeError>> SearchAndScrapeAsResult(SearchAndScrapeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SearchAndScrapeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSearch408ErrorSearchAndScrape([NotNullWhen(true)] out Search408ErrorSearchAndScrape? value)` [408] · `TryGetSearch500ErrorSearchAndScrape([NotNullWhen(true)] out Search500ErrorSearchAndScrape? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.Search` · Source: `src/FirecrawlApi/Api/Search.cs` · 2 opera
 - **Signature**: `SubmitSearchFeedback(SubmitSearchFeedbackRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `JobId`, `Body`
 - **Returns**: `FeedbackResponse`
+- **Result**: `Task<ApiResult<FeedbackResponse, SubmitSearchFeedbackError>> SubmitSearchFeedbackAsResult(SubmitSearchFeedbackRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SubmitSearchFeedbackError>` — **Case A (typed)**
 - **Error accessors**: `TryGetFeedbackErrorResponse([NotNullWhen(true)] out FeedbackErrorResponse? value)` [400, 403, 404, 409, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -11,6 +11,7 @@ Accessor: `client.Billing` · Source: `src/FirecrawlApi/Api/Billing.cs` · 4 ope
 - **Auth**: `options.BearerAuth`
 - **Signature**: `GetCreditUsage(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `TeamCreditUsageResponse`
+- **Result**: `Task<ApiResult<TeamCreditUsageResponse, GetCreditUsageError>> GetCreditUsageAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCreditUsageError>` — **Case A (typed)**
 - **Error accessors**: `TryGetTeamCreditUsage404ErrorGetCreditUsage([NotNullWhen(true)] out TeamCreditUsage404ErrorGetCreditUsage? value)` [404] · `TryGetTeamCreditUsage500ErrorGetCreditUsage([NotNullWhen(true)] out TeamCreditUsage500ErrorGetCreditUsage? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.Billing` · Source: `src/FirecrawlApi/Api/Billing.cs` · 4 ope
 - **Signature**: `GetHistoricalCreditUsage(GetHistoricalCreditUsageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `byApiKey` ← `ByApiKey`
 - **Returns**: `TeamCreditUsageHistoricalResponse`
+- **Result**: `Task<ApiResult<TeamCreditUsageHistoricalResponse, GetHistoricalCreditUsageError>> GetHistoricalCreditUsageAsResult(GetHistoricalCreditUsageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHistoricalCreditUsageError>` — **Case A (typed)**
 - **Error accessors**: `TryGetTeamCreditUsageHistorical500ErrorGetHistoricalCreditUsage([NotNullWhen(true)] out TeamCreditUsageHistorical500ErrorGetHistoricalCreditUsage? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -43,6 +45,7 @@ Accessor: `client.Billing` · Source: `src/FirecrawlApi/Api/Billing.cs` · 4 ope
 - **Signature**: `GetHistoricalTokenUsage(GetHistoricalTokenUsageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `byApiKey` ← `ByApiKey`
 - **Returns**: `TeamTokenUsageHistoricalResponse`
+- **Result**: `Task<ApiResult<TeamTokenUsageHistoricalResponse, GetHistoricalTokenUsageError>> GetHistoricalTokenUsageAsResult(GetHistoricalTokenUsageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetHistoricalTokenUsageError>` — **Case A (typed)**
 - **Error accessors**: `TryGetTeamTokenUsageHistorical500ErrorGetHistoricalTokenUsage([NotNullWhen(true)] out TeamTokenUsageHistorical500ErrorGetHistoricalTokenUsage? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -58,6 +61,7 @@ Accessor: `client.Billing` · Source: `src/FirecrawlApi/Api/Billing.cs` · 4 ope
 - **Auth**: `options.BearerAuth`
 - **Signature**: `GetTokenUsage(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `TeamTokenUsageResponse`
+- **Result**: `Task<ApiResult<TeamTokenUsageResponse, GetTokenUsageError>> GetTokenUsageAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetTokenUsageError>` — **Case A (typed)**
 - **Error accessors**: `TryGetTeamTokenUsage404ErrorGetTokenUsage([NotNullWhen(true)] out TeamTokenUsage404ErrorGetTokenUsage? value)` [404] · `TryGetTeamTokenUsage500ErrorGetTokenUsage([NotNullWhen(true)] out TeamTokenUsage500ErrorGetTokenUsage? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

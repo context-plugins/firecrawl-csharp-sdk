@@ -12,6 +12,7 @@ Accessor: `client.Support` · Source: `src/FirecrawlApi/Api/Support.cs` · 2 ope
 - **Signature**: `AskSupportAgent(AskSupportAgentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `SupportAskResponse`
+- **Result**: `Task<ApiResult<SupportAskResponse, AskSupportAgentError>> AskSupportAgentAsResult(AskSupportAgentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AskSupportAgentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSupportProxyErrorResponse([NotNullWhen(true)] out SupportProxyErrorResponse? value)` [400, 401, 503, 504] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.Support` · Source: `src/FirecrawlApi/Api/Support.cs` · 2 ope
 - **Signature**: `SearchSupportDocs(SearchSupportDocsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `SupportDocsSearchResponse`
+- **Result**: `Task<ApiResult<SupportDocsSearchResponse, SearchSupportDocsError>> SearchSupportDocsAsResult(SearchSupportDocsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SearchSupportDocsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetSupportProxyErrorResponse([NotNullWhen(true)] out SupportProxyErrorResponse? value)` [400, 401, 503, 504] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
